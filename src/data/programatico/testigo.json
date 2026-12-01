@@ -889,5 +889,14 @@
     "formato": "Rich Media",
     "link": "",
     "cliente": "EC_Viceministerio de Producción, Industria y Turismo"
+  },
+  {
+    "campana": "EC_Disney_HechizoPreEntreno_20Noviembre2026",
+    "anunciante": "EC_Disney",
+    "motivo": "Noviembre_HechizoPreEstreno",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Disney"
   }
 ]

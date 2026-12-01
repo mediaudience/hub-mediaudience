@@ -64,6 +64,10 @@
     "anunciante": "EC_LoteríaNacional"
   },
   {
+    "campana": "EC_LoteríaNacional_NuevaImagen2_27Noviembre2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
     "campana": "EC_Bet593_EcuatorianoPronostica_14Junio2026",
     "anunciante": "EC_Bet593"
   },
@@ -746,5 +750,9 @@
   {
     "campana": "PE_KFC_DescargaLaApp_17Noviembre2026",
     "anunciante": "PE_KFC"
+  },
+  {
+    "campana": "EC_Disney_HechizoPreEstreno_20Noviembre2026",
+    "anunciante": "EC_Disney"
   }
 ]
