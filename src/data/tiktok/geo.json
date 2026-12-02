@@ -804,11 +804,11 @@
     "mes": "Noviembre",
     "formato": "In-Feed",
     "ubicacion": "Provincia de Guayas",
-    "impresionesTotales": 291466,
-    "clicsTotales": 371,
+    "impresionesTotales": 390196,
+    "clicsTotales": 497,
     "ctr": 0.13,
-    "vistas6seg": 3730,
-    "seguidores": 15,
+    "vistas6seg": 4855,
+    "seguidores": 18,
     "cliente": "EC_Alimentos los Andes"
   },
   {
@@ -818,11 +818,11 @@
     "mes": "Noviembre",
     "formato": "In-Feed",
     "ubicacion": "Provincia de Pichincha",
-    "impresionesTotales": 348446,
-    "clicsTotales": 376,
-    "ctr": 0.11,
-    "vistas6seg": 4996,
-    "seguidores": 16,
+    "impresionesTotales": 512880,
+    "clicsTotales": 526,
+    "ctr": 0.1,
+    "vistas6seg": 6946,
+    "seguidores": 21,
     "cliente": "EC_Alimentos los Andes"
   },
   {
@@ -832,11 +832,11 @@
     "mes": "Noviembre",
     "formato": "In-Feed",
     "ubicacion": "Provincia de Manabí",
-    "impresionesTotales": 167963,
-    "clicsTotales": 175,
-    "ctr": 0.1,
-    "vistas6seg": 2421,
-    "seguidores": 8,
+    "impresionesTotales": 226548,
+    "clicsTotales": 263,
+    "ctr": 0.12,
+    "vistas6seg": 3200,
+    "seguidores": 12,
     "cliente": "EC_Alimentos los Andes"
   },
   {
@@ -846,10 +846,10 @@
     "mes": "Noviembre",
     "formato": "In-Feed",
     "ubicacion": "Provincia de Azuay",
-    "impresionesTotales": 62702,
-    "clicsTotales": 74,
+    "impresionesTotales": 83052,
+    "clicsTotales": 102,
     "ctr": 0.12,
-    "vistas6seg": 804,
+    "vistas6seg": 1057,
     "seguidores": 3,
     "cliente": "EC_Alimentos los Andes"
   }

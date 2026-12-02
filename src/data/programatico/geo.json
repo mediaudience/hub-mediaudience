@@ -174,8 +174,8 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 165271,
-    "clicsTotales": 1228,
+    "impresionesTotales": 214516,
+    "clicsTotales": 1592,
     "ctr": 0.74,
     "cliente": "EC_Lotería Nacional"
   },
@@ -186,9 +186,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 107629,
-    "clicsTotales": 810,
-    "ctr": 0.75,
+    "impresionesTotales": 118256,
+    "clicsTotales": 893,
+    "ctr": 0.76,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -198,9 +198,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 50388,
-    "clicsTotales": 386,
-    "ctr": 0.77,
+    "impresionesTotales": 71429,
+    "clicsTotales": 544,
+    "ctr": 0.76,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -210,9 +210,21 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 154043,
-    "clicsTotales": 1167,
-    "ctr": 0.76,
+    "impresionesTotales": 215032,
+    "clicsTotales": 1620,
+    "ctr": 0.75,
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_NuevaImagen2_27Noviembre2026",
+    "anunciante": "EC_LoteríaNacional",
+    "motivo": "Noviembre_NuevaImagen2",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -1362,9 +1374,9 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 289543,
-    "clicsTotales": 1643,
-    "ctr": 0.57,
+    "impresionesTotales": 339974,
+    "clicsTotales": 1886,
+    "ctr": 0.55,
     "cliente": "EC_Alimentos Real"
   },
   {
@@ -1374,9 +1386,9 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 329035,
-    "clicsTotales": 1480,
-    "ctr": 0.45,
+    "impresionesTotales": 430929,
+    "clicsTotales": 1901,
+    "ctr": 0.44,
     "cliente": "EC_Alimentos Real"
   },
   {
@@ -1434,9 +1446,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Quito",
-    "impresionesTotales": 31219,
-    "clicsTotales": 109,
-    "ctr": 0.35,
+    "impresionesTotales": 165549,
+    "clicsTotales": 502,
+    "ctr": 0.3,
     "cliente": "EC_Netlife"
   },
   {
@@ -1446,9 +1458,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Cuenca",
-    "impresionesTotales": 4374,
+    "impresionesTotales": 17694,
     "clicsTotales": 29,
-    "ctr": 0.66,
+    "ctr": 0.16,
     "cliente": "EC_Netlife"
   },
   {
@@ -1458,9 +1470,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Manta",
-    "impresionesTotales": 1079,
-    "clicsTotales": 10,
-    "ctr": 0.93,
+    "impresionesTotales": 7202,
+    "clicsTotales": 19,
+    "ctr": 0.26,
     "cliente": "EC_Netlife"
   },
   {
@@ -1470,9 +1482,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Guayaquil",
-    "impresionesTotales": 11360,
-    "clicsTotales": 33,
-    "ctr": 0.29,
+    "impresionesTotales": 48572,
+    "clicsTotales": 98,
+    "ctr": 0.2,
     "cliente": "EC_Netlife"
   },
   {
@@ -2178,9 +2190,9 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Lima Metropolitana",
-    "impresionesTotales": 675330,
-    "clicsTotales": 1212,
-    "ctr": 0.18,
+    "impresionesTotales": 1335642,
+    "clicsTotales": 3047,
+    "ctr": 0.23,
     "cliente": "PE_Te Apuesto"
   },
   {
@@ -2310,8 +2322,8 @@
     "mes": "Octubre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 2254000,
-    "clicsTotales": 8377,
+    "impresionesTotales": 2980275,
+    "clicsTotales": 11100,
     "ctr": 0.37,
     "cliente": "EC_Viceministerio de Producción, Industria y Turismo"
   },
@@ -2322,9 +2334,9 @@
     "mes": "Octubre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 1499255,
-    "clicsTotales": 9570,
-    "ctr": 0.64,
+    "impresionesTotales": 1987337,
+    "clicsTotales": 13737,
+    "ctr": 0.69,
     "cliente": "EC_Viceministerio de Producción, Industria y Turismo"
   },
   {

@@ -18,9 +18,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Quito",
-    "impresionesTotales": 31219,
-    "clicsTotales": 109,
-    "ctr": 0.35,
+    "impresionesTotales": 165549,
+    "clicsTotales": 502,
+    "ctr": 0.3,
     "cliente": "EC_Netlife"
   },
   {
@@ -30,9 +30,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Cuenca",
-    "impresionesTotales": 4374,
+    "impresionesTotales": 17694,
     "clicsTotales": 29,
-    "ctr": 0.66,
+    "ctr": 0.16,
     "cliente": "EC_Netlife"
   },
   {
@@ -42,9 +42,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Manta",
-    "impresionesTotales": 1079,
-    "clicsTotales": 10,
-    "ctr": 0.93,
+    "impresionesTotales": 7202,
+    "clicsTotales": 19,
+    "ctr": 0.26,
     "cliente": "EC_Netlife"
   },
   {
@@ -54,9 +54,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Guayaquil",
-    "impresionesTotales": 11360,
-    "clicsTotales": 33,
-    "ctr": 0.29,
+    "impresionesTotales": 48572,
+    "clicsTotales": 98,
+    "ctr": 0.2,
     "cliente": "EC_Netlife"
   },
   {

@@ -558,6 +558,15 @@
     "cliente": "EC_Moda RM"
   },
   {
+    "campana": "EC_ModaRM_UltraBlack2_27Noviembre2026",
+    "anunciante": "EC_ModaRM",
+    "motivo": "Noviembre_UltraBlack2",
+    "mes": "Noviembre",
+    "formato": "Push Premium Display",
+    "link": "https://drive.google.com/file/d/1DlNB9nU94vHDDnB7TMVgS9SsIXuj4B0L/view?usp=sharing",
+    "cliente": "EC_Moda RM"
+  },
+  {
     "campana": "PE_KFC_DescargaLaApp_17Noviembre2026",
     "anunciante": "PE_KFC",
     "motivo": "Noviembre_DescargaLaApp",

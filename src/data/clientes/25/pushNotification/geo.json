@@ -6,9 +6,9 @@
     "mes": "Noviembre",
     "formato": "Push Programático",
     "ubicacion": "Lima Metropolitana",
-    "impresionesTotales": 76500,
-    "clicsTotales": 808,
-    "ctr": 1.06,
+    "impresionesTotales": 146064,
+    "clicsTotales": 1537,
+    "ctr": 1.05,
     "cliente": "PE_Te Apuesto"
   },
   {
@@ -18,9 +18,9 @@
     "mes": "Noviembre",
     "formato": "Push Premium Video",
     "ubicacion": "Lima Metropolitana",
-    "impresionesTotales": 19093,
-    "clicsTotales": 1389,
-    "ctr": 7.27,
+    "impresionesTotales": 35144,
+    "clicsTotales": 2531,
+    "ctr": 7.2,
     "cliente": "PE_Te Apuesto"
   },
   {
@@ -30,9 +30,9 @@
     "mes": "Noviembre",
     "formato": "Push Premium Video",
     "ubicacion": "Atlantic City Casino",
-    "impresionesTotales": 3518,
-    "clicsTotales": 245,
-    "ctr": 6.96,
+    "impresionesTotales": 6496,
+    "clicsTotales": 460,
+    "ctr": 7.08,
     "cliente": "PE_Te Apuesto"
   },
   {
@@ -42,9 +42,9 @@
     "mes": "Noviembre",
     "formato": "Push Premium Video",
     "ubicacion": "CASINO GOLDEN PALACE",
-    "impresionesTotales": 5103,
-    "clicsTotales": 356,
-    "ctr": 6.98,
+    "impresionesTotales": 9428,
+    "clicsTotales": 667,
+    "ctr": 7.07,
     "cliente": "PE_Te Apuesto"
   },
   {
@@ -54,9 +54,9 @@
     "mes": "Noviembre",
     "formato": "Push Premium Video",
     "ubicacion": "Fantastic Casino",
-    "impresionesTotales": 4838,
-    "clicsTotales": 337,
-    "ctr": 6.97,
+    "impresionesTotales": 8937,
+    "clicsTotales": 632,
+    "ctr": 7.07,
     "cliente": "PE_Te Apuesto"
   },
   {
@@ -66,9 +66,9 @@
     "mes": "Noviembre",
     "formato": "Push Premium Video",
     "ubicacion": "LUXOR",
-    "impresionesTotales": 2990,
-    "clicsTotales": 212,
-    "ctr": 7.09,
+    "impresionesTotales": 5520,
+    "clicsTotales": 395,
+    "ctr": 7.16,
     "cliente": "PE_Te Apuesto"
   },
   {
@@ -78,9 +78,9 @@
     "mes": "Noviembre",
     "formato": "Push Premium Video",
     "ubicacion": "Miami Casino Cirsa",
-    "impresionesTotales": 2462,
-    "clicsTotales": 176,
-    "ctr": 7.15,
+    "impresionesTotales": 4542,
+    "clicsTotales": 325,
+    "ctr": 7.16,
     "cliente": "PE_Te Apuesto"
   }
 ]

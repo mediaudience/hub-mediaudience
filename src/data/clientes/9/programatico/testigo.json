@@ -214,5 +214,14 @@
     "formato": "Rich Media",
     "link": "",
     "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_NuevaImagen2_27Noviembre2026",
+    "anunciante": "EC_LoteríaNacional",
+    "motivo": "Noviembre_NuevaImagen2",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Lotería Nacional"
   }
 ]

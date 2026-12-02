@@ -216,6 +216,15 @@
     "cliente": "EC_Lotería Nacional"
   },
   {
+    "campana": "EC_LoteríaNacional_NuevaImagen2_27Noviembre2026",
+    "anunciante": "EC_LoteríaNacional",
+    "motivo": "Noviembre_NuevaImagen2",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
     "campana": "EC_Ferrisariato_MesDeLaConstrucción_Agosto2026",
     "anunciante": "EC_Ferrisariato",
     "motivo": "Agosto_MesDeLaConstrucción",
@@ -887,7 +896,7 @@
     "motivo": "Octubre_ProfetaDeLaAmazonía_RichMedia",
     "mes": "Octubre",
     "formato": "Rich Media",
-    "link": "",
+    "link": "https://drive.google.com/drive/folders/1ph2zdrIPLXiR4YnvQ0aMM0mJCeC-DhmA?usp=sharing",
     "cliente": "EC_Viceministerio de Producción, Industria y Turismo"
   },
   {

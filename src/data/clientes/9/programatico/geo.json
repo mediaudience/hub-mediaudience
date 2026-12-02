@@ -174,8 +174,8 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 165271,
-    "clicsTotales": 1228,
+    "impresionesTotales": 214516,
+    "clicsTotales": 1592,
     "ctr": 0.74,
     "cliente": "EC_Lotería Nacional"
   },
@@ -186,9 +186,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 107629,
-    "clicsTotales": 810,
-    "ctr": 0.75,
+    "impresionesTotales": 118256,
+    "clicsTotales": 893,
+    "ctr": 0.76,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -198,9 +198,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 50388,
-    "clicsTotales": 386,
-    "ctr": 0.77,
+    "impresionesTotales": 71429,
+    "clicsTotales": 544,
+    "ctr": 0.76,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -210,9 +210,21 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 154043,
-    "clicsTotales": 1167,
-    "ctr": 0.76,
+    "impresionesTotales": 215032,
+    "clicsTotales": 1620,
+    "ctr": 0.75,
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_NuevaImagen2_27Noviembre2026",
+    "anunciante": "EC_LoteríaNacional",
+    "motivo": "Noviembre_NuevaImagen2",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
     "cliente": "EC_Lotería Nacional"
   }
 ]

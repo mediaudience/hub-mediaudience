@@ -462,9 +462,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "San Miguel",
-    "impresionesTotales": 395,
-    "clicsTotales": 36,
-    "ctr": 9.11,
+    "impresionesTotales": 466,
+    "clicsTotales": 63,
+    "ctr": 13.52,
     "cliente": "PE_Reset"
   },
   {
@@ -474,9 +474,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "Pueblo Libre",
-    "impresionesTotales": 395,
-    "clicsTotales": 4,
-    "ctr": 1.01,
+    "impresionesTotales": 463,
+    "clicsTotales": 9,
+    "ctr": 1.94,
     "cliente": "PE_Reset"
   },
   {
@@ -486,9 +486,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "Magdalena del Mar",
-    "impresionesTotales": 397,
-    "clicsTotales": 48,
-    "ctr": 12.09,
+    "impresionesTotales": 467,
+    "clicsTotales": 32,
+    "ctr": 6.85,
     "cliente": "PE_Reset"
   },
   {
@@ -498,9 +498,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "Breña",
-    "impresionesTotales": 401,
-    "clicsTotales": 31,
-    "ctr": 7.73,
+    "impresionesTotales": 472,
+    "clicsTotales": 35,
+    "ctr": 7.42,
     "cliente": "PE_Reset"
   },
   {
@@ -510,9 +510,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "Jesus María",
-    "impresionesTotales": 397,
-    "clicsTotales": 55,
-    "ctr": 13.85,
+    "impresionesTotales": 467,
+    "clicsTotales": 47,
+    "ctr": 10.06,
     "cliente": "PE_Reset"
   },
   {
@@ -522,9 +522,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "La Victoria",
-    "impresionesTotales": 401,
-    "clicsTotales": 35,
-    "ctr": 8.73,
+    "impresionesTotales": 472,
+    "clicsTotales": 38,
+    "ctr": 8.05,
     "cliente": "PE_Reset"
   },
   {
@@ -534,9 +534,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "San Borja",
-    "impresionesTotales": 403,
-    "clicsTotales": 29,
-    "ctr": 7.2,
+    "impresionesTotales": 475,
+    "clicsTotales": 38,
+    "ctr": 8,
     "cliente": "PE_Reset"
   },
   {
@@ -546,9 +546,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "San Isidro",
-    "impresionesTotales": 1225,
-    "clicsTotales": 92,
-    "ctr": 7.51,
+    "impresionesTotales": 1396,
+    "clicsTotales": 107,
+    "ctr": 7.66,
     "cliente": "PE_Reset"
   },
   {
@@ -558,9 +558,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "Callao",
-    "impresionesTotales": 487,
-    "clicsTotales": 36,
-    "ctr": 7.39,
+    "impresionesTotales": 572,
+    "clicsTotales": 43,
+    "ctr": 7.52,
     "cliente": "PE_Reset"
   },
   {
@@ -570,9 +570,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "Bellavista",
-    "impresionesTotales": 419,
-    "clicsTotales": 33,
-    "ctr": 7.88,
+    "impresionesTotales": 494,
+    "clicsTotales": 39,
+    "ctr": 7.89,
     "cliente": "PE_Reset"
   },
   {
@@ -582,9 +582,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "La Perla",
-    "impresionesTotales": 397,
-    "clicsTotales": 26,
-    "ctr": 6.55,
+    "impresionesTotales": 466,
+    "clicsTotales": 53,
+    "ctr": 11.37,
     "cliente": "PE_Reset"
   },
   {
@@ -594,9 +594,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "La Punta",
-    "impresionesTotales": 395,
-    "clicsTotales": 34,
-    "ctr": 8.61,
+    "impresionesTotales": 463,
+    "clicsTotales": 30,
+    "ctr": 6.48,
     "cliente": "PE_Reset"
   },
   {
@@ -606,9 +606,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "Lima",
-    "impresionesTotales": 12232,
-    "clicsTotales": 943,
-    "ctr": 7.71,
+    "impresionesTotales": 14432,
+    "clicsTotales": 1118,
+    "ctr": 7.75,
     "cliente": "PE_Reset"
   },
   {
@@ -618,9 +618,9 @@
     "mes": "Noviembre",
     "formato": "Push Display",
     "ubicacion": "Rimac",
-    "impresionesTotales": 394,
-    "clicsTotales": 14,
-    "ctr": 3.55,
+    "impresionesTotales": 463,
+    "clicsTotales": 21,
+    "ctr": 4.54,
     "cliente": "PE_Reset"
   }
 ]
