@@ -664,6 +664,26 @@
     "anunciante": "EC_BancoDelPacífico"
   },
   {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_AdquisiciónDeTarjetas_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_BlackFriday_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_BlackFriday_CentroComercial_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_BlackFriday_Ciudad_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico"
+  },
+  {
     "campana": "EC_BancoDelPacífico_TestimonioPYME_Junio2026",
     "anunciante": "EC_BancoDelPacífico"
   },

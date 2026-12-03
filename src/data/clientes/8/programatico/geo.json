@@ -858,9 +858,9 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Guayas",
-    "impresionesTotales": 38730,
-    "clicsTotales": 314,
-    "ctr": 0.81,
+    "impresionesTotales": 52809,
+    "clicsTotales": 407,
+    "ctr": 0.77,
     "cliente": "EC_La Destilería"
   },
   {
@@ -870,9 +870,9 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Los Rios",
-    "impresionesTotales": 224,
+    "impresionesTotales": 305,
     "clicsTotales": 1,
-    "ctr": 0.45,
+    "ctr": 0.33,
     "cliente": "EC_La Destilería"
   },
   {
@@ -882,9 +882,9 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Azuay",
-    "impresionesTotales": 178,
-    "clicsTotales": 2,
-    "ctr": 1.12,
+    "impresionesTotales": 243,
+    "clicsTotales": 3,
+    "ctr": 1.23,
     "cliente": "EC_La Destilería"
   },
   {
@@ -894,9 +894,9 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Manabí",
-    "impresionesTotales": 159,
-    "clicsTotales": 3,
-    "ctr": 1.89,
+    "impresionesTotales": 217,
+    "clicsTotales": 4,
+    "ctr": 1.84,
     "cliente": "EC_La Destilería"
   },
   {
@@ -906,9 +906,9 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincias de Santa Elena",
-    "impresionesTotales": 151,
-    "clicsTotales": 2,
-    "ctr": 1.32,
+    "impresionesTotales": 206,
+    "clicsTotales": 3,
+    "ctr": 1.46,
     "cliente": "EC_La Destilería"
   },
   {
@@ -918,9 +918,9 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Pichincha",
-    "impresionesTotales": 132,
-    "clicsTotales": 2,
-    "ctr": 1.52,
+    "impresionesTotales": 180,
+    "clicsTotales": 3,
+    "ctr": 1.67,
     "cliente": "EC_La Destilería"
   },
   {
@@ -930,9 +930,9 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Loja",
-    "impresionesTotales": 107,
+    "impresionesTotales": 146,
     "clicsTotales": 1,
-    "ctr": 0.93,
+    "ctr": 0.68,
     "cliente": "EC_La Destilería"
   },
   {
@@ -942,7 +942,7 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de El Oro",
-    "impresionesTotales": 107,
+    "impresionesTotales": 146,
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_La Destilería"
@@ -954,9 +954,9 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Chimborazo",
-    "impresionesTotales": 20,
+    "impresionesTotales": 27,
     "clicsTotales": 1,
-    "ctr": 5,
+    "ctr": 3.7,
     "cliente": "EC_La Destilería"
   },
   {
@@ -966,7 +966,7 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Cñar",
-    "impresionesTotales": 19,
+    "impresionesTotales": 26,
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_La Destilería"
@@ -978,7 +978,7 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Sucumbíos",
-    "impresionesTotales": 17,
+    "impresionesTotales": 23,
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_La Destilería"
@@ -990,7 +990,7 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Santo Domingo de Los Tsachilas",
-    "impresionesTotales": 13,
+    "impresionesTotales": 18,
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_La Destilería"
@@ -1002,7 +1002,7 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Morona Santiago",
-    "impresionesTotales": 10,
+    "impresionesTotales": 14,
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_La Destilería"
@@ -1014,7 +1014,7 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia Tungurahua",
-    "impresionesTotales": 8,
+    "impresionesTotales": 11,
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_La Destilería"
@@ -1026,7 +1026,7 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Imbabura",
-    "impresionesTotales": 8,
+    "impresionesTotales": 11,
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_La Destilería"
@@ -1038,7 +1038,7 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Bolívar",
-    "impresionesTotales": 8,
+    "impresionesTotales": 11,
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_La Destilería"
@@ -1050,7 +1050,7 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Zamora Chinchipe",
-    "impresionesTotales": 6,
+    "impresionesTotales": 8,
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_La Destilería"
@@ -1062,7 +1062,7 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Cotopaxi",
-    "impresionesTotales": 5,
+    "impresionesTotales": 7,
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_La Destilería"
@@ -1074,7 +1074,7 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Carchi",
-    "impresionesTotales": 4,
+    "impresionesTotales": 5,
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_La Destilería"
@@ -1086,7 +1086,7 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Provincia de Esmeraldas",
-    "impresionesTotales": 3,
+    "impresionesTotales": 4,
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_La Destilería"
@@ -1110,9 +1110,9 @@
     "mes": "Noviembre",
     "formato": "Display Programático",
     "ubicacion": "Otras provincias",
-    "impresionesTotales": 209,
-    "clicsTotales": 3,
-    "ctr": 1.44,
+    "impresionesTotales": 285,
+    "clicsTotales": 4,
+    "ctr": 1.4,
     "cliente": "EC_La Destilería"
   }
 ]
