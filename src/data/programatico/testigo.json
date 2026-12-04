@@ -302,7 +302,7 @@
     "motivo": "Noviembre_BosqueDeLaVida",
     "mes": "Noviembre",
     "formato": "Display Programático",
-    "link": "",
+    "link": "https://drive.google.com/drive/folders/1j9_XG4HkcDNB2zJ6qe8yCNtQiPZki29r?usp=sharing",
     "cliente": "EC_La Destilería"
   },
   {
@@ -311,7 +311,25 @@
     "motivo": "Noviembre_BosqueDeLaVida_DataExtra",
     "mes": "Noviembre",
     "formato": "Display Programático",
-    "link": "",
+    "link": "https://docs.google.com/spreadsheets/d/1zPLLflzxxC30pS5-2nFV8trYKhBEY4y98KyWk4LKUw4/edit?gid=138704601#gid=138704601",
+    "cliente": "EC_La Destilería"
+  },
+  {
+    "campana": "EC_Ferrisariato_BlackFriday_Mantenimiento_Noviembre2026",
+    "anunciante": "EC_Ferrisariato",
+    "motivo": "Noviembre_BlackFriday_Mantenimiento",
+    "mes": "Noviembre",
+    "formato": "Display Programático",
+    "link": "https://drive.google.com/drive/folders/1znv9G3xrGu1ap_h7Z4EhsrkxRxBcR4yG?usp=sharing",
+    "cliente": "EC_La Destilería"
+  },
+  {
+    "campana": "EC_Ferrisariato_BlackFriday_Mantenimiento_Noviembre2026",
+    "anunciante": "EC_Ferrisariato",
+    "motivo": "Noviembre_BlackFriday_Mantenimiento_DataExtra",
+    "mes": "Noviembre",
+    "formato": "Display Programático",
+    "link": "https://docs.google.com/spreadsheets/d/1zPLLflzxxC30pS5-2nFV8trYKhBEY4y98KyWk4LKUw4/edit?gid=1479943718#gid=1479943718",
     "cliente": "EC_La Destilería"
   },
   {
