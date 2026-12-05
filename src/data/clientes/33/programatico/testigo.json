@@ -7,5 +7,14 @@
     "formato": "Rich Media",
     "link": "",
     "cliente": "EC_Disney"
+  },
+  {
+    "campana": "EC_Disney_HechizoPostEstreno_26Noviembre2026",
+    "anunciante": "EC_Disney",
+    "motivo": "Noviembre_HechizoPostEstreno",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Disney"
   }
 ]

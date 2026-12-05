@@ -786,5 +786,9 @@
   {
     "campana": "EC_Disney_HechizoPreEstreno_20Noviembre2026",
     "anunciante": "EC_Disney"
+  },
+  {
+    "campana": "EC_Disney_HechizoPostEstreno_26Noviembre2026",
+    "anunciante": "EC_Disney"
   }
 ]

@@ -10,5 +10,17 @@
     "clicsTotales": 205,
     "ctr": 0.49,
     "cliente": "EC_Disney"
+  },
+  {
+    "campana": "EC_Disney_HechizoPostEstreno_26Noviembre2026",
+    "anunciante": "EC_Disney",
+    "motivo": "Noviembre_HechizoPostEstreno",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 109143,
+    "clicsTotales": 565,
+    "ctr": 0.52,
+    "cliente": "EC_Disney"
   }
 ]
