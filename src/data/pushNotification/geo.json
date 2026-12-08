@@ -1,65 +1,5 @@
 [
   {
-    "campana": "EC_Bet593_EcuatorianoPronostica_14Junio2026",
-    "anunciante": "EC_Bet593",
-    "motivo": "Junio_Ecuatoriano Pronostica",
-    "mes": "Junio",
-    "formato": "Push Premium Video",
-    "ubicacion": "Ecuador",
-    "impresionesTotales": 32559,
-    "clicsTotales": 5074,
-    "ctr": 15.58,
-    "cliente": "EC_Lotería Nacional"
-  },
-  {
-    "campana": "EC_Bet593_EcuatorianoPronostica_20Junio2026",
-    "anunciante": "EC_Bet593",
-    "motivo": "Junio_Ecuatoriano Pronostica",
-    "mes": "Junio",
-    "formato": "Push Premium Video",
-    "ubicacion": "Ecuador",
-    "impresionesTotales": 33283,
-    "clicsTotales": 4678,
-    "ctr": 14.06,
-    "cliente": "EC_Lotería Nacional"
-  },
-  {
-    "campana": "EC_Bet593_EcuatorianoPronostica_25Junio2026",
-    "anunciante": "EC_Bet593",
-    "motivo": "Junio_Ecuatoriano Pronostica",
-    "mes": "Julio",
-    "formato": "Push Premium Video",
-    "ubicacion": "Ecuador",
-    "impresionesTotales": 38398,
-    "clicsTotales": 6025,
-    "ctr": 15.69,
-    "cliente": "EC_Lotería Nacional"
-  },
-  {
-    "campana": "EC_Bet593_BSCvsManta_28Agosto2026",
-    "anunciante": "EC_Bet593",
-    "motivo": "Agosto_Barcelona VS Manta",
-    "mes": "Agosto",
-    "formato": "Push Premium Display",
-    "ubicacion": "Ecuador",
-    "impresionesTotales": 17394,
-    "clicsTotales": 1536,
-    "ctr": 8.83,
-    "cliente": "EC_Lotería Nacional"
-  },
-  {
-    "campana": "EC_Bet593_BSCvsIDV_01Septiembre2026",
-    "anunciante": "EC_Bet593",
-    "motivo": "Septiembre_Barcelona VS IDV",
-    "mes": "Septiembre",
-    "formato": "Push Premium Display",
-    "ubicacion": "Ecuador",
-    "impresionesTotales": 17171,
-    "clicsTotales": 1543,
-    "ctr": 8.99,
-    "cliente": "EC_Lotería Nacional"
-  },
-  {
     "campana": "PE_RonCartavio_AltaGama_Junio2026",
     "anunciante": "PE_Cartavio",
     "motivo": "Alta Gama Junio",
@@ -2052,6 +1992,18 @@
     "cliente": "PE_PromPerú"
   },
   {
+    "campana": "PE_PromPerú_MantenimientoAcciónTácticaMarcaPaís_25Noviembre2026",
+    "anunciante": "PE_PromPerú",
+    "motivo": "Noviembre_MantenimientoAcciónTácticaMarcaPaís",
+    "mes": "Noviembre",
+    "formato": "Push Premium Video",
+    "ubicacion": "Perú",
+    "impresionesTotales": 34583,
+    "clicsTotales": 3682,
+    "ctr": 10.65,
+    "cliente": "PE_PromPerú"
+  },
+  {
     "campana": "EC_AlimentosReal_AtúnReal_29Octubre2026",
     "anunciante": "EC_AlimentosReal",
     "motivo": "Octubre_AtúnReal",
@@ -2542,5 +2494,65 @@
     "clicsTotales": 2595,
     "ctr": 9.04,
     "cliente": "PE_KFC"
+  },
+  {
+    "campana": "EC_Bet593_EcuatorianoPronostica_14Junio2026",
+    "anunciante": "EC_Bet593",
+    "motivo": "Junio_Ecuatoriano Pronostica",
+    "mes": "Junio",
+    "formato": "Push Premium Video",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 32559,
+    "clicsTotales": 5074,
+    "ctr": 15.58,
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_Bet593_EcuatorianoPronostica_20Junio2026",
+    "anunciante": "EC_Bet593",
+    "motivo": "Junio_Ecuatoriano Pronostica",
+    "mes": "Junio",
+    "formato": "Push Premium Video",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 33283,
+    "clicsTotales": 4678,
+    "ctr": 14.06,
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_Bet593_EcuatorianoPronostica_25Junio2026",
+    "anunciante": "EC_Bet593",
+    "motivo": "Junio_Ecuatoriano Pronostica",
+    "mes": "Julio",
+    "formato": "Push Premium Video",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 38398,
+    "clicsTotales": 6025,
+    "ctr": 15.69,
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_Bet593_BSCvsManta_28Agosto2026",
+    "anunciante": "EC_Bet593",
+    "motivo": "Agosto_Barcelona VS Manta",
+    "mes": "Agosto",
+    "formato": "Push Premium Display",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 17394,
+    "clicsTotales": 1536,
+    "ctr": 8.83,
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_Bet593_BSCvsIDV_01Septiembre2026",
+    "anunciante": "EC_Bet593",
+    "motivo": "Septiembre_Barcelona VS IDV",
+    "mes": "Septiembre",
+    "formato": "Push Premium Display",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 17171,
+    "clicsTotales": 1543,
+    "ctr": 8.99,
+    "cliente": "EC_Lotería Nacional"
   }
 ]

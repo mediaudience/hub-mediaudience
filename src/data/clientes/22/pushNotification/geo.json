@@ -70,5 +70,17 @@
     "clicsTotales": 3286,
     "ctr": 10.69,
     "cliente": "PE_PromPerú"
+  },
+  {
+    "campana": "PE_PromPerú_MantenimientoAcciónTácticaMarcaPaís_25Noviembre2026",
+    "anunciante": "PE_PromPerú",
+    "motivo": "Noviembre_MantenimientoAcciónTácticaMarcaPaís",
+    "mes": "Noviembre",
+    "formato": "Push Premium Video",
+    "ubicacion": "Perú",
+    "impresionesTotales": 34583,
+    "clicsTotales": 3682,
+    "ctr": 10.65,
+    "cliente": "PE_PromPerú"
   }
 ]

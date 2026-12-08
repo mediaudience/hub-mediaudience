@@ -226,5 +226,17 @@
     "clicsTotales": 0,
     "ctr": 0,
     "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_Bet593_JuegosOnline_05Noviembre2026",
+    "anunciante": "EC_Bet593",
+    "motivo": "Noviembre_JuegosOnline",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 567606,
+    "clicsTotales": 12278,
+    "ctr": 2.16,
+    "cliente": "EC_Lotería Nacional"
   }
 ]

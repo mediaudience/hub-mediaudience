@@ -216,6 +216,33 @@
     "cliente": "EC_Paradais"
   },
   {
+    "campana": "EC_Bambú_BambúNavidad_19Noviembre2026_Vistas",
+    "anunciante": "EC_Bambú",
+    "motivo": "Noviembre_AyudantesDeSanta_Vistas",
+    "mes": "Noviembre",
+    "formato": "In-Feed",
+    "link": "",
+    "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "EC_Bambú_BambúNavidad_19Noviembre2026_Vistas",
+    "anunciante": "EC_Bambú",
+    "motivo": "Noviembre_Pulgares_Vistas",
+    "mes": "Noviembre",
+    "formato": "In-Feed",
+    "link": "",
+    "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "EC_Bambú_BambúNavidad_19Noviembre2026_Vistas",
+    "anunciante": "EC_Bambú",
+    "motivo": "Noviembre_HotCocoa_Vistas",
+    "mes": "Noviembre",
+    "formato": "In-Feed",
+    "link": "",
+    "cliente": "EC_Paradais"
+  },
+  {
     "campana": "EC_BancoDelPacífico_TestimoniosPYME_23Junio2026",
     "anunciante": "EC_BancoDelPacífico",
     "motivo": "Junio_TestimoniosPYME",

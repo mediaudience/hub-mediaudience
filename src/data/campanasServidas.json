@@ -1,93 +1,5 @@
 [
   {
-    "campana": "EC_LoteríaNacional_Mamá1_06Abril2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_Mamá2_24Abril2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_MamáAudio1_05Mayo2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_MamáAudio2_05Mayo2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_LoDamosTodo_25Mayo2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_LoDamosTodo_18Junio2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_LoDamosTodo_22Julio2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_LoDamosTodo_13Agosto2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_LoteríaNavidad_07Septiembre2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_LoteríaNavidad2_23Septiembre2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_NavidadRetargeting_28Septiembre2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_LoteríaNavidad_13Octubre2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_RetargetingCarros_22Octubre2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_NuevaImagen_30Octubre2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_EventoLotería_06Noviembre2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_LoteríaNavidad_11Noviembre2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_LoteríaNacional_NuevaImagen2_27Noviembre2026",
-    "anunciante": "EC_LoteríaNacional"
-  },
-  {
-    "campana": "EC_Bet593_EcuatorianoPronostica_14Junio2026",
-    "anunciante": "EC_Bet593"
-  },
-  {
-    "campana": "EC_Bet593_EcuatorianoPronostica_20Junio2026",
-    "anunciante": "EC_Bet593"
-  },
-  {
-    "campana": "EC_Bet593_EcuatorianoPronostica_25Junio2026",
-    "anunciante": "EC_Bet593"
-  },
-  {
-    "campana": "EC_Bet593_BSCvsManta_28Agosto2026",
-    "anunciante": "EC_Bet593"
-  },
-  {
-    "campana": "EC_Bet593_BSCvsIDV_01Septiembre2026",
-    "anunciante": "EC_Bet593"
-  },
-  {
     "campana": "PE_Cartavio_AltaGama_Julio2026",
     "anunciante": "PE_Cartavio"
   },
@@ -276,6 +188,10 @@
     "anunciante": "PE_PromPerú"
   },
   {
+    "campana": "PE_PromPerú_MantenimientoAcciónTácticaMarcaPaís_25Noviembre2026",
+    "anunciante": "PE_PromPerú"
+  },
+  {
     "campana": "EC_AlimentosReal_Congelados_03Octubre2026",
     "anunciante": "EC_AlimentosReal"
   },
@@ -410,6 +326,10 @@
   {
     "campana": "EC_Tips_AONDifusor_28Octubre2026_Alcance",
     "anunciante": "EC_Tips"
+  },
+  {
+    "campana": "EC_Bambú_BambúNavidad_19Noviembre2026_Vistas",
+    "anunciante": "EC_Bambú"
   },
   {
     "campana": "EC_NetlifeBusiness_CrecerTuNegocio_08Septiembre2026",
@@ -790,5 +710,97 @@
   {
     "campana": "EC_Disney_HechizoPostEstreno_26Noviembre2026",
     "anunciante": "EC_Disney"
+  },
+  {
+    "campana": "EC_Bet593_JuegosOnline_05Noviembre2026",
+    "anunciante": "EC_Bet593"
+  },
+  {
+    "campana": "EC_LoteríaNacional_Mamá1_06Abril2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_Mamá2_24Abril2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_MamáAudio1_05Mayo2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_MamáAudio2_05Mayo2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_LoDamosTodo_25Mayo2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_LoDamosTodo_18Junio2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_LoDamosTodo_22Julio2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_LoDamosTodo_13Agosto2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_LoteríaNavidad_07Septiembre2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_LoteríaNavidad2_23Septiembre2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_NavidadRetargeting_28Septiembre2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_LoteríaNavidad_13Octubre2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_RetargetingCarros_22Octubre2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_NuevaImagen_30Octubre2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_EventoLotería_06Noviembre2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_LoteríaNavidad_11Noviembre2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_LoteríaNacional_NuevaImagen2_27Noviembre2026",
+    "anunciante": "EC_LoteríaNacional"
+  },
+  {
+    "campana": "EC_Bet593_EcuatorianoPronostica_14Junio2026",
+    "anunciante": "EC_Bet593"
+  },
+  {
+    "campana": "EC_Bet593_EcuatorianoPronostica_20Junio2026",
+    "anunciante": "EC_Bet593"
+  },
+  {
+    "campana": "EC_Bet593_EcuatorianoPronostica_25Junio2026",
+    "anunciante": "EC_Bet593"
+  },
+  {
+    "campana": "EC_Bet593_BSCvsManta_28Agosto2026",
+    "anunciante": "EC_Bet593"
+  },
+  {
+    "campana": "EC_Bet593_BSCvsIDV_01Septiembre2026",
+    "anunciante": "EC_Bet593"
   }
 ]

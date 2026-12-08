@@ -366,7 +366,7 @@
   {
     "campana": "EC_Bambú_07Agosto2026_Alcance",
     "anunciante": "EC_Bambú",
-    "motivo": "Agosto_Crea Momentos Alcance",
+    "motivo": "Agosto_Crea Momentos_Alcance",
     "mes": "Agosto",
     "formato": "In-Feed",
     "ubicacion": "Ecuador",
@@ -711,6 +711,20 @@
     "ctr": 0.14,
     "vistas6seg": 2094,
     "seguidores": 7,
+    "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "EC_Bambú_BambúNavidad_19Noviembre2026_Vistas",
+    "anunciante": "EC_Bambú",
+    "motivo": "Noviembre_BambúNavidad_Alcance",
+    "mes": "Noviembre",
+    "formato": "In-Feed",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 35352,
+    "clicsTotales": 98,
+    "ctr": 0.28,
+    "vistas6seg": 6652,
+    "seguidores": 6,
     "cliente": "EC_Paradais"
   },
   {

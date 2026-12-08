@@ -1,50 +1,5 @@
 [
   {
-    "campana": "EC_Bet593_EcuatorianoPronostica_14Junio2026",
-    "anunciante": "EC_Bet593",
-    "motivo": "Junio_Ecuatoriano Pronostica",
-    "mes": "Junio",
-    "formato": "Push Premium Video",
-    "link": "https://drive.google.com/file/d/17pKnvOSdx8q7gFPaD4g9WfLFR4KhomT1/view",
-    "cliente": "EC_Lotería Nacional"
-  },
-  {
-    "campana": "EC_Bet593_EcuatorianoPronostica_20Junio2026",
-    "anunciante": "EC_Bet593",
-    "motivo": "Junio_Ecuatoriano Pronostica",
-    "mes": "Junio",
-    "formato": "Push Premium Video",
-    "link": "https://drive.google.com/file/d/12Alm2MyUf3aFtlF50q9tkhxKeZb_1pVh/view",
-    "cliente": "EC_Lotería Nacional"
-  },
-  {
-    "campana": "EC_Bet593_EcuatorianoPronostica_25Junio2026",
-    "anunciante": "EC_Bet593",
-    "motivo": "Junio_Ecuatoriano Pronostica",
-    "mes": "Julio",
-    "formato": "Push Premium Video",
-    "link": "https://drive.google.com/file/d/1rmitGHf2lYcm6BhAvW0bFyHZSC__zDIC/view",
-    "cliente": "EC_Lotería Nacional"
-  },
-  {
-    "campana": "EC_Bet593_BSCvsManta_28Agosto2026",
-    "anunciante": "EC_Bet593",
-    "motivo": "Agosto_Barcelona VS Manta",
-    "mes": "Agosto",
-    "formato": "Push Premium Display",
-    "link": "https://drive.google.com/file/d/102UKlqUY2AOxfINg_yWcRjrxWmltChQ6/view",
-    "cliente": "EC_Lotería Nacional"
-  },
-  {
-    "campana": "EC_Bet593_BSCvsIDV_01Septiembre2026",
-    "anunciante": "EC_Bet593",
-    "motivo": "Septiembre_Barcelona VS IDV",
-    "mes": "Septiembre",
-    "formato": "Push Premium Display",
-    "link": "https://drive.google.com/file/d/1mGY3U0hXeSsb83139TB2hhkNzShOI8bA/view",
-    "cliente": "EC_Lotería Nacional"
-  },
-  {
     "campana": "PE_RonCartavio_AltaGama_Junio2026",
     "anunciante": "PE_Cartavio",
     "motivo": "Alta Gama Junio",
@@ -504,6 +459,15 @@
     "cliente": "PE_PromPerú"
   },
   {
+    "campana": "PE_PromPerú_MantenimientoAcciónTácticaMarcaPaís_25Noviembre2026",
+    "anunciante": "PE_PromPerú",
+    "motivo": "Noviembre_MantenimientoAcciónTácticaMarcaPaís",
+    "mes": "Noviembre",
+    "formato": "Push Premium Video",
+    "link": "https://drive.google.com/file/d/1hFlwU5pn-xqRbXnQvGn6R-D44cf73hiS/view?usp=sharing",
+    "cliente": "PE_PromPerú"
+  },
+  {
     "campana": "EC_AlimentosReal_AtúnReal_29Octubre2026",
     "anunciante": "EC_AlimentosReal",
     "motivo": "Octubre_AtúnReal",
@@ -574,5 +538,50 @@
     "formato": "Push Display",
     "link": "https://drive.google.com/drive/folders/1FvARdXDkfF96CO9iyUL8-vjW6LuW3VFY?usp=sharing",
     "cliente": "PE_KFC"
+  },
+  {
+    "campana": "EC_Bet593_EcuatorianoPronostica_14Junio2026",
+    "anunciante": "EC_Bet593",
+    "motivo": "Junio_Ecuatoriano Pronostica",
+    "mes": "Junio",
+    "formato": "Push Premium Video",
+    "link": "https://drive.google.com/file/d/17pKnvOSdx8q7gFPaD4g9WfLFR4KhomT1/view",
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_Bet593_EcuatorianoPronostica_20Junio2026",
+    "anunciante": "EC_Bet593",
+    "motivo": "Junio_Ecuatoriano Pronostica",
+    "mes": "Junio",
+    "formato": "Push Premium Video",
+    "link": "https://drive.google.com/file/d/12Alm2MyUf3aFtlF50q9tkhxKeZb_1pVh/view",
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_Bet593_EcuatorianoPronostica_25Junio2026",
+    "anunciante": "EC_Bet593",
+    "motivo": "Junio_Ecuatoriano Pronostica",
+    "mes": "Julio",
+    "formato": "Push Premium Video",
+    "link": "https://drive.google.com/file/d/1rmitGHf2lYcm6BhAvW0bFyHZSC__zDIC/view",
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_Bet593_BSCvsManta_28Agosto2026",
+    "anunciante": "EC_Bet593",
+    "motivo": "Agosto_Barcelona VS Manta",
+    "mes": "Agosto",
+    "formato": "Push Premium Display",
+    "link": "https://drive.google.com/file/d/102UKlqUY2AOxfINg_yWcRjrxWmltChQ6/view",
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_Bet593_BSCvsIDV_01Septiembre2026",
+    "anunciante": "EC_Bet593",
+    "motivo": "Septiembre_Barcelona VS IDV",
+    "mes": "Septiembre",
+    "formato": "Push Premium Display",
+    "link": "https://drive.google.com/file/d/1mGY3U0hXeSsb83139TB2hhkNzShOI8bA/view",
+    "cliente": "EC_Lotería Nacional"
   }
 ]
