@@ -648,6 +648,195 @@
     "cliente": "EC_Banco del Pacífico"
   },
   {
+    "campana": "EC_BancoDelPacífico_Institucional_LoEstamosLogrando_Octubre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Octubre_Institucional_LoEstamosLogrando",
+    "mes": "Octubre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_Comercial_Octubre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Octubre_Institucional_Comercial",
+    "mes": "Octubre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_AgenciasNuevas_Octubre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Octubre_Institucional_AgenciasNuevas",
+    "mes": "Octubre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_Ahorrón_Octubre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Octubre_Institucional_Ahorrón",
+    "mes": "Octubre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_Diferidos_Octubre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Octubre_Institucional_Diferidos",
+    "mes": "Octubre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_Testimoniales_Octubre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Octubre_Institucional_Testimoniales",
+    "mes": "Octubre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_IndustriasAlimentarias_Octubre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Octubre_Institucional_IndustriasAlimentarias",
+    "mes": "Octubre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_Navidad_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_Institucional_Navidad",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_Diferidos_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_Institucional_Diferidos",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_ElAhorrón_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_Institucional_ElAhorrón",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_LoEstamosLogrando_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_Institucional_LoEstamosLogrando",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_LevántateMiPyme_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_Institucional_LevántateMiPyme",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_AdquisiciónDeTarjetas_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_Institucional_AdquisiciónDeTarjetas",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_Institucional_BlackFriday_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_Institucional_BlackFriday",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_DíasPacificard_Display",
+    "mes": "Noviembre",
+    "formato": "Display Programático",
+    "link": "https://drive.google.com/drive/folders/166oFoycCTTrPvm7wI1eVCM8VKWejWVAu?usp=sharing",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_DíasPacificard_BoxCubo",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "https://drive.google.com/drive/folders/186tQh4lREsrkFQgzdnfLfE1xYcARdfVQ?usp=sharing",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_BlackFriday_CentroComercial_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_BlackFriday_Cubo_CentroComercial",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "https://drive.google.com/drive/folders/1mTl85lL-paHr0ERD-WAFdhr2qXU_hYef?usp=sharing",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_BlackFriday_CentroComercial_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_BlackFriday_FlipUp_CentroComercial",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "https://drive.google.com/drive/folders/1yF1rsSG7Uz_40Db0fBPNE7pGbPnFR7Xh?usp=sharing",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_BlackFriday_Ciudad_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_BlackFriday_DisplayProgramático_Ciudad",
+    "mes": "Noviembre",
+    "formato": "Display Programático",
+    "link": "https://drive.google.com/drive/folders/1bRlkCOoa6PQBPSn6Kyd028uQFRwKzIoJ?usp=sharing",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_BlackFriday_Ciudad_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_BlackFriday_Cubo_Ciudad",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "https://drive.google.com/drive/folders/12Yv7bpR_VDYZsK8XuyzP9ZrQ0z9jIs2t?usp=sharing",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_BlackFriday_Ciudad_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Noviembre_BlackFriday_VideoAds_Ciudad",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "link": "https://drive.google.com/drive/folders/1e41uW02sXnDkLoRmODUfBrLZsRXKtywP?usp=sharing",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
     "campana": "PE_TeApuesto_CasinoOnline_16Noviembre2026",
     "anunciante": "PE_TeApuesto",
     "motivo": "Noviembre_CasinoOnline",
@@ -952,5 +1141,14 @@
     "formato": "Rich Media",
     "link": "https://drive.google.com/drive/folders/1sw9kwPXVjx833iJNQ_xfRGgJ6DciAfBv?usp=sharing",
     "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_JAC_VehículosComerciales_01Diciembre2026",
+    "anunciante": "EC_JAC",
+    "motivo": "Diciembre_VehículosComerciales",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "link": "https://drive.google.com/file/d/1X0QYa5oxavYUNqQl9_YXLGsHeIFXLbzS/view?usp=sharing",
+    "cliente": "EC_JAC"
   }
 ]

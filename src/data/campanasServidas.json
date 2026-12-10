@@ -672,6 +672,14 @@
     "anunciante": "EC_Oriental"
   },
   {
+    "campana": "EC_Oriental_PonteWokies_Educar_Alcance_01Diciembre2026",
+    "anunciante": "EC_Oriental"
+  },
+  {
+    "campana": "EC_Oriental_PonteWokies_Impactar_Alcance_01Diciembre2026",
+    "anunciante": "EC_Oriental"
+  },
+  {
     "campana": "EC_ViceministerioDeProducciónIndustriaTurismo_ProfetaDeLaAmazonía_29Octubre2026",
     "anunciante": "EC_ViceministerioDeProducciónIndustriaTurismo"
   },
@@ -802,5 +810,9 @@
   {
     "campana": "EC_Bet593_BSCvsIDV_01Septiembre2026",
     "anunciante": "EC_Bet593"
+  },
+  {
+    "campana": "EC_JAC_VehículosComerciales_01Diciembre2026",
+    "anunciante": "EC_JAC"
   }
 ]

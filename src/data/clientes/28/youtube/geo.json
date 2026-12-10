@@ -22,5 +22,29 @@
     "clicsTotales": 125,
     "vistasTotales": 0,
     "cliente": "EC_Oriental"
+  },
+  {
+    "campana": "EC_Oriental_PonteWokies_Educar_Alcance_01Diciembre2026",
+    "anunciante": "EC_Oriental",
+    "motivo": "Diciembre_PonteWokies_Educar_Alcance",
+    "mes": "Diciembre",
+    "formato": "YouTube",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 77706,
+    "clicsTotales": 14,
+    "vistasTotales": 0,
+    "cliente": "EC_Oriental"
+  },
+  {
+    "campana": "EC_Oriental_PonteWokies_Impactar_Alcance_01Diciembre2026",
+    "anunciante": "EC_Oriental",
+    "motivo": "Diciembre_PonteWokies_Impactar_Alcance",
+    "mes": "Diciembre",
+    "formato": "YouTube",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 92325,
+    "clicsTotales": 142,
+    "vistasTotales": 10462,
+    "cliente": "EC_Oriental"
   }
 ]
