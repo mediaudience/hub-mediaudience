@@ -814,5 +814,9 @@
   {
     "campana": "EC_JAC_VehículosComerciales_01Diciembre2026",
     "anunciante": "EC_JAC"
+  },
+  {
+    "campana": "EC_Interbank_CampañaADN_26Noviembre2026",
+    "anunciante": "PE_Interbank"
   }
 ]

@@ -4692,6 +4692,23 @@
     "cliente": "EC_Netlife"
   },
   {
+    "campana": "EC_NetlifeBusiness_CreadorDigital_12Noviembre2026",
+    "anunciante": "EC_NetlifeBusiness",
+    "motivo": "Noviembre_CreadorDigital",
+    "fecha": "2026-12-01",
+    "mes": "Noviembre",
+    "formato": "Rich Media",
+    "impresionesTotales": 10249,
+    "clicsTotales": 24,
+    "ctr": 0.23,
+    "vistasTotales": 0,
+    "quartil25": 0,
+    "quartil50": 0,
+    "quartil75": 0,
+    "vtr": 0,
+    "cliente": "EC_Netlife"
+  },
+  {
     "campana": "EC_NetlifeHogar_SúbeteAlPlan_10Noviembre2026",
     "anunciante": "EC_NetlifeHogar",
     "motivo": "Noviembre_SúbeteAlPlan",

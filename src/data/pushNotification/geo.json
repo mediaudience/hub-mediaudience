@@ -2554,5 +2554,17 @@
     "clicsTotales": 1543,
     "ctr": 8.99,
     "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_Interbank_CampañaADN_26Noviembre2026",
+    "anunciante": "PE_Interbank",
+    "motivo": "Noviembre_Campaña ADN",
+    "mes": "Noviembre",
+    "formato": "Push Display",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 111273,
+    "clicsTotales": 6435,
+    "ctr": 5.78,
+    "cliente": "PE_Interbank"
   }
 ]

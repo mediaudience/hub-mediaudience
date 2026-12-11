@@ -583,5 +583,14 @@
     "formato": "Push Premium Display",
     "link": "https://drive.google.com/file/d/1mGY3U0hXeSsb83139TB2hhkNzShOI8bA/view",
     "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_Interbank_CampañaADN_26Noviembre2026",
+    "anunciante": "PE_Interbank",
+    "motivo": "Noviembre_Campaña ADN",
+    "mes": "Noviembre",
+    "formato": "Push Display",
+    "link": "https://drive.google.com/drive/folders/1FThyRiZ13AO18D_s7e51NTDqLI0-9vr3?usp=sharing",
+    "cliente": "PE_Interbank"
   }
 ]
