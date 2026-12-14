@@ -2184,7 +2184,7 @@
     "cliente": "EC_Viceministerio de Producción, Industria y Turismo"
   },
   {
-    "campana": "EC_Disney_HechizoPreEntreno_20Noviembre2026",
+    "campana": "EC_Disney_HechizoPreEstreno_20Noviembre2026",
     "anunciante": "EC_Disney",
     "motivo": "Noviembre_HechizoPreEstreno",
     "mes": "Noviembre",
@@ -2430,9 +2430,9 @@
     "mes": "Noviembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 200075,
+    "clicsTotales": 1435,
+    "ctr": 0.72,
     "cliente": "EC_Lotería Nacional"
   },
   {
