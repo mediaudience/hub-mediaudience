@@ -15,6 +15,7 @@ import AdminActividad from "./pages/admin/Actividad";
 import AdminEtapasProspeccion from "./pages/admin/EtapasProspeccion";
 import AdminGestionSheets from "./pages/admin/GestionSheets";
 import PreviewTestigos from "./pages/admin/PreviewTestigos";
+import ReportesFinales from "./pages/admin/ReportesFinales";
 import EnDesarrollo from "./pages/gestion/EnDesarrollo";
 import Prospeccion from "./pages/gestion/Prospeccion";
 import CampanasServidas from "./pages/gestion/CampanasServidas";
@@ -57,6 +58,8 @@ export default function App() {
             <Route path="admin/gestion-sheets" element={<AdminGestionSheets />} />
             <Route path="admin/preview-testigos" element={<PreviewTestigos />} />
             <Route path="admin/preview-testigos/:id" element={<PreviewTestigos />} />
+            <Route path="admin/reportes-finales" element={<ReportesFinales />} />
+            <Route path="admin/reportes-finales/:id" element={<ReportesFinales />} />
 
             <Route element={<RequireSuperAdmin />}>
               <Route path="admin/servicios" element={<AdminServicios />} />

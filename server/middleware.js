@@ -50,6 +50,7 @@ export function requireUser(req, res, next) {
     pais: user.pais,
     perfil: user.perfil,
     gestionVeTodosPaises: !!user.gestion_ve_todos_paises,
+    puedeReportesFinales: user.rol === 'super_admin' || (user.rol === 'admin' && !!user.puede_reportes_finales),
     debeCambiarPassword: !!user.debe_cambiar_password,
     canalesContratados: getCanalesContratados({ id: user.id, rol: user.rol, clienteId: user.cliente_id }),
   };

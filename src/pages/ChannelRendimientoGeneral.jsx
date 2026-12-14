@@ -20,6 +20,7 @@ import TablaDiaria from "../components/reporte/TablaDiaria";
 import EmbudoVistas from "../components/reporte/EmbudoVistas";
 import MapaProvincias, { usePaisDeProvincias } from "../components/reporte/MapaProvincias";
 import { metricasDisponibles } from "../components/reporte/util";
+import ReporteFinalCampana from "../components/reporte/ReporteFinalCampana";
 
 const NOMBRE_SERVICIO = {
   programatico: "Programático",
@@ -192,6 +193,13 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
         : SIN_FILAS,
     [data.testigo, unaCampana, clienteActivo]
   );
+  // Reportes finales publicados (Admin > Reportes Finales) del cliente activo.
+  const reportesFinales = useMemo(
+    () => (data.reportesFinales ?? SIN_FILAS).filter((r) => !clienteActivo || r.cliente === clienteActivo),
+    [data.reportesFinales, clienteActivo]
+  );
+  const conReporteFinal = useMemo(() => new Set(reportesFinales.map((r) => r.campana)), [reportesFinales]);
+  const reporteFinal = unaCampana ? reportesFinales.find((r) => r.campana === unaCampana.campana) : null;
   const mediosConTestigo = testigosCampana.reduce((s, t) => s + (t.hub?.length ?? 0), 0);
   const filasGeo = tab.key === "geo" ? filas : SIN_FILAS;
   const mapa = usePaisDeProvincias(filasGeo);
@@ -249,6 +257,8 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
         />
       )}
 
+      {reporteFinal && !tieneResumenPropio && <ReporteFinalCampana reporte={reporteFinal} nombre={unaCampana.nombre} />}
+
       <Tabs
         tabs={tabsVista.map((t) => ({ key: t.key, label: t.label }))}
         active={tabKey}
@@ -285,6 +295,7 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
               metricas={metricasServicio}
               servicio={servicio}
               prefiereVistas={canal === "youtube" || canal === "ctv-ott"}
+              conReporteFinal={conReporteFinal}
               onElegir={(c) => {
                 setCampana(c);
                 window.scrollTo({ top: 0, behavior: "smooth" });

@@ -61,7 +61,7 @@ const ORDENES = {
 
 // Vista de entrada cuando no hay una campaña elegida: tarjetas con lo
 // esencial de cada campaña del periodo/filtros; un clic abre su Resumen.
-export default function ListaCampanas({ filas, metricas, onElegir, servicio, prefiereVistas = false }) {
+export default function ListaCampanas({ filas, metricas, onElegir, servicio, prefiereVistas = false, conReporteFinal }) {
   const [orden, setOrden] = useState("recientes");
   const campanas = useMemo(() => resumirCampanas(filas).sort(ORDENES[orden].fn), [filas, orden]);
   const conClics = metricas.clics && !(prefiereVistas && metricas.vistas);
@@ -134,7 +134,14 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
                     {nombreAnunciante(c.anunciante)} · {fechaCorta(c.inicio)} – {fechaCorta(c.fin)} · {c.piezas} {c.piezas === 1 ? "pieza" : "piezas"}
                   </p>
                 </div>
-                <EstadoChip estado={estadoCampana(c.fin)} />
+                <div className="flex flex-col items-end gap-1.5 shrink-0">
+                  <EstadoChip estado={estadoCampana(c.fin)} />
+                  {conReporteFinal?.has(c.campana) && (
+                    <span className="label-mono text-[9.5px] px-2 py-0.5 rounded border border-brand-purple/40 text-brand-purple whitespace-nowrap">
+                      Reporte final
+                    </span>
+                  )}
+                </div>
               </div>
               <div className="grid grid-cols-3 gap-3 border-t border-line pt-3">
                 <div>

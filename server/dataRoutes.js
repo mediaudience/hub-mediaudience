@@ -1,7 +1,10 @@
 import { Router } from 'express';
 import { requireUser } from './middleware.js';
 import { perfilPuedeVer } from '../shared/perfilesInterno.js';
-import { getCanalesPublicos, getDirDeCanal, getRendimientoGeneral, getClientesVisibles, puedeVerTestigoHub } from './dataAccess.js';
+import { getCanalesPublicos, getDirDeCanal, getRendimientoGeneral, getClientesVisibles, puedeVerTestigoHub, puedeVerReporteFinal } from './dataAccess.js';
+import { ARCHIVO_VALIDO, carpetaReporte, nombreDescarga } from './reportesFinales.js';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { archivoPublicado, VISTAS_PUBLICABLES } from './previewTestigosArchivos.js';
 import db from './db.js';
 
@@ -49,6 +52,25 @@ router.get('/testigos-hub/:id/:vista', (req, res) => {
   res.set({ 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=31536000, immutable' });
   if (req.query.descargar) res.attachment(`Testigo_${t.id}_${vista}.png`);
   res.type('image/png').sendFile(archivoPublicado(t.id, vista));
+});
+
+// Reporte final publicado de una campaña (láminas, PDF y PPTX). Mismas reglas
+// de acceso que la pestaña Testigo.
+router.get('/reportes-finales/:id/:archivo', (req, res) => {
+  if (req.user.rol === 'usuario_interno' && !perfilPuedeVer(req.user.perfil, 'campanas')) {
+    return res.status(403).json({ error: 'No autorizado' });
+  }
+  const r = db
+    .prepare('SELECT id, cliente_id, canal, campana, anunciante, publicado_at FROM reportes_finales WHERE id = ?')
+    .get(Number(req.params.id));
+  const archivo = req.params.archivo;
+  const ruta = r ? path.join(carpetaReporte(r.id, 'publicado'), archivo) : null;
+  if (!r || !ARCHIVO_VALIDO.test(archivo) || !puedeVerReporteFinal(req.user, r) || !existsSync(ruta)) {
+    return res.status(404).json({ error: 'Reporte no encontrado' });
+  }
+  res.set({ 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, no-cache' });
+  if (req.query.descargar) res.attachment(nombreDescarga(r, archivo));
+  res.sendFile(ruta);
 });
 
 router.param('canal', (req, res, next, canal) => {

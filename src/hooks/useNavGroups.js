@@ -27,7 +27,9 @@ export default function useNavGroups() {
   const adminGroup = {
     ...ADMIN_NAV_GROUP,
     items: esStaff
-      ? ADMIN_NAV_GROUP.items.filter((i) => !i.superAdminOnly || user?.rol === "super_admin")
+      ? ADMIN_NAV_GROUP.items.filter(
+          (i) => (!i.superAdminOnly || user?.rol === "super_admin") && (!i.reportesFinales || user?.puedeReportesFinales)
+        )
       : esInterno
       ? ADMIN_NAV_GROUP.items.filter(
           (i) => i.internoVisible && (!i.seccionInterno || perfilPuedeVer(user.perfil, i.seccionInterno))

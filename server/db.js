@@ -545,4 +545,39 @@ db.exec('CREATE INDEX IF NOT EXISTS idx_preview_testigo_creativos_testigo ON pre
 }
 db.exec('CREATE INDEX IF NOT EXISTS idx_preview_testigos_campana ON preview_testigos (cliente_id, canal, campana)')
 
+// Reportes finales de campaña (2026-12-14): Entrega final que carga el equipo,
+// análisis escrito (IA o editado) y estado del borrador / versión publicada.
+// Archivos en /var/lib/mediaudience/reportes-finales/<id>/{borrador,publicado}.
+db.exec(`
+  CREATE TABLE IF NOT EXISTS reportes_finales (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+    canal TEXT NOT NULL,
+    campana TEXT NOT NULL,
+    anunciante TEXT,
+    estado TEXT NOT NULL DEFAULT 'pendiente',
+    fase TEXT,
+    error TEXT,
+    entrega_json TEXT NOT NULL DEFAULT '{}',
+    analisis_json TEXT,
+    analisis_info TEXT,
+    borrador_at TEXT,
+    borrador_por INTEGER REFERENCES users(id),
+    borrador_laminas INTEGER,
+    publicado_at TEXT,
+    publicado_por INTEGER REFERENCES users(id),
+    publicado_laminas INTEGER,
+    creado_por INTEGER REFERENCES users(id),
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (cliente_id, canal, campana)
+  );
+`)
+// Admin que puede aprobar y publicar reportes finales (Super Admin siempre
+// puede). Jose: todo Admin lo tiene por defecto; un Super Admin se lo puede
+// quitar a alguien puntual en Admin > Usuarios.
+if (!db.prepare('PRAGMA table_info(users)').all().some((c) => c.name === 'puede_reportes_finales')) {
+  db.exec('ALTER TABLE users ADD COLUMN puede_reportes_finales INTEGER NOT NULL DEFAULT 1')
+}
+
 export default db

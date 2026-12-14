@@ -13,6 +13,7 @@ import marcaRouter from './marcaRoutes.js'
 import firmaImagenRouter from './firmaImagen.js'
 import presentacionesRouter from './presentacionesRoutes.js'
 import previewTestigosRouter from './previewTestigosRoutes.js'
+import reportesFinalesRouter from './reportesFinalesRoutes.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const SQLiteStore = SQLiteStoreFactory(session)
@@ -93,6 +94,7 @@ app.use('/api/marca', marcaRouter)
 app.use('/api/firma', firmaImagenRouter)
 app.use('/api/presentaciones', presentacionesRouter)
 app.use('/api/preview-testigos', previewTestigosRouter)
+app.use('/api/reportes-finales', reportesFinalesRouter)
 
 app.use((err, req, res, next) => {
   console.error(err)

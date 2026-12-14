@@ -669,6 +669,7 @@ function toPublicUsuario(u) {
     pais: u.rol === ROL_CON_CLIENTES_ASIGNADOS ? u.pais ?? null : null,
     perfil: u.rol === ROL_CON_CLIENTES_ASIGNADOS ? u.perfil ?? null : null,
     gestionVeTodosPaises: u.rol === ROL_CON_CLIENTES_ASIGNADOS ? !!u.gestion_ve_todos_paises : false,
+    puedeReportesFinales: u.rol === 'super_admin' || (u.rol === 'admin' && !!u.puede_reportes_finales),
     anunciantesPorCliente: getAnunciantesPorClienteDeUsuario(u.id),
     activo: !!u.activo,
     createdAt: u.created_at,
@@ -811,7 +812,7 @@ router.put('/usuarios/:id', (req, res) => {
   const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.params.id);
   if (!user) return res.status(404).json({ error: 'Usuario no encontrado' });
 
-  const { nombre, rol, clienteId, clienteIds, anunciantes, anunciantesPorCliente, activo, pais, perfil, gestionVeTodosPaises } =
+  const { nombre, rol, clienteId, clienteIds, anunciantes, anunciantesPorCliente, activo, pais, perfil, gestionVeTodosPaises, puedeReportesFinales } =
     req.body || {};
   const esUnoMismo = user.id === req.user.id;
 
@@ -938,9 +939,24 @@ router.put('/usuarios/:id', (req, res) => {
     setAnunciantesPorClienteDeUsuario(user.id, {});
   }
 
+  // Permiso de aprobar/publicar reportes finales: solo para Admin y solo lo
+  // da o lo quita un Super Admin (un Admin no puede dárselo a sí mismo).
+  const nuevoPuedeReportes =
+    nuevoRol === 'admin'
+      ? req.user.rol === 'super_admin' && puedeReportesFinales !== undefined
+        ? !!puedeReportesFinales
+        : user.rol === 'admin'
+          ? !!user.puede_reportes_finales
+          : true // recién pasado a Admin: lo tiene por defecto
+      : !!user.puede_reportes_finales;
+  db.prepare('UPDATE users SET puede_reportes_finales = ? WHERE id = ?').run(nuevoPuedeReportes ? 1 : 0, user.id);
+
   const updated = db.prepare(`${SELECT_USUARIOS} WHERE users.id = ?`).get(user.id);
 
   const cambios = [];
+  if (nuevoPuedeReportes !== !!user.puede_reportes_finales) {
+    cambios.push(`reportes finales ${user.puede_reportes_finales ? 'sí' : 'no'} -> ${nuevoPuedeReportes ? 'sí' : 'no'}`);
+  }
   if (nuevoRol !== user.rol) cambios.push(`rol ${user.rol} -> ${nuevoRol}`);
   if (updated.activo !== user.activo) cambios.push(updated.activo ? 'reactivado' : 'desactivado');
   if (nuevoPais !== user.pais) cambios.push(`país ${user.pais ?? '(ninguno)'} -> ${nuevoPais ?? '(ninguno)'}`);

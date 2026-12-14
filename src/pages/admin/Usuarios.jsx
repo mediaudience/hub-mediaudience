@@ -118,6 +118,7 @@ const EMPTY_FORM = {
   pais: "",
   perfil: "",
   gestionVeTodosPaises: false,
+  puedeReportesFinales: false,
   activo: true,
 };
 
@@ -354,6 +355,7 @@ export default function AdminUsuarios() {
       pais: u.pais || "",
       perfil: u.perfil || "",
       gestionVeTodosPaises: u.gestionVeTodosPaises || false,
+      puedeReportesFinales: u.puedeReportesFinales || false,
       activo: u.activo,
     });
   }
@@ -411,6 +413,7 @@ export default function AdminUsuarios() {
         pais: form.rol === "usuario_interno" ? form.pais || null : null,
         perfil: form.rol === "usuario_interno" ? form.perfil || null : null,
         gestionVeTodosPaises: form.rol === "usuario_interno" ? !!form.gestionVeTodosPaises : false,
+        ...(currentUser?.rol === "super_admin" && form.rol === "admin" ? { puedeReportesFinales: !!form.puedeReportesFinales } : {}),
         anunciantesPorCliente:
           form.rol === "usuario_interno" || form.rol === "usuario_externo"
             ? paisCompleto
@@ -630,7 +633,14 @@ export default function AdminUsuarios() {
                             {u.clienteNombres.length ? u.clienteNombres.join(", ") : !u.pais && "— (sin asignar)"}
                           </>
                         ) : u.rol === "admin" || u.rol === "super_admin" ? (
-                          "Todos"
+                          <>
+                            {u.rol === "admin" && u.puedeReportesFinales && (
+                              <span className="mr-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-violet-100 text-violet-700">
+                                Reportes finales
+                              </span>
+                            )}
+                            Todos
+                          </>
                         ) : (
                           (u.clienteNombres.length ? u.clienteNombres.join(", ") : u.clienteNombre) || "—"
                         )}
@@ -802,6 +812,25 @@ export default function AdminUsuarios() {
                     ? "Le da acceso automático a todos los clientes y anunciantes activos de ese país, incluidos los que se creen después."
                     : "Le da acceso automático a todos los clientes activos de ese país, incluidos los que se creen después. Se suma a los clientes marcados abajo, no los reemplaza."}
                 </p>
+              </div>
+            )}
+
+            {form.rol === "admin" && currentUser?.rol === "super_admin" && form.id && (
+              <div className="flex items-start gap-2.5 rounded-lg border border-slate-200 px-3.5 py-3">
+                <input
+                  type="checkbox"
+                  id="puedeReportesFinales"
+                  checked={form.puedeReportesFinales}
+                  onChange={(e) => setForm((f) => ({ ...f, puedeReportesFinales: e.target.checked }))}
+                  className="mt-0.5 rounded border-slate-300 text-brand-magenta focus:ring-brand-magenta"
+                />
+                <label htmlFor="puedeReportesFinales" className="text-sm text-gray-700">
+                  <span className="font-medium">Puede aprobar y publicar reportes finales</span>
+                  <p className="mt-0.5 text-xs text-slate-label">
+                    Ve Administración &gt; Reportes Finales: llena la entrega final, revisa el borrador y lo publica en la
+                    campaña del cliente. Todo Admin lo tiene activado por defecto; los Super Admin siempre pueden.
+                  </p>
+                </label>
               </div>
             )}
 

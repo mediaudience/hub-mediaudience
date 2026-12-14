@@ -25,6 +25,7 @@ function toPublicUser(user) {
     rol: user.rol,
     clienteId: user.cliente_id,
     perfil: user.rol === "usuario_interno" ? user.perfil ?? null : null,
+    puedeReportesFinales: user.rol === "super_admin" || (user.rol === "admin" && !!user.puede_reportes_finales),
     debeCambiarPassword: !!user.debe_cambiar_password,
     canalesContratados: getCanalesContratados({ id: user.id, rol: user.rol, clienteId: user.cliente_id }),
   };

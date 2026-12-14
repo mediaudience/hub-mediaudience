@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import db from './db.js';
+import { reportesPublicadosDeCanal } from './reportesFinales.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, '..', 'src', 'data');
@@ -314,6 +315,25 @@ export function puedeVerTestigoHub(user, t) {
   return getAnunciantesVisibles(user.id, t.cliente_id).includes(t.anunciante);
 }
 
+// Reportes finales publicados (Admin > Reportes Finales) de las campañas que
+// el usuario ve: mismas reglas que los testigos publicados.
+function reportesFinalesVisibles(canalDir, { clienteId, anunciantes } = {}) {
+  const slug = slugDeDir(canalDir);
+  if (!slug) return [];
+  return reportesPublicadosDeCanal(slug)
+    .filter((r) => (!clienteId || r.cliente_id === clienteId) && (!anunciantes || anunciantes.includes(r.anunciante)))
+    .map((r) => ({ id: r.id, cliente: r.cliente_nombre, campana: r.campana, laminas: r.publicado_laminas, publicadoAt: r.publicado_at }));
+}
+
+export function puedeVerReporteFinal(user, r) {
+  if (!r?.publicado_at || !r.cliente_id || !r.canal) return false;
+  if (VE_TODO_SIN_FILTRO.includes(user.rol)) return true;
+  const dir = getDirDeCanal(r.canal);
+  if (!dir) return false;
+  if (!getClienteIdsConCanal(getClienteIdsVisibles(user), dir).includes(r.cliente_id)) return false;
+  return getAnunciantesVisibles(user.id, r.cliente_id).includes(r.anunciante);
+}
+
 // Cada fila de diario/geo/testigo ya trae su propio `anunciante` (columna del
 // Sheet, ver canalMetricas.js) -- ya no hace falta cruzar contra
 // campanasServidas.json como antes de esta reestructuración.
@@ -325,7 +345,10 @@ export async function getRendimientoGeneral(canalDir, user) {
     const anunciantes = [...new Set(diarioRows.map((r) => r.anunciante).filter(Boolean))];
     const clientes = [...new Set(diarioRows.map((r) => r.cliente).filter(Boolean))];
     const testigoConHub = adjuntarTestigosHub(testigo ?? [], diarioRows, publicadosDelCanal(slugDeDir(canalDir)));
-    return { diario: diarioRows, geo: geo ?? [], testigo: testigoConHub, metas: metas ?? [], campanas, anunciantes, clientes, sinDatos: false };
+    return {
+      diario: diarioRows, geo: geo ?? [], testigo: testigoConHub, metas: metas ?? [], campanas, anunciantes, clientes, sinDatos: false,
+      reportesFinales: reportesFinalesVisibles(canalDir),
+    };
   }
 
   // usuario_externo / usuario_interno: cada cliente visible que haya
@@ -336,7 +359,7 @@ export async function getRendimientoGeneral(canalDir, user) {
   // nombre de marca, así que se lee y filtra por cliente antes de combinar.
   const clienteIds = getClienteIdsConCanal(getClienteIdsVisibles(user), canalDir);
   if (clienteIds.length === 0) {
-    return { diario: [], geo: [], testigo: [], metas: [], campanas: [], anunciantes: [], clientes: [], sinDatos: true };
+    return { diario: [], geo: [], testigo: [], metas: [], campanas: [], anunciantes: [], clientes: [], sinDatos: true, reportesFinales: [] };
   }
 
   const porCliente = await Promise.all(
@@ -353,6 +376,7 @@ export async function getRendimientoGeneral(canalDir, user) {
           publicadosDelCanal(slugDeDir(canalDir), { clienteId: id, anunciantes: misAnunciantes })
         ),
         metas: filtrar(datasets.metas),
+        reportesFinales: reportesFinalesVisibles(canalDir, { clienteId: id, anunciantes: misAnunciantes }),
         sinDatos: RENDIMIENTO_TAB_KEYS.every((key) => datasets[key] === null),
       };
     })
@@ -366,5 +390,6 @@ export async function getRendimientoGeneral(canalDir, user) {
   const anunciantes = [...new Set(diario.map((r) => r.anunciante).filter(Boolean))];
   const clientes = [...new Set(diario.map((r) => r.cliente).filter(Boolean))];
 
-  return { diario, geo, testigo, metas, campanas, anunciantes, clientes, sinDatos: porCliente.every((c) => c.sinDatos) };
+  const reportesFinales = porCliente.flatMap((c) => c.reportesFinales);
+  return { diario, geo, testigo, metas, campanas, anunciantes, clientes, reportesFinales, sinDatos: porCliente.every((c) => c.sinDatos) };
 }
