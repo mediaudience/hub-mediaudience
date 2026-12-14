@@ -1,12 +1,14 @@
 import { Router } from 'express';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { mkdir, rm, writeFile, copyFile, rename } from 'node:fs/promises';
+import { mkdir, rm, writeFile, copyFile, rename, access } from 'node:fs/promises';
 import { requireUser, requireAdmin } from './middleware.js';
 import { registrarActividad } from './activityLog.js';
 import { capturarMedio, validarUrlMedio } from './previewTestigosCaptura.js';
 import { formatoDeCreatividad, FORMATOS_TESTIGO, TESTIGO_MAX_MB } from '../shared/previewTestigos.js';
 import db from './db.js';
+import { getCampanasClienteCanal } from './dataAccess.js';
+import { carpetaTestigo, VISTAS_PUBLICABLES, archivoPublicado, archivoPendiente } from './previewTestigosArchivos.js';
 
 // Admin > Preview Testigos (pedido de Jose 2026-11-24, lo usa Raiza): URL del
 // medio + creatividades IAB -> imágenes de testigo para los reportes, sin
@@ -15,13 +17,15 @@ import db from './db.js';
 // dibuja en el navegador (src/utils/testigoRender.js).
 //
 // Archivos fuera del repo (el cron de las 06:00 hace `git add -A`).
-const DIR = process.env.PREVIEW_TESTIGOS_DIR || '/var/lib/mediaudience/preview-testigos';
 const MAX_BYTES = TESTIGO_MAX_MB * 1024 * 1024;
+// Imágenes ya armadas que se publican en el hub (lámina 16:9 en PNG pesa más
+// que una creatividad).
+const MAX_BYTES_PUBLICADO = 25 * 1024 * 1024;
 
 const router = Router();
 router.use(requireUser, requireAdmin);
 
-const carpeta = (id) => path.join(DIR, String(Number(id)));
+const carpeta = carpetaTestigo;
 const limpiar = (v, max = 160) => String(v ?? '').trim().slice(0, max);
 
 function parse(json, porDefecto) {
@@ -33,11 +37,12 @@ function parse(json, porDefecto) {
 }
 
 const SELECT = `
-  SELECT t.*, c.nombre AS cliente_nombre, u.nombre AS creado_por_nombre,
+  SELECT t.*, c.nombre AS cliente_nombre, u.nombre AS creado_por_nombre, k2.nombre AS canal_nombre,
          (SELECT COUNT(*) FROM preview_testigo_creativos k WHERE k.testigo_id = t.id) AS n_creativos
   FROM preview_testigos t
   LEFT JOIN clientes c ON c.id = t.cliente_id
-  LEFT JOIN users u ON u.id = t.creado_por`;
+  LEFT JOIN users u ON u.id = t.creado_por
+  LEFT JOIN canales k2 ON k2.slug = t.canal`;
 
 function ficha(t, conDetalle = false) {
   const base = {
@@ -45,6 +50,14 @@ function ficha(t, conDetalle = false) {
     nombre: t.nombre,
     cliente_id: t.cliente_id,
     cliente_nombre: t.cliente_nombre,
+    canal: t.canal,
+    canal_nombre: t.canal_nombre,
+    campana: t.campana,
+    anunciante: t.anunciante,
+    publicado_at: t.publicado_at,
+    publicado_vistas: parse(t.publicado_vistas, []),
+    // Se editó después de publicar: el cliente sigue viendo la versión vieja.
+    cambios_sin_publicar: !!t.publicado_at && t.updated_at > t.publicado_at,
     url: t.url,
     titulo_pagina: t.titulo_pagina,
     estado: t.estado,
@@ -139,37 +152,101 @@ db.prepare(
 
 router.get('/', (req, res) => {
   const filas = db.prepare(`${SELECT} ORDER BY t.updated_at DESC, t.id DESC LIMIT 300`).all();
-  const clientes = db.prepare('SELECT id, nombre, pais FROM clientes WHERE activo = 1 ORDER BY nombre').all();
-  res.json({ testigos: filas.map((t) => ficha(t)), clientes, formatos: FORMATOS_TESTIGO });
+  res.json({ testigos: filas.map((t) => ficha(t)), clientes: clientesConServicios(), formatos: FORMATOS_TESTIGO });
 });
 
-async function crear(req, { nombre, clienteId, url }) {
+// Clientes activos con los servicios que tienen contratados (para elegir
+// Cliente -> Servicio -> Campaña).
+function clientesConServicios() {
+  const clientes = db.prepare('SELECT id, nombre, pais FROM clientes WHERE activo = 1 ORDER BY nombre').all();
+  const servicios = db
+    .prepare(
+      `SELECT cc.cliente_id, k.slug, k.nombre FROM cliente_canales cc
+       JOIN canales k ON k.slug = cc.canal AND k.activo = 1 ORDER BY k.rowid`
+    )
+    .all();
+  return clientes.map((c) => ({
+    ...c,
+    servicios: servicios.filter((s) => s.cliente_id === c.id).map(({ slug, nombre }) => ({ slug, nombre })),
+  }));
+}
+
+// Campañas de un cliente en un servicio, con el nombre exacto del Sheet.
+router.get('/opciones/campanas', async (req, res, next) => {
+  try {
+    const clienteId = Number(req.query.cliente_id);
+    const canal = String(req.query.canal || '');
+    if (!clienteId || !servicioContratado(clienteId, canal)) return res.json({ campanas: [] });
+    res.json({ campanas: await getCampanasClienteCanal(clienteId, canal) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+const servicioContratado = (clienteId, canal) =>
+  !!db.prepare('SELECT 1 FROM cliente_canales WHERE cliente_id = ? AND canal = ?').get(clienteId, canal);
+
+// Valida cliente + servicio + campaña. La campaña tiene que existir en el
+// Sheet de ese cliente y servicio (así coincide con la pestaña Testigo); el
+// anunciante se toma de ahí. Devuelve las columnas a guardar.
+async function destinoValido({ clienteId, canal, campana }) {
+  if (!canal && !campana) return { canal: null, campana: null, anunciante: null };
+  if (!clienteId) throw Object.assign(new Error('Elige el cliente antes que la campaña'), { status: 400 });
+  if (!canal || !servicioContratado(clienteId, canal)) {
+    throw Object.assign(new Error('Ese cliente no tiene contratado el servicio elegido'), { status: 400 });
+  }
+  if (!campana) return { canal, campana: null, anunciante: null };
+  const c = (await getCampanasClienteCanal(clienteId, canal)).find((x) => x.campana === campana);
+  if (!c) throw Object.assign(new Error('Esa campaña no está en el Sheet de ese cliente y servicio'), { status: 400 });
+  return { canal, campana: c.campana, anunciante: c.anunciante || null };
+}
+
+// Quita el testigo del hub del cliente (borra las imágenes publicadas).
+async function despublicar(id) {
+  db.prepare('UPDATE preview_testigos SET publicado_at = NULL, publicado_por = NULL, publicado_vistas = NULL WHERE id = ?').run(id);
+  await Promise.all(
+    VISTAS_PUBLICABLES.flatMap((v) => [rm(archivoPublicado(id, v), { force: true }), rm(archivoPendiente(id, v), { force: true })])
+  ).catch(() => {});
+}
+
+async function crear(req, { nombre, clienteId, url, destino = {} }) {
   const { lastInsertRowid: id } = db
     .prepare(
-      "INSERT INTO preview_testigos (nombre, cliente_id, url, estado, creado_por, opciones_json) VALUES (?, ?, ?, 'capturando', ?, ?)"
+      `INSERT INTO preview_testigos (nombre, cliente_id, canal, campana, anunciante, url, estado, creado_por, opciones_json)
+       VALUES (?, ?, ?, ?, ?, ?, 'capturando', ?, ?)`
     )
-    .run(nombre, clienteId, url, req.user.id, JSON.stringify({ marco: true, sello: true, scroll: { desktop: 0, mobile: 0 } }));
+    .run(
+      nombre,
+      clienteId,
+      destino.canal ?? null,
+      destino.campana ?? null,
+      destino.anunciante ?? null,
+      url,
+      req.user.id,
+      JSON.stringify({ marco: true, sello: true, scroll: { desktop: 0, mobile: 0 } })
+    );
   await mkdir(carpeta(id), { recursive: true });
   return Number(id);
 }
 
-function datosCreacion(body) {
-  const nombre = limpiar(body?.nombre, 160);
+async function datosCreacion(body) {
   const clienteId = body?.cliente_id ? Number(body.cliente_id) : null;
-  if (!nombre) throw Object.assign(new Error('Ponle un nombre (la campaña)'), { status: 400 });
   if (clienteId && !db.prepare('SELECT 1 FROM clientes WHERE id = ?').get(clienteId)) {
     throw Object.assign(new Error('Cliente inválido'), { status: 400 });
   }
-  return { nombre, clienteId };
+  const destino = await destinoValido({ clienteId, canal: limpiar(body?.canal, 40) || null, campana: limpiar(body?.campana, 200) || null });
+  const nombre = limpiar(body?.nombre, 160) || destino.campana || '';
+  if (!nombre) throw Object.assign(new Error('Elige la campaña o escribe un nombre'), { status: 400 });
+  return { nombre, clienteId, destino };
 }
 
 router.post('/', async (req, res, next) => {
   try {
-    const { nombre, clienteId } = datosCreacion(req.body);
+    const { nombre, clienteId, destino } = await datosCreacion(req.body);
     const url = await validarUrlMedio(req.body?.url).catch((e) => {
       throw Object.assign(e, { status: 400 });
     });
-    const id = await crear(req, { nombre, clienteId, url });
+    const id = await crear(req, { nombre, clienteId, url, destino });
     registrarActividad(req, { actor: req.user, accion: 'preview_testigo_crear', detalle: `${nombre} · ${url}` });
     encolar(id);
     res.status(201).json({ testigo: ficha(buscar(id), true) });
@@ -182,7 +259,7 @@ router.post('/', async (req, res, next) => {
 router.get('/:id', (req, res) => {
   const t = buscar(req.params.id);
   if (!t) return res.status(404).json({ error: 'Testigo no encontrado' });
-  res.json({ testigo: ficha(t, true) });
+  res.json({ testigo: ficha(t, true), clientes: clientesConServicios() });
 });
 
 // Usar las mismas creatividades en otra URL: copia el testigo (nombre,
@@ -194,7 +271,12 @@ router.post('/:id/duplicar', async (req, res, next) => {
     const url = await validarUrlMedio(req.body?.url).catch((e) => {
       throw Object.assign(e, { status: 400 });
     });
-    const id = await crear(req, { nombre: origen.nombre, clienteId: origen.cliente_id, url });
+    const id = await crear(req, {
+      nombre: origen.nombre,
+      clienteId: origen.cliente_id,
+      url,
+      destino: { canal: origen.canal, campana: origen.campana, anunciante: origen.anunciante },
+    });
     const opciones = parse(origen.opciones_json, {});
     db.prepare('UPDATE preview_testigos SET opciones_json = ? WHERE id = ?').run(
       JSON.stringify({ ...opciones, scroll: { desktop: 0, mobile: 0 } }),
@@ -245,20 +327,36 @@ function espaciosValidos(lista, meta) {
   return out;
 }
 
-router.patch('/:id', (req, res) => {
+router.patch('/:id', async (req, res, next) => {
   const t = buscar(req.params.id);
   if (!t) return res.status(404).json({ error: 'Testigo no encontrado' });
   const b = req.body || {};
   const cambios = {};
+  // Cliente / servicio / campaña: si cambia algo de los 3 en un testigo ya
+  // publicado, sale del hub (la lámina lleva el nombre de la campaña y el
+  // cliente) y Raiza lo vuelve a publicar en su lugar nuevo.
+  let sacarDelHub = false;
+  if (b.cliente_id !== undefined || b.canal !== undefined || b.campana !== undefined) {
+    const clienteId = b.cliente_id !== undefined ? (b.cliente_id ? Number(b.cliente_id) : null) : t.cliente_id;
+    if (clienteId && !db.prepare('SELECT 1 FROM clientes WHERE id = ?').get(clienteId)) return res.status(400).json({ error: 'Cliente inválido' });
+    const canal = b.canal !== undefined ? limpiar(b.canal, 40) || null : t.canal;
+    const campana = b.campana !== undefined ? limpiar(b.campana, 200) || null : t.campana;
+    let destino;
+    try {
+      destino = await destinoValido({ clienteId, canal, campana });
+    } catch (err) {
+      if (err.status === 400) return res.status(400).json({ error: err.message });
+      return next(err);
+    }
+    cambios.cliente_id = clienteId;
+    Object.assign(cambios, destino);
+    if (destino.campana) cambios.nombre = destino.campana;
+    sacarDelHub = !!t.publicado_at && (clienteId !== t.cliente_id || destino.canal !== t.canal || destino.campana !== t.campana);
+  }
   if (b.nombre !== undefined) {
     const n = limpiar(b.nombre);
     if (!n) return res.status(400).json({ error: 'El nombre no puede quedar vacío' });
     cambios.nombre = n;
-  }
-  if (b.cliente_id !== undefined) {
-    const c = b.cliente_id ? Number(b.cliente_id) : null;
-    if (c && !db.prepare('SELECT 1 FROM clientes WHERE id = ?').get(c)) return res.status(400).json({ error: 'Cliente inválido' });
-    cambios.cliente_id = c;
   }
   for (const dev of ['desktop', 'mobile']) {
     if (b[`${dev}_espacios`] === undefined) continue;
@@ -292,7 +390,85 @@ router.patch('/:id', (req, res) => {
       t.id
     );
   }
+  if (sacarDelHub) {
+    await despublicar(t.id);
+    registrarActividad(req, { actor: req.user, accion: 'preview_testigo_despublicar', detalle: `${t.nombre} · ${t.url} (cambió de campaña)` });
+  }
+  res.json({ testigo: ficha(buscar(t.id), true), sacado_del_hub: sacarDelHub });
+});
+
+// --- Publicar en el hub del cliente -----------------------------------------
+// El navegador arma las imágenes (igual que al descargar) y las sube una por
+// una a pendiente-<vista>.png; "publicar" las pasa a publicado-<vista>.png de
+// una vez, así el cliente nunca ve una mezcla de versión vieja y nueva.
+
+router.post('/:id/publicado/:vista', async (req, res, next) => {
+  const t = buscar(req.params.id);
+  const vista = req.params.vista;
+  if (!t || !VISTAS_PUBLICABLES.includes(vista)) return res.status(404).json({ error: 'Testigo no encontrado' });
+  if (Number(req.get('content-length') || 0) > MAX_BYTES_PUBLICADO) return res.status(413).json({ error: 'La imagen es demasiado grande' });
+  try {
+    const buf = await leerCuerpo(req, MAX_BYTES_PUBLICADO);
+    if (dimensiones(buf)?.mime !== 'image/png') return res.status(400).json({ error: 'La imagen del testigo no es un PNG válido' });
+    await mkdir(carpeta(t.id), { recursive: true });
+    await writeFile(archivoPendiente(t.id, vista), buf);
+    res.status(201).json({ ok: true });
+  } catch (err) {
+    if (err.status === 413) return res.status(413).json({ error: 'La imagen es demasiado grande' });
+    next(err);
+  }
+});
+
+router.post('/:id/publicar', async (req, res, next) => {
+  const t = buscar(req.params.id);
+  if (!t) return res.status(404).json({ error: 'Testigo no encontrado' });
+  if (t.estado !== 'listo') return res.status(400).json({ error: 'Espera a que termine la captura' });
+  if (!t.cliente_id || !t.canal || !t.campana) {
+    return res.status(400).json({ error: 'Elige cliente, servicio y campaña antes de publicar' });
+  }
+  const pedidas = Array.isArray(req.body?.vistas) ? req.body.vistas.filter((v) => VISTAS_PUBLICABLES.includes(v)) : [];
+  if (!pedidas.length) return res.status(400).json({ error: 'No hay imágenes para publicar' });
+  try {
+    for (const v of pedidas) {
+      await access(archivoPendiente(t.id, v)).catch(() => {
+        throw Object.assign(new Error('Falta subir una de las imágenes. Vuelve a publicar.'), { status: 400 });
+      });
+    }
+    for (const v of VISTAS_PUBLICABLES) {
+      if (pedidas.includes(v)) await rename(archivoPendiente(t.id, v), archivoPublicado(t.id, v));
+      else await rm(archivoPublicado(t.id, v), { force: true });
+    }
+    const primera = !t.publicado_at;
+    db.prepare(
+      "UPDATE preview_testigos SET publicado_at = datetime('now'), publicado_por = ?, publicado_vistas = ? WHERE id = ?"
+    ).run(req.user.id, JSON.stringify(pedidas), t.id);
+    registrarActividad(req, {
+      actor: req.user,
+      accion: 'preview_testigo_publicar',
+      detalle: `${t.cliente_nombre} · ${t.canal_nombre || t.canal} · ${t.campana} · ${t.url}${primera ? '' : ' (actualizado)'}`,
+    });
+    res.json({ testigo: ficha(buscar(t.id), true) });
+  } catch (err) {
+    if (err.status === 400) return res.status(400).json({ error: err.message });
+    next(err);
+  }
+});
+
+router.post('/:id/despublicar', async (req, res) => {
+  const t = buscar(req.params.id);
+  if (!t) return res.status(404).json({ error: 'Testigo no encontrado' });
+  await despublicar(t.id);
+  registrarActividad(req, { actor: req.user, accion: 'preview_testigo_despublicar', detalle: `${t.campana || t.nombre} · ${t.url}` });
   res.json({ testigo: ficha(buscar(t.id), true) });
+});
+
+// Vista previa (para Admin) de una imagen tal como la ve el cliente.
+router.get('/:id/publicado/:vista', (req, res) => {
+  const t = buscar(req.params.id);
+  const vista = req.params.vista;
+  if (!t?.publicado_at || !parse(t.publicado_vistas, []).includes(vista)) return res.status(404).json({ error: 'No publicado' });
+  res.set({ 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=31536000, immutable' });
+  res.type('image/png').sendFile(archivoPublicado(t.id, vista));
 });
 
 router.delete('/:id', async (req, res) => {
@@ -350,13 +526,13 @@ function dimensiones(buf) {
   return null;
 }
 
-function leerCuerpo(req) {
+function leerCuerpo(req, max = MAX_BYTES) {
   return new Promise((resolve, reject) => {
     const partes = [];
     let bytes = 0;
     req.on('data', (c) => {
       bytes += c.length;
-      if (bytes > MAX_BYTES) {
+      if (bytes > max) {
         reject(Object.assign(new Error('grande'), { status: 413 }));
         req.destroy();
         return;

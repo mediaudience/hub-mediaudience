@@ -70,6 +70,124 @@ function EstadoChip({ estado }) {
   );
 }
 
+// Campañas del cliente en un servicio, con el nombre exacto del Sheet (el
+// mismo que ve el cliente en su pestaña Testigo).
+function useCampanas(clienteId, canal) {
+  const [estado, setEstado] = useState({ clave: "", campanas: [], cargando: false });
+  const clave = clienteId && canal ? `${clienteId}|${canal}` : "";
+  useEffect(() => {
+    if (!clave) return undefined;
+    let vivo = true;
+    setEstado((e) => ({ ...e, cargando: true }));
+    apiFetch(`${API}/opciones/campanas?cliente_id=${encodeURIComponent(clienteId)}&canal=${encodeURIComponent(canal)}`)
+      .then((r) => vivo && setEstado({ clave, campanas: r.campanas, cargando: false }))
+      .catch(() => vivo && setEstado({ clave, campanas: [], cargando: false }));
+    return () => {
+      vivo = false;
+    };
+  }, [clave]); // eslint-disable-line react-hooks/exhaustive-deps
+  return clave && estado.clave === clave ? estado : { campanas: [], cargando: !!clave };
+}
+
+const OTRO_NOMBRE = "__otro__";
+
+// Cliente -> Servicio -> Campaña. `valor` = {cliente_id, canal, campana}.
+// Con `permitirOtro`, la campaña puede quedar "por asignar" con un nombre
+// libre (la campaña todavía no llegó al Sheet); no se publica hasta elegirla.
+function DestinoSelector({ clientes, valor, onChange, permitirOtro = false, idBase, disabled = false }) {
+  const cliente = clientes.find((c) => String(c.id) === String(valor.cliente_id));
+  const servicios = cliente?.servicios ?? [];
+  const { campanas, cargando } = useCampanas(cliente?.id, valor.canal);
+  const opciones = valor.campana && !campanas.some((c) => c.campana === valor.campana) && valor.campana !== OTRO_NOMBRE
+    ? [{ campana: valor.campana, anunciante: "", mes: "" }, ...campanas]
+    : campanas;
+
+  return (
+    <>
+      <div>
+        <label htmlFor={`${idBase}-cliente`} className="block text-xs text-gray-500 mb-1">
+          Cliente
+        </label>
+        <select
+          id={`${idBase}-cliente`}
+          className={inputClass}
+          disabled={disabled}
+          value={valor.cliente_id ?? ""}
+          onChange={(e) => {
+            const c = clientes.find((x) => String(x.id) === e.target.value);
+            const canal = c?.servicios.length === 1 ? c.servicios[0].slug : "";
+            onChange({ cliente_id: e.target.value, canal, campana: "" });
+          }}
+        >
+          <option value="">Elige el cliente</option>
+          {clientes.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.nombre}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label htmlFor={`${idBase}-servicio`} className="block text-xs text-gray-500 mb-1">
+          Servicio
+        </label>
+        <select
+          id={`${idBase}-servicio`}
+          className={inputClass}
+          disabled={disabled || !cliente}
+          value={valor.canal ?? ""}
+          onChange={(e) => onChange({ ...valor, canal: e.target.value, campana: "" })}
+        >
+          <option value="">{cliente ? "Elige el servicio" : "—"}</option>
+          {servicios.map((s) => (
+            <option key={s.slug} value={s.slug}>
+              {s.nombre}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="min-w-0">
+        <label htmlFor={`${idBase}-campana`} className="block text-xs text-gray-500 mb-1">
+          Campaña
+        </label>
+        <select
+          id={`${idBase}-campana`}
+          className={inputClass}
+          disabled={disabled || !valor.canal}
+          value={valor.campana ?? ""}
+          onChange={(e) => onChange({ ...valor, campana: e.target.value })}
+        >
+          <option value="">{!valor.canal ? "—" : cargando ? "Cargando campañas…" : opciones.length ? "Elige la campaña" : "Sin campañas en el Sheet"}</option>
+          {opciones.map((c) => (
+            <option key={c.campana} value={c.campana}>
+              {c.campana}
+            </option>
+          ))}
+          {permitirOtro && valor.canal && <option value={OTRO_NOMBRE}>Aún no está en el Sheet (asignar después)</option>}
+        </select>
+      </div>
+    </>
+  );
+}
+
+function HubChip({ t }) {
+  if (!t.campana) {
+    return <span className="label-mono !text-[10px] rounded border border-semaphore-orange/50 text-semaphore-orange px-1.5 py-0.5 whitespace-nowrap">Sin campaña</span>;
+  }
+  if (!t.publicado_at) {
+    return <span className="label-mono !text-[10px] rounded border border-slate-300 text-gray-500 px-1.5 py-0.5 whitespace-nowrap">Sin publicar</span>;
+  }
+  return (
+    <span
+      className={`label-mono !text-[10px] rounded border px-1.5 py-0.5 whitespace-nowrap ${
+        t.cambios_sin_publicar ? "border-brand-magenta/40 text-brand-magenta" : "border-green-600/40 text-green-600"
+      }`}
+    >
+      {t.cambios_sin_publicar ? "Con cambios" : "Publicado"}
+    </span>
+  );
+}
+
 export default function PreviewTestigos() {
   const { id } = useParams();
   return id ? <Editor key={id} id={id} /> : <Lista />;
@@ -83,7 +201,8 @@ function Lista() {
   const navigate = useNavigate();
   const [datos, setDatos] = useState(null);
   const [error, setError] = useState("");
-  const [form, setForm] = useState({ nombre: "", cliente_id: "", url: "" });
+  const [form, setForm] = useState({ nombre: "", cliente_id: "", canal: "", campana: "", url: "" });
+  const [soloSinCampana, setSoloSinCampana] = useState(false);
   const [creando, setCreando] = useState(false);
   const [borrando, setBorrando] = useState(null);
 
@@ -112,7 +231,9 @@ function Lista() {
     setCreando(true);
     setError("");
     try {
-      const r = await apiFetch(API, { method: "POST", body: JSON.stringify(form) });
+      const otro = form.campana === OTRO_NOMBRE;
+      const body = { ...form, campana: otro ? "" : form.campana, nombre: otro ? form.nombre : "" };
+      const r = await apiFetch(API, { method: "POST", body: JSON.stringify(body) });
       navigate(`/admin/preview-testigos/${r.testigo.id}`);
     } catch (err) {
       setError(err.message);
@@ -130,17 +251,16 @@ function Lista() {
     }
   }
 
-  const cambiarCliente = (v) => {
-    setForm((f) => ({ ...f, cliente_id: v }));
-  };
+  const sinCampana = datos?.testigos.filter((t) => !t.campana).length ?? 0;
+  const visibles = (datos?.testigos ?? []).filter((t) => !soloSinCampana || !t.campana);
 
   return (
     <div className="max-w-6xl">
       <div className="mb-6">
         <h1 className="font-display font-medium text-gray-900 text-[28px] md:text-[34px] leading-tight tracking-tight">Preview Testigos</h1>
         <p className="mt-1 text-sm text-slate-label max-w-2xl">
-          Pon la URL del medio donde corre la campaña, sube las creatividades y descarga el testigo listo para el reporte: desktop, mobile y
-          una lámina 16:9.
+          Elige la campaña, pon la URL del medio donde corre y sube las creatividades. El testigo queda guardado en esa campaña y, cuando lo
+          publicas, el cliente lo ve en la pestaña Testigo de su servicio.
         </p>
       </div>
 
@@ -152,51 +272,51 @@ function Lista() {
 
       <Card className="p-5 mb-6" hover={false}>
         <h2 className="label-mono text-[10.5px] text-gray-500 mb-3">Nuevo testigo</h2>
-        <form onSubmit={crear} className="grid gap-3 md:grid-cols-[1fr_1fr_1.6fr_auto] items-end">
-          <div>
-            <label htmlFor="pt-cliente" className="block text-xs text-gray-500 mb-1">
-              Cliente
-            </label>
-            <select id="pt-cliente" className={inputClass} value={form.cliente_id} onChange={(e) => cambiarCliente(e.target.value)}>
-              <option value="">Sin cliente</option>
-              {datos?.clientes.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.nombre}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="pt-nombre" className="block text-xs text-gray-500 mb-1">
-              Campaña
-            </label>
-            <input
-              id="pt-nombre"
-              className={inputClass}
-              required
-              maxLength={160}
-              placeholder="Ej. CuidadoCapilar noviembre"
-              value={form.nombre}
-              onChange={(e) => setForm((f) => ({ ...f, nombre: e.target.value }))}
+        <form onSubmit={crear} className="grid gap-3">
+          <div className="grid gap-3 md:grid-cols-[1fr_0.8fr_1.8fr] items-end">
+            <DestinoSelector
+              idBase="pt-nuevo"
+              clientes={datos?.clientes ?? []}
+              valor={form}
+              permitirOtro
+              onChange={(v) => setForm((f) => ({ ...f, ...v }))}
             />
           </div>
-          <div>
-            <label htmlFor="pt-url" className="block text-xs text-gray-500 mb-1">
-              URL donde corre el anuncio
-            </label>
-            <input
-              id="pt-url"
-              type="url"
-              className={inputClass}
-              required
-              placeholder="https://www.medio.com/nota"
-              value={form.url}
-              onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))}
-            />
+          <div className={`grid gap-3 items-end ${form.campana === OTRO_NOMBRE ? "md:grid-cols-[1fr_1.6fr_auto]" : "md:grid-cols-[1fr_auto]"}`}>
+            {form.campana === OTRO_NOMBRE && (
+              <div>
+                <label htmlFor="pt-nombre" className="block text-xs text-gray-500 mb-1">
+                  Nombre provisorio
+                </label>
+                <input
+                  id="pt-nombre"
+                  className={inputClass}
+                  required
+                  maxLength={160}
+                  placeholder="Ej. CuidadoCapilar diciembre"
+                  value={form.nombre}
+                  onChange={(e) => setForm((f) => ({ ...f, nombre: e.target.value }))}
+                />
+              </div>
+            )}
+            <div>
+              <label htmlFor="pt-url" className="block text-xs text-gray-500 mb-1">
+                URL donde corre el anuncio
+              </label>
+              <input
+                id="pt-url"
+                type="url"
+                className={inputClass}
+                required
+                placeholder="https://www.medio.com/nota"
+                value={form.url}
+                onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))}
+              />
+            </div>
+            <button type="submit" className={btnPrimario} disabled={creando || !form.cliente_id || !form.canal || !form.campana}>
+              {creando ? "Creando…" : "Capturar"}
+            </button>
           </div>
-          <button type="submit" className={btnPrimario} disabled={creando}>
-            {creando ? "Creando…" : "Capturar"}
-          </button>
         </form>
         <p className="mt-3 text-xs text-gray-500">
           La captura tarda entre 30 y 60 segundos: se abre el medio como computadora y como celular, y se buscan solos los espacios de
@@ -212,13 +332,24 @@ function Lista() {
       {datos && datos.testigos.length === 0 && (
         <EmptyState message="Todavía no hay testigos. Crea el primero con la URL de un medio donde esté corriendo la campaña." />
       )}
+      {datos && sinCampana > 0 && (
+        <div className="mb-3 flex flex-wrap items-center gap-3 rounded-lg border border-semaphore-orange/40 bg-semaphore-orange/5 px-4 py-2.5 text-sm text-gray-700">
+          <span>
+            {sinCampana === 1 ? "1 testigo no tiene campaña asignada" : `${sinCampana} testigos no tienen campaña asignada`}: ábrelo y elige la campaña para
+            poder publicarlo.
+          </span>
+          <button type="button" className="text-xs underline" onClick={() => setSoloSinCampana((v) => !v)}>
+            {soloSinCampana ? "Ver todos" : "Ver solo esos"}
+          </button>
+        </div>
+      )}
       {datos && datos.testigos.length > 0 && (
         <Card className="overflow-hidden" hover={false}>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-line text-left">
-                  {["Campaña", "Cliente", "Medio", "Creatividades", "Estado", "Actualizado", "Por", ""].map((h) => (
+                  {["Campaña", "Medio", "Creatividades", "Captura", "Hub del cliente", "Actualizado", "Por", ""].map((h) => (
                     <th key={h} className="label-mono !text-[10.5px] text-gray-400 font-normal px-4 py-3 whitespace-nowrap">
                       {h}
                     </th>
@@ -226,18 +357,26 @@ function Lista() {
                 </tr>
               </thead>
               <tbody>
-                {datos.testigos.map((t) => (
+                {visibles.map((t) => (
                   <tr key={t.id} className="border-b border-line last:border-0 hover:bg-gray-50">
-                    <td className="px-4 py-3">
-                      <Link to={`/admin/preview-testigos/${t.id}`} className="text-gray-900 hover:text-brand-magenta font-medium">
+                    <td className="px-4 py-3 min-w-[260px]">
+                      <Link
+                        to={`/admin/preview-testigos/${t.id}`}
+                        className="text-gray-900 hover:text-brand-magenta font-medium [overflow-wrap:anywhere]"
+                      >
                         {t.nombre}
                       </Link>
+                      <div className="text-xs text-gray-500">
+                        {[t.cliente_nombre || "Sin cliente", t.canal_nombre].filter(Boolean).join(" · ")}
+                      </div>
                     </td>
-                    <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{t.cliente_nombre || "—"}</td>
                     <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{hostDe(t.url)}</td>
                     <td className="px-4 py-3 text-gray-600 tabular-nums">{t.n_creativos}</td>
                     <td className="px-4 py-3">
                       <EstadoChip estado={t.estado} />
+                    </td>
+                    <td className="px-4 py-3">
+                      <HubChip t={t} />
                     </td>
                     <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{formatoFecha(t.updated_at)}</td>
                     <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{t.creado_por_nombre || "—"}</td>
@@ -315,6 +454,11 @@ function Editor({ id }) {
   const [mostrarOtra, setMostrarOtra] = useState(false);
   const [fuentes, setFuentes] = useState(false);
   const [sobre, setSobre] = useState(false);
+  const [clientes, setClientes] = useState([]);
+  const [publicando, setPublicando] = useState(false);
+  const [confirmarQuitar, setConfirmarQuitar] = useState(false);
+  // Se editó algo después de publicar (el cliente sigue viendo lo anterior).
+  const [sucio, setSucio] = useState(false);
   const canvasRef = useRef(null);
   const renderRef = useRef(null);
   const guardarTimer = useRef(null);
@@ -326,6 +470,8 @@ function Editor({ id }) {
     try {
       const r = await apiFetch(`${API}/${id}`);
       setT(r.testigo);
+      setClientes(r.clientes ?? []);
+      setSucio(!!r.testigo.cambios_sin_publicar);
     } catch (err) {
       setError(err.message);
     }
@@ -372,6 +518,7 @@ function Editor({ id }) {
   const guardar = useCallback(
     (cambios) => {
       pendiente.current = { ...pendiente.current, ...cambios };
+      setSucio(true);
       clearTimeout(guardarTimer.current);
       guardarTimer.current = setTimeout(async () => {
         const body = pendiente.current;
@@ -447,7 +594,7 @@ function Editor({ id }) {
     if (vista === "lamina") {
       const d = t.desktop ? renderDispositivo("desktop", datosDev("desktop")).canvas : null;
       const m = t.mobile && capturas.mobile ? renderDispositivo("mobile", datosDev("mobile")).canvas : null;
-      r = { canvas: renderLamina({ desktop: d, mobile: m, campana: t.nombre, cliente: t.cliente_nombre, url: t.url, fecha: fechaLima(t.capturado_at) }) };
+      r = { canvas: renderLamina({ desktop: d, mobile: m, campana: t.campana || t.nombre, cliente: t.cliente_nombre, url: t.url, fecha: fechaLima(t.capturado_at) }) };
     } else {
       if (!t[vista] || !capturas[vista]) return;
       r = renderDispositivo(vista, datosDev(vista, sel));
@@ -602,7 +749,10 @@ function Editor({ id }) {
       }
       setSubiendo((n) => n - 1);
     }
-    if (ultimo) setT(ultimo);
+    if (ultimo) {
+      setT(ultimo);
+      setSucio(true);
+    }
     if (errores.length) setError(errores.join(" "));
     else setAviso(`${lista.length === 1 ? "Creatividad cargada" : `${lista.length} creatividades cargadas`} y colocadas en sus espacios.`);
   }
@@ -612,6 +762,7 @@ function Editor({ id }) {
     try {
       const r = await apiFetch(`${API}/${id}/creativos/${c.id}`, { method: "DELETE" });
       setT(r.testigo);
+      setSucio(true);
     } catch (err) {
       setError(err.message);
     }
@@ -622,6 +773,7 @@ function Editor({ id }) {
     try {
       const r = await apiFetch(`${API}/${id}/capturar`, { method: "POST" });
       setT(r.testigo);
+      setSucio(true);
       setCapturas({});
       setSel(null);
     } catch (err) {
@@ -642,6 +794,92 @@ function Editor({ id }) {
     }
   }
 
+  // Arma las mismas imágenes que "Descargar los 3" y las publica en la
+  // campaña: el cliente las ve en la pestaña Testigo de ese servicio.
+  function canvasesDelTestigo() {
+    const dev = (d) => renderDispositivo(d, datosDev(d)).canvas;
+    const out = {};
+    if (t.desktop && capturas.desktop) out.desktop = dev("desktop");
+    if (t.mobile && capturas.mobile) out.mobile = dev("mobile");
+    out.lamina = renderLamina({
+      desktop: out.desktop || null,
+      mobile: out.mobile || null,
+      campana: t.campana || t.nombre,
+      cliente: t.cliente_nombre,
+      url: t.url,
+      fecha: fechaLima(t.capturado_at),
+    });
+    const k = 480 / out.lamina.width;
+    const mini = document.createElement("canvas");
+    mini.width = 480;
+    mini.height = Math.round(out.lamina.height * k);
+    const ctx = mini.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(out.lamina, 0, 0, mini.width, mini.height);
+    out.miniatura = mini;
+    return out;
+  }
+
+  async function publicar() {
+    setPublicando(true);
+    setError("");
+    try {
+      await guardarYa();
+      await cargarFuentes();
+      const canvases = canvasesDelTestigo();
+      const vistas = Object.keys(canvases);
+      for (const v of vistas) {
+        const blob = await new Promise((resolve) => canvases[v].toBlob(resolve, "image/png"));
+        const res = await fetch(`${API}/${id}/publicado/${v}`, {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "image/png" },
+          body: blob,
+        });
+        if (!res.ok) throw new Error((await res.json().catch(() => null))?.error || "No se pudo subir la imagen");
+      }
+      const r = await apiFetch(`${API}/${id}/publicar`, { method: "POST", body: JSON.stringify({ vistas }) });
+      const primera = !t.publicado_at;
+      setT(r.testigo);
+      setSucio(false);
+      setAviso(primera ? "Publicado: el cliente ya lo ve en la pestaña Testigo de su campaña." : "Listo: el cliente ya ve la versión nueva.");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setPublicando(false);
+    }
+  }
+
+  async function quitarDelHub() {
+    try {
+      const r = await apiFetch(`${API}/${id}/despublicar`, { method: "POST" });
+      setT(r.testigo);
+      setConfirmarQuitar(false);
+      setAviso("Se quitó del hub del cliente.");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  async function cambiarDestino(v) {
+    const cambiaLugar =
+      String(v.cliente_id || "") !== String(t.cliente_id || "") || (v.canal || "") !== (t.canal || "") || (v.campana || "") !== (t.campana || "");
+    if (t.publicado_at && cambiaLugar && !window.confirm("Este testigo ya está publicado. Si cambias la campaña, se quita del hub del cliente hasta que lo vuelvas a publicar. ¿Seguir?")) {
+      return;
+    }
+    await guardarYa();
+    try {
+      const r = await apiFetch(`${API}/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ cliente_id: v.cliente_id || null, canal: v.canal || null, campana: v.campana === OTRO_NOMBRE ? null : v.campana || null }),
+      });
+      setT(r.testigo);
+      if (r.sacado_del_hub) setAviso("Se quitó del hub del cliente porque cambió la campaña. Publícalo de nuevo cuando esté listo.");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   async function descargar(cual) {
     await cargarFuentes();
     const hechos = [];
@@ -653,7 +891,7 @@ function Editor({ id }) {
           ? renderLamina({
               desktop: t.desktop && capturas.desktop ? dev("desktop") : null,
               mobile: t.mobile && capturas.mobile ? dev("mobile") : null,
-              campana: t.nombre,
+              campana: t.campana || t.nombre,
               cliente: t.cliente_nombre,
               url: t.url,
               fecha: fechaLima(t.capturado_at),
@@ -722,6 +960,60 @@ function Editor({ id }) {
           </button>
         </div>
       </div>
+
+      <Card className="p-4 mb-4" hover={false}>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 className="font-display text-sm font-semibold text-gray-900">Campaña en el hub del cliente</h2>
+          <HubChip t={{ ...t, cambios_sin_publicar: sucio }} />
+        </div>
+        <div className="grid gap-3 lg:grid-cols-[1fr_0.8fr_2fr_auto] items-end">
+          <DestinoSelector
+            idBase="pt-destino"
+            clientes={clientes}
+            valor={{ cliente_id: t.cliente_id ?? "", canal: t.canal ?? "", campana: t.campana ?? "" }}
+            onChange={cambiarDestino}
+            disabled={publicando}
+          />
+          <div className="flex flex-wrap gap-2">
+            {(!t.publicado_at || sucio) && (
+              <button
+                type="button"
+                className={btnPrimario}
+                disabled={publicando || t.estado !== "listo" || !capturas.desktop || !t.campana}
+                onClick={publicar}
+                title={!t.campana ? "Elige la campaña para poder publicar" : undefined}
+              >
+                {publicando ? "Publicando…" : t.publicado_at ? "Publicar cambios" : "Publicar"}
+              </button>
+            )}
+            {t.publicado_at &&
+              (confirmarQuitar ? (
+                <span className="inline-flex items-center gap-2">
+                  <span className="text-xs text-gray-500">¿Quitar del hub?</span>
+                  <button type="button" className="text-xs text-red-600 hover:underline" onClick={quitarDelHub}>
+                    Sí, quitar
+                  </button>
+                  <button type="button" className="text-xs text-gray-500 hover:underline" onClick={() => setConfirmarQuitar(false)}>
+                    No
+                  </button>
+                </span>
+              ) : (
+                <button type="button" className={btnClass} onClick={() => setConfirmarQuitar(true)}>
+                  Quitar del hub
+                </button>
+              ))}
+          </div>
+        </div>
+        <p className="mt-2 text-xs text-gray-500">
+          {!t.campana
+            ? `Elige la campaña tal como figura en el Sheet${t.nombre ? ` (este testigo se llamaba "${t.nombre}")` : ""}. Después podrás publicarlo.`
+            : t.publicado_at
+              ? `Publicado el ${formatoFecha(t.publicado_at)}. El cliente lo ve en ${t.canal_nombre || "su servicio"} › Rendimiento General › Testigo.${
+                  sucio ? " Hiciste cambios: publícalos para que el cliente vea la versión nueva." : ""
+                }`
+              : "Revisa el testigo y publícalo cuando esté listo: el cliente lo verá en la pestaña Testigo de esta campaña."}
+        </p>
+      </Card>
 
       {mostrarOtra && (
         <Card className="p-4 mb-4" hover={false}>

@@ -524,4 +524,25 @@ db.exec(`
 `)
 db.exec('CREATE INDEX IF NOT EXISTS idx_preview_testigo_creativos_testigo ON preview_testigo_creativos (testigo_id)')
 
+// Testigos guardados en su campaña (2026-12-14, pedido de Jose): cada testigo
+// queda en cliente + servicio (canal = slug de cliente_canales) + campaña
+// (nombre exacto de la campaña del Sheet). El cliente lo ve en la pestaña
+// Testigo de ese servicio solo cuando Raiza lo publica (publicado_at): las
+// imágenes ya armadas (publicado-<vista>.png) se guardan junto a la captura.
+{
+  const cols = db.prepare('PRAGMA table_info(preview_testigos)').all().map((c) => c.name)
+  const nuevas = {
+    canal: 'TEXT',
+    campana: 'TEXT',
+    anunciante: 'TEXT',
+    publicado_at: 'TEXT',
+    publicado_por: 'INTEGER REFERENCES users(id)',
+    publicado_vistas: 'TEXT',
+  }
+  for (const [col, tipo] of Object.entries(nuevas)) {
+    if (!cols.includes(col)) db.exec(`ALTER TABLE preview_testigos ADD COLUMN ${col} ${tipo}`)
+  }
+}
+db.exec('CREATE INDEX IF NOT EXISTS idx_preview_testigos_campana ON preview_testigos (cliente_id, canal, campana)')
+
 export default db

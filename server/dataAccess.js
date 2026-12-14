@@ -200,6 +200,120 @@ async function leerDatasets(dir) {
   return Object.fromEntries(RENDIMIENTO_TAB_KEYS.map((key, i) => [key, valores[i]]));
 }
 
+// --- Testigos de Preview Testigos publicados en su campaña -------------------
+// (2026-12-14) Raiza guarda cada testigo en cliente + servicio + campaña y lo
+// publica; aparece en la pestaña Testigo de ese servicio junto al link de
+// Drive del Sheet. Solo los publicados (publicado_at) salen de acá.
+
+function slugDeDir(canalDir) {
+  return getCanalesActivos().find((c) => c.dir === canalDir)?.slug;
+}
+
+function parseLista(json) {
+  try {
+    const v = JSON.parse(json || '[]');
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+}
+
+const hostDe = (url) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+};
+
+function publicadosDelCanal(slug, { clienteId, anunciantes } = {}) {
+  let sql = `SELECT t.id, t.cliente_id, c.nombre AS cliente_nombre, t.campana, t.anunciante, t.url,
+                    t.publicado_at, t.publicado_vistas
+             FROM preview_testigos t JOIN clientes c ON c.id = t.cliente_id
+             WHERE t.publicado_at IS NOT NULL AND t.canal = ? AND t.campana IS NOT NULL`;
+  const args = [slug];
+  if (clienteId) {
+    sql += ' AND t.cliente_id = ?';
+    args.push(clienteId);
+  }
+  const filas = db.prepare(`${sql} ORDER BY t.publicado_at, t.id`).all(...args);
+  return anunciantes ? filas.filter((t) => anunciantes.includes(t.anunciante)) : filas;
+}
+
+// Pega los testigos publicados a la fila de su campaña en la pestaña Testigo
+// (`hub`: [{id, medio, url, vistas, v}]). Si el Sheet todavía no tiene fila de
+// testigo para esa campaña, se arma una con los datos de Detalle Diario.
+function adjuntarTestigosHub(testigoRows, diarioRows, publicados) {
+  const clave = (cliente, campana) => `${cliente}\u0000${campana}`;
+  const filas = testigoRows.map((r) => ({ ...r }));
+  // Una campaña puede tener varias filas (una por formato: Display, Rich
+  // Media...). Los testigos de Preview Testigos son de banners IAB, así que van
+  // a la fila de Display si la hay; si no, a la primera de la campaña.
+  const porClave = new Map();
+  for (const r of filas) {
+    const k = clave(r.cliente, r.campana);
+    const actual = porClave.get(k);
+    if (!actual || (!/display/i.test(actual.formato || '') && /display/i.test(r.formato || ''))) porClave.set(k, r);
+  }
+  for (const t of publicados) {
+    const k = clave(t.cliente_nombre, t.campana);
+    let fila = porClave.get(k);
+    if (!fila) {
+      const base = diarioRows.find((r) => r.cliente === t.cliente_nombre && r.campana === t.campana);
+      fila = {
+        campana: t.campana,
+        anunciante: base?.anunciante ?? t.anunciante,
+        motivo: base?.motivo ?? '',
+        mes: base?.mes ?? '',
+        formato: base?.formato ?? '',
+        cliente: t.cliente_nombre,
+        link: null,
+      };
+      filas.push(fila);
+      porClave.set(k, fila);
+    }
+    (fila.hub ??= []).push({
+      id: t.id,
+      medio: hostDe(t.url),
+      url: t.url,
+      vistas: parseLista(t.publicado_vistas),
+      v: t.publicado_at,
+    });
+  }
+  return filas;
+}
+
+// Campañas de un cliente en un servicio (Detalle Diario + Testigo del Sheet),
+// la más reciente primero -- alimenta el selector de Campaña de Preview
+// Testigos, para que el nombre siempre coincida con el del hub.
+export async function getCampanasClienteCanal(clienteId, slug) {
+  const dir = getDirDeCanal(slug);
+  if (!dir) return [];
+  const base = clienteDataDir(clienteId, dir);
+  const [diario, testigo] = await Promise.all([readJson(path.join(base, 'diario.json')), readJson(path.join(base, 'testigo.json'))]);
+  const porCampana = new Map();
+  for (const r of [...(diario ?? []), ...(testigo ?? [])]) {
+    if (!r?.campana) continue;
+    const prev = porCampana.get(r.campana);
+    const fecha = r.fecha || '';
+    if (!prev) porCampana.set(r.campana, { campana: r.campana, anunciante: r.anunciante || '', mes: r.mes || '', ultima: fecha });
+    else if (fecha > prev.ultima) prev.ultima = fecha;
+  }
+  return [...porCampana.values()].sort((a, b) => b.ultima.localeCompare(a.ultima) || a.campana.localeCompare(b.campana, 'es'));
+}
+
+// ¿Este usuario puede ver la imagen publicada de este testigo? Mismas reglas
+// que la pestaña Testigo: Admin/Super Admin todo; el resto, solo clientes
+// visibles con ese servicio contratado y anunciantes que tenga habilitados.
+export function puedeVerTestigoHub(user, t) {
+  if (!t?.publicado_at || !t.cliente_id || !t.canal) return false;
+  if (VE_TODO_SIN_FILTRO.includes(user.rol)) return true;
+  const dir = getDirDeCanal(t.canal);
+  if (!dir) return false;
+  if (!getClienteIdsConCanal(getClienteIdsVisibles(user), dir).includes(t.cliente_id)) return false;
+  return getAnunciantesVisibles(user.id, t.cliente_id).includes(t.anunciante);
+}
+
 // Cada fila de diario/geo/testigo ya trae su propio `anunciante` (columna del
 // Sheet, ver canalMetricas.js) -- ya no hace falta cruzar contra
 // campanasServidas.json como antes de esta reestructuración.
@@ -210,7 +324,8 @@ export async function getRendimientoGeneral(canalDir, user) {
     const campanas = [...new Set(diarioRows.map((r) => r.campana))];
     const anunciantes = [...new Set(diarioRows.map((r) => r.anunciante).filter(Boolean))];
     const clientes = [...new Set(diarioRows.map((r) => r.cliente).filter(Boolean))];
-    return { diario: diarioRows, geo: geo ?? [], testigo: testigo ?? [], metas: metas ?? [], campanas, anunciantes, clientes, sinDatos: false };
+    const testigoConHub = adjuntarTestigosHub(testigo ?? [], diarioRows, publicadosDelCanal(slugDeDir(canalDir)));
+    return { diario: diarioRows, geo: geo ?? [], testigo: testigoConHub, metas: metas ?? [], campanas, anunciantes, clientes, sinDatos: false };
   }
 
   // usuario_externo / usuario_interno: cada cliente visible que haya
@@ -232,7 +347,11 @@ export async function getRendimientoGeneral(canalDir, user) {
       return {
         diario: filtrar(datasets.diario),
         geo: filtrar(datasets.geo),
-        testigo: filtrar(datasets.testigo),
+        testigo: adjuntarTestigosHub(
+          filtrar(datasets.testigo),
+          filtrar(datasets.diario),
+          publicadosDelCanal(slugDeDir(canalDir), { clienteId: id, anunciantes: misAnunciantes })
+        ),
         metas: filtrar(datasets.metas),
         sinDatos: RENDIMIENTO_TAB_KEYS.every((key) => datasets[key] === null),
       };

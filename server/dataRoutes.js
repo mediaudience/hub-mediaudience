@@ -1,7 +1,9 @@
 import { Router } from 'express';
 import { requireUser } from './middleware.js';
 import { perfilPuedeVer } from '../shared/perfilesInterno.js';
-import { getCanalesPublicos, getDirDeCanal, getRendimientoGeneral, getClientesVisibles } from './dataAccess.js';
+import { getCanalesPublicos, getDirDeCanal, getRendimientoGeneral, getClientesVisibles, puedeVerTestigoHub } from './dataAccess.js';
+import { archivoPublicado, VISTAS_PUBLICABLES } from './previewTestigosArchivos.js';
+import db from './db.js';
 
 const router = Router();
 router.use(requireUser);
@@ -23,6 +25,30 @@ router.get('/clientes-visibles', (req, res) => {
     return res.status(403).json({ error: 'No autorizado' });
   }
   res.json({ clientes: getClientesVisibles(req.user) });
+});
+
+// Imagen de un testigo publicado por Raiza en la campaña (Preview Testigos ->
+// pestaña Testigo del cliente). Mismas reglas de acceso que la pestaña.
+router.get('/testigos-hub/:id/:vista', (req, res) => {
+  if (req.user.rol === 'usuario_interno' && !perfilPuedeVer(req.user.perfil, 'campanas')) {
+    return res.status(403).json({ error: 'No autorizado' });
+  }
+  const vista = req.params.vista;
+  const t = db
+    .prepare('SELECT id, cliente_id, canal, anunciante, publicado_at, publicado_vistas FROM preview_testigos WHERE id = ?')
+    .get(Number(req.params.id));
+  let vistas = [];
+  try {
+    vistas = JSON.parse(t?.publicado_vistas || '[]');
+  } catch {
+    vistas = [];
+  }
+  if (!t || !VISTAS_PUBLICABLES.includes(vista) || !vistas.includes(vista) || !puedeVerTestigoHub(req.user, t)) {
+    return res.status(404).json({ error: 'Testigo no encontrado' });
+  }
+  res.set({ 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=31536000, immutable' });
+  if (req.query.descargar) res.attachment(`Testigo_${t.id}_${vista}.png`);
+  res.type('image/png').sendFile(archivoPublicado(t.id, vista));
 });
 
 router.param('canal', (req, res, next, canal) => {
