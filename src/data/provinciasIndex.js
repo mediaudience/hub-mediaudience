@@ -19,6 +19,9 @@ import { normalizarUbicacion } from "./geoCoordenadas";
 
 const CARGADORES = {
   Ecuador: () => import("./provincias/ecuador.json"),
+  // Perú por departamentos (geoBoundaries ADM1, dominio público, simplificado
+  // con mapshaper 2026-12-14). Lima Metropolitana va unida a Lima.
+  Peru: () => import("./provincias/peru.json"),
 };
 
 export const PAISES_CON_PROVINCIAS = Object.keys(CARGADORES);
@@ -36,6 +39,15 @@ const ALIAS_EXTRA = {
   "francisco de orellana": "Orellana",
   "provincia de santo domingo": "Santo Domingo de los Tsáchilas",
   "santo domingo": "Santo Domingo de los Tsáchilas",
+  "islas galapagos": "Galápagos",
+  "provincia de islas galapagos": "Galápagos",
+  // Perú: formas que llegan en los Sheets de clientes PE.
+  "lima metropolitana": "Lima",
+  "lima provincias": "Lima",
+  "lima region": "Lima",
+  "region lima": "Lima",
+  "el callao": "Callao",
+  "provincia constitucional del callao": "Callao",
 };
 
 const cache = new Map(); // país -> Map(clave normalizada -> feature GeoJSON)
@@ -56,6 +68,8 @@ export async function indiceProvinciasDe(pais) {
     indice.set(`provincia de ${base}`, f);
     indice.set(`provincia del ${base}`, f);
     indice.set(base, f);
+    indice.set(`departamento de ${base}`, f);
+    indice.set(`region ${base}`, f);
   }
   for (const [alias, nombreProvincia] of Object.entries(ALIAS_EXTRA)) {
     const destino = coleccion.features.find((f) => f.properties.name === nombreProvincia);

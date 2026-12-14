@@ -12,6 +12,23 @@ import PerformanceResumen from "../components/performance/PerformanceResumen";
 import { formatNumber, formatCurrency, formatUSD } from "../utils/format";
 import { downloadCSV } from "../utils/csv";
 import { useClienteActivo } from "../context/ClienteActivoContext";
+import { useParams } from "react-router-dom";
+import ResumenCampana from "../components/reporte/ResumenCampana";
+import ListaCampanas, { resumirCampanas } from "../components/reporte/ListaCampanas";
+import CabeceraCampana from "../components/reporte/CabeceraCampana";
+import TablaDiaria from "../components/reporte/TablaDiaria";
+import EmbudoVistas from "../components/reporte/EmbudoVistas";
+import MapaProvincias, { usePaisDeProvincias } from "../components/reporte/MapaProvincias";
+import { metricasDisponibles } from "../components/reporte/util";
+
+const NOMBRE_SERVICIO = {
+  programatico: "Programático",
+  youtube: "YouTube",
+  "push-notification": "Push Notification",
+  "ctv-ott": "CTV-OTT",
+  tiktok: "TikTok",
+  performance: "Performance",
+};
 
 const SIN_FILAS = [];
 
@@ -65,13 +82,27 @@ function calcularKpi(kpi, rows) {
 // datos sean bien distintos entre sí.
 export default function ChannelRendimientoGeneral({ data, uiTabs }) {
   const { clientes, clienteActivo, setClienteActivo } = useClienteActivo();
-  const [tabKey, setTabKey] = useState(uiTabs[0].key);
+  const { canal } = useParams();
+  const servicio = NOMBRE_SERVICIO[canal] ?? canal;
+  // Rediseño 2026-12-14: pestaña "Resumen" como pantalla principal de cada
+  // servicio (lista de campañas en tarjetas o el resumen de la campaña
+  // elegida). Performance ya tiene su propio resumen con metas: ahí no se
+  // agrega otro.
+  const tieneResumenPropio = uiTabs.some((t) => t.vista === "performance-resumen");
+  const tabsVista = useMemo(
+    () =>
+      tieneResumenPropio
+        ? uiTabs
+        : [{ key: "resumen", label: "Resumen", source: uiTabs[0].source, columns: uiTabs[0].columns, kpis: [], vista: "resumen-auto" }, ...uiTabs],
+    [uiTabs, tieneResumenPropio]
+  );
+  const [tabKey, setTabKey] = useState(tabsVista[0].key);
   const [campana, setCampana] = useState(null);
   const [anunciante, setAnunciante] = useState(null);
   const [motivo, setMotivo] = useState(null);
   const [periodo, setPeriodo] = useState(null);
 
-  const tab = uiTabs.find((t) => t.key === tabKey) ?? uiTabs[0];
+  const tab = tabsVista.find((t) => t.key === tabKey) ?? tabsVista[0];
   const datasetCrudo = data[tab.source] ?? SIN_FILAS;
   const tieneCampanaAnunciante = datasetCrudo.length === 0 || "campana" in datasetCrudo[0];
 
@@ -133,7 +164,39 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
     [data.metas, clienteActivo, campana, anunciante]
   );
 
-  const handleDownload = () => downloadCSV(tab.key, filas, tab.columns);
+  const handleDownload = () => downloadCSV(tab.key === "resumen" ? uiTabs[0].key : tab.key, filas, tab.columns);
+
+  // Contexto de campaña para el rediseño: filas diarias con los mismos
+  // filtros (sin depender de la pestaña abierta), campañas presentes y, si
+  // queda una sola, su cabecera y su Resumen.
+  const diarioSrc = uiTabs[0].source;
+  const filasDiario = useMemo(
+    () =>
+      (data[diarioSrc] ?? SIN_FILAS).filter(
+        (r) =>
+          (!clienteActivo || r.cliente === clienteActivo) &&
+          (!campana || r.campana === campana) &&
+          (!anunciante || r.anunciante === anunciante) &&
+          (!motivo || r.motivo === motivo) &&
+          dentroDelPeriodo(r.fecha, periodo)
+      ),
+    [data, diarioSrc, clienteActivo, campana, anunciante, motivo, periodo]
+  );
+  const infoCampanas = useMemo(() => resumirCampanas(filasDiario), [filasDiario]);
+  const unaCampana = infoCampanas.length === 1 ? infoCampanas[0] : null;
+  const metricasServicio = useMemo(() => metricasDisponibles(uiTabs, diarioSrc, filasDiario), [uiTabs, diarioSrc, filasDiario]);
+  const testigosCampana = useMemo(
+    () =>
+      unaCampana
+        ? (data.testigo ?? SIN_FILAS).filter((r) => r.campana === unaCampana.campana && (!clienteActivo || r.cliente === clienteActivo))
+        : SIN_FILAS,
+    [data.testigo, unaCampana, clienteActivo]
+  );
+  const mediosConTestigo = testigosCampana.reduce((s, t) => s + (t.hub?.length ?? 0), 0);
+  const filasGeo = tab.key === "geo" ? filas : SIN_FILAS;
+  const mapa = usePaisDeProvincias(filasGeo);
+  const irA = (destino) => setTabKey(destino === "testigo" ? "testigo" : uiTabs[0].key);
+  const agruparPorDia = !!unaCampana && tab.source === diarioSrc && tab.columns.some((c) => c.key === "fecha") && tab.vista !== "performance-resumen";
 
   // "Cliente" acá pega directo sobre el mismo estado global de "Cliente
   // activo" (Navbar) -- no es un filtro local aparte -- para que elegirlo
@@ -170,8 +233,24 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
         showDownload={false}
       />
 
+      {unaCampana && !tieneResumenPropio && (
+        <CabeceraCampana
+          info={unaCampana}
+          servicio={servicio}
+          testigosMedios={mediosConTestigo}
+          onVolver={
+            campana
+              ? () => {
+                  setCampana(null);
+                  setTabKey("resumen");
+                }
+              : undefined
+          }
+        />
+      )}
+
       <Tabs
-        tabs={uiTabs.map((t) => ({ key: t.key, label: t.label }))}
+        tabs={tabsVista.map((t) => ({ key: t.key, label: t.label }))}
         active={tabKey}
         onChange={setTabKey}
         actions={<DownloadButton variant="solid" onDownload={filas.length > 0 ? handleDownload : undefined} />}
@@ -188,15 +267,43 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
 
         {tab.key === "detalle-diario" && <EvolucionDiariaChart rows={filas} columns={tab.columns} />}
 
-        {tab.vista === "performance-resumen" ? (
+        {tab.key === "detalle-vistas" && <EmbudoVistas filas={filas} />}
+
+        {tab.key === "geo" && mapa.pais && (
+          <div className="mb-6 flex flex-col gap-4">
+            <MapaProvincias rows={filas} columns={tab.columns} pais={mapa.pais} indice={mapa.indice} />
+            <GeoResumen rows={filas} columns={tab.columns} />
+          </div>
+        )}
+
+        {tab.vista === "resumen-auto" ? (
+          unaCampana ? (
+            <ResumenCampana filas={filasDiario} testigos={testigosCampana} metricas={metricasServicio} onIrA={irA} prefiereVistas={canal === "youtube" || canal === "ctv-ott"} />
+          ) : infoCampanas.length > 1 ? (
+            <ListaCampanas
+              filas={filasDiario}
+              metricas={metricasServicio}
+              servicio={servicio}
+              prefiereVistas={canal === "youtube" || canal === "ctv-ott"}
+              onElegir={(c) => {
+                setCampana(c);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
+          ) : (
+            <p className="py-16 text-center text-gray-500">No hay datos para los filtros elegidos.</p>
+          )
+        ) : tab.vista === "performance-resumen" ? (
           <PerformanceResumen filas={filas} metas={metas} />
+        ) : agruparPorDia ? (
+          <TablaDiaria filas={filas} columns={tab.columns} />
         ) : tab.key === "testigo" ? (
           <TestigoTable rows={filas} columns={tab.columns.filter((c) => c.key !== "link")} />
         ) : (
           <MetricsTable rows={filas} columns={tab.columns} showTotals={!!tab.totales} />
         )}
 
-        {tab.key === "geo" && (
+        {tab.key === "geo" && mapa.listo && !mapa.pais && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start mt-6">
             <GeoResumen rows={filas} columns={tab.columns} />
             <GeoMap rows={filas} columns={tab.columns} />

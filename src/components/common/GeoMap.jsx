@@ -20,8 +20,9 @@ const PAD = 32;
 // Rampa secuencial (magnitud) en el tono de marca -- un solo hue, más oscuro
 // = más impresiones. No es una paleta categórica (no aplica el validador de
 // pares CVD de la skill de dataviz, que es para identidad, no magnitud).
-const RAMPA_CLARA = [246, 217, 231];
-const RAMPA_OSCURA = [122, 20, 69];
+// 2026-12-14: rampa Signal (azul) sobre fondo oscuro -- poca entrega = azul profundo, mucha = azul claro.
+const RAMPA_CLARA = [19, 41, 74];
+const RAMPA_OSCURA = [149, 205, 255];
 function colorPorMagnitud(t) {
   const mezclar = (i) => Math.round(RAMPA_CLARA[i] + (RAMPA_OSCURA[i] - RAMPA_CLARA[i]) * t);
   return `rgb(${mezclar(0)}, ${mezclar(1)}, ${mezclar(2)})`;

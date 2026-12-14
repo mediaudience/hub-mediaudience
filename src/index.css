@@ -240,3 +240,25 @@ select option:checked {
     opacity: 0;
   }
 }
+
+/* ---------- Reporte rediseñado (2026-12-14): movimiento ---------- */
+@keyframes rep-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes rep-crece { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes rep-crece-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rep-dibuja { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rep-aparece { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rep-ping { to { transform: scale(3.2); opacity: 0; } }
+@keyframes rep-late { 0%, 100% { box-shadow: 0 0 0 0 rgba(63, 221, 176, 0.55); } 70% { box-shadow: 0 0 0 6px rgba(63, 221, 176, 0); } }
+@keyframes rep-late-azul { 0%, 100% { box-shadow: 0 0 0 0 rgba(88, 176, 255, 0.6); } 70% { box-shadow: 0 0 0 6px rgba(88, 176, 255, 0); } }
+.rep-entra { animation: rep-entra 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rep-crece { transform-box: fill-box; transform-origin: 50% 100%; animation: rep-crece 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rep-crece-x { transform-origin: 0 50%; animation: rep-crece-x 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: 0.35s; }
+@keyframes rep-revela { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.rep-revela { animation: rep-revela 1.3s ease-out both; animation-delay: 0.25s; }
+.rep-aparece { animation: rep-aparece 0.6s ease both; }
+.rep-ping { transform-box: fill-box; transform-origin: center; animation: rep-ping 1.8s ease-out infinite; }
+.rep-late { animation: rep-late 2.4s ease-out infinite; }
+.rep-late-azul { animation: rep-late-azul 2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .rep-entra, .rep-crece, .rep-crece-x, .rep-revela, .rep-aparece, .rep-ping, .rep-late, .rep-late-azul { animation: none; }
+}
