@@ -16,5 +16,23 @@
     "formato": "Push Premium Video",
     "link": "https://drive.google.com/drive/folders/1UXoRhHTLSMuBHXdDQ8VbwB8MuYn8Z6GZ?usp=sharing",
     "cliente": "PE_Te Apuesto"
+  },
+  {
+    "campana": "PE_TeApuesto_CasinoOnline_Bonificado_01Diciembre2026",
+    "anunciante": "PE_TeApuesto",
+    "motivo": "Diciembre_CasinoOnline_Bonificado",
+    "mes": "Diciembre",
+    "formato": "Push Programático",
+    "link": "",
+    "cliente": "PE_Te Apuesto"
+  },
+  {
+    "campana": "PE_TeApuesto_CasinoOnline_01Diciembre2026",
+    "anunciante": "PE_TeApuesto",
+    "motivo": "Diciembre_CasinoOnline",
+    "mes": "Diciembre",
+    "formato": "Push Premium Video",
+    "link": "",
+    "cliente": "PE_Te Apuesto"
   }
 ]

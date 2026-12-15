@@ -11,6 +11,7 @@ import { registrarActividad } from './activityLog.js';
 import { syncCliente, syncClienteServicio } from '../scripts/syncSheets.js';
 import { syncGestionPais } from '../scripts/syncGestionSheets.js';
 import { PERFILES_INTERNO, veTodosLosClientesDelPais } from '../shared/perfilesInterno.js';
+import { tienePermisoReportes } from './reportesFinales.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, '..', 'src', 'data');
@@ -669,7 +670,7 @@ function toPublicUsuario(u) {
     pais: u.rol === ROL_CON_CLIENTES_ASIGNADOS ? u.pais ?? null : null,
     perfil: u.rol === ROL_CON_CLIENTES_ASIGNADOS ? u.perfil ?? null : null,
     gestionVeTodosPaises: u.rol === ROL_CON_CLIENTES_ASIGNADOS ? !!u.gestion_ve_todos_paises : false,
-    puedeReportesFinales: u.rol === 'super_admin' || (u.rol === 'admin' && !!u.puede_reportes_finales),
+    puedeReportesFinales: tienePermisoReportes(u.rol, u.perfil, u.puede_reportes_finales),
     anunciantesPorCliente: getAnunciantesPorClienteDeUsuario(u.id),
     activo: !!u.activo,
     createdAt: u.created_at,

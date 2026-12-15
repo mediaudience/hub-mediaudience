@@ -10,5 +10,17 @@
     "clicsTotales": 3047,
     "ctr": 0.23,
     "cliente": "PE_Te Apuesto"
+  },
+  {
+    "campana": "PE_TeApuesto_CasinoOnline_01Diciembre2026",
+    "anunciante": "PE_TeApuesto",
+    "motivo": "Diciembre_CasinoOnline",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Lima Metropolitana",
+    "impresionesTotales": 598585,
+    "clicsTotales": 1443,
+    "ctr": 0.24,
+    "cliente": "PE_Te Apuesto"
   }
 ]

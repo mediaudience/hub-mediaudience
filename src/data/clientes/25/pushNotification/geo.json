@@ -82,5 +82,89 @@
     "clicsTotales": 325,
     "ctr": 7.16,
     "cliente": "PE_Te Apuesto"
+  },
+  {
+    "campana": "PE_TeApuesto_CasinoOnline_Bonificado_01Diciembre2026",
+    "anunciante": "PE_TeApuesto",
+    "motivo": "Diciembre_CasinoOnline_Bonificado",
+    "mes": "Diciembre",
+    "formato": "Push Programático",
+    "ubicacion": "Lima Metropolitana",
+    "impresionesTotales": 97759,
+    "clicsTotales": 1028,
+    "ctr": 1.05,
+    "cliente": "PE_Te Apuesto"
+  },
+  {
+    "campana": "PE_TeApuesto_CasinoOnline_01Diciembre2026",
+    "anunciante": "PE_TeApuesto",
+    "motivo": "Diciembre_CasinoOnline",
+    "mes": "Diciembre",
+    "formato": "Push Premium Video",
+    "ubicacion": "Lima Metropolitana",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
+    "cliente": "PE_Te Apuesto"
+  },
+  {
+    "campana": "PE_TeApuesto_CasinoOnline_01Diciembre2026",
+    "anunciante": "PE_TeApuesto",
+    "motivo": "Diciembre_CasinoOnline",
+    "mes": "Diciembre",
+    "formato": "Push Premium Video",
+    "ubicacion": "Atlantic City Casino",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
+    "cliente": "PE_Te Apuesto"
+  },
+  {
+    "campana": "PE_TeApuesto_CasinoOnline_01Diciembre2026",
+    "anunciante": "PE_TeApuesto",
+    "motivo": "Diciembre_CasinoOnline",
+    "mes": "Diciembre",
+    "formato": "Push Premium Video",
+    "ubicacion": "CASINO GOLDEN PALACE",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
+    "cliente": "PE_Te Apuesto"
+  },
+  {
+    "campana": "PE_TeApuesto_CasinoOnline_01Diciembre2026",
+    "anunciante": "PE_TeApuesto",
+    "motivo": "Diciembre_CasinoOnline",
+    "mes": "Diciembre",
+    "formato": "Push Premium Video",
+    "ubicacion": "Fantastic Casino",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
+    "cliente": "PE_Te Apuesto"
+  },
+  {
+    "campana": "PE_TeApuesto_CasinoOnline_01Diciembre2026",
+    "anunciante": "PE_TeApuesto",
+    "motivo": "Diciembre_CasinoOnline",
+    "mes": "Diciembre",
+    "formato": "Push Premium Video",
+    "ubicacion": "LUXOR",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
+    "cliente": "PE_Te Apuesto"
+  },
+  {
+    "campana": "PE_TeApuesto_CasinoOnline_01Diciembre2026",
+    "anunciante": "PE_TeApuesto",
+    "motivo": "Diciembre_CasinoOnline",
+    "mes": "Diciembre",
+    "formato": "Push Premium Video",
+    "ubicacion": "Miami Casino Cirsa",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
+    "cliente": "PE_Te Apuesto"
   }
 ]

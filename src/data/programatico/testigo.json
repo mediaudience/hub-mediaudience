@@ -846,6 +846,15 @@
     "cliente": "PE_Te Apuesto"
   },
   {
+    "campana": "PE_TeApuesto_CasinoOnline_01Diciembre2026",
+    "anunciante": "PE_TeApuesto",
+    "motivo": "Diciembre_CasinoOnline",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "link": "",
+    "cliente": "PE_Te Apuesto"
+  },
+  {
     "campana": "EC_SupermercadosDelPortal_04Noviembre2026",
     "anunciante": "EC_SupermercadosDelPortal",
     "motivo": "Noviembre_DelPortal",

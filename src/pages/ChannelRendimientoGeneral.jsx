@@ -19,8 +19,9 @@ import CabeceraCampana from "../components/reporte/CabeceraCampana";
 import TablaDiaria from "../components/reporte/TablaDiaria";
 import EmbudoVistas from "../components/reporte/EmbudoVistas";
 import MapaProvincias, { usePaisDeProvincias } from "../components/reporte/MapaProvincias";
-import { metricasDisponibles } from "../components/reporte/util";
+import { metricasDisponibles, estadoFinLocal } from "../components/reporte/util";
 import ReporteFinalCampana from "../components/reporte/ReporteFinalCampana";
+import { useAuth } from "../context/AuthContext";
 
 const NOMBRE_SERVICIO = {
   programatico: "Programático",
@@ -84,6 +85,11 @@ function calcularKpi(kpi, rows) {
 export default function ChannelRendimientoGeneral({ data, uiTabs }) {
   const { clientes, clienteActivo, setClienteActivo } = useClienteActivo();
   const { canal } = useParams();
+  const { user } = useAuth();
+  const esStaff = user?.rol === "super_admin" || user?.rol === "admin";
+  // Fechas de fin editadas en esta visita (campaña → fecha o null), para no
+  // recargar todos los datos del servicio al guardar una.
+  const [fechasEditadas, setFechasEditadas] = useState({});
   const servicio = NOMBRE_SERVICIO[canal] ?? canal;
   // Rediseño 2026-12-14: pestaña "Resumen" como pantalla principal de cada
   // servicio (lista de campañas en tarjetas o el resumen de la campaña
@@ -193,13 +199,45 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
         : SIN_FILAS,
     [data.testigo, unaCampana, clienteActivo]
   );
-  // Reportes finales publicados (Admin > Reportes Finales) del cliente activo.
+  // Reportes publicados (parciales y final) del cliente activo.
   const reportesFinales = useMemo(
     () => (data.reportesFinales ?? SIN_FILAS).filter((r) => !clienteActivo || r.cliente === clienteActivo),
     [data.reportesFinales, clienteActivo]
   );
-  const conReporteFinal = useMemo(() => new Set(reportesFinales.map((r) => r.campana)), [reportesFinales]);
-  const reporteFinal = unaCampana ? reportesFinales.find((r) => r.campana === unaCampana.campana) : null;
+  const reportesPorCampana = useMemo(() => {
+    const m = new Map();
+    for (const r of reportesFinales) if (m.get(r.campana) !== "final") m.set(r.campana, r.tipo);
+    return m;
+  }, [reportesFinales]);
+  const reportesCampana = unaCampana ? reportesFinales.filter((r) => r.campana === unaCampana.campana) : SIN_FILAS;
+
+  // Estado de cada campaña según su fecha de fin (servidor + ediciones locales).
+  const estados = useMemo(() => {
+    const m = new Map();
+    for (const e of data.estadosCampanas ?? SIN_FILAS) {
+      if (clienteActivo && e.cliente !== clienteActivo) continue;
+      const editada = Object.prototype.hasOwnProperty.call(fechasEditadas, `${e.cliente}\u0000${e.campana}`);
+      m.set(
+        e.campana,
+        editada ? { ...e, ...estadoFinLocal(e.ultimoDato, fechasEditadas[`${e.cliente}\u0000${e.campana}`]) } : e
+      );
+    }
+    return m;
+  }, [data.estadosCampanas, clienteActivo, fechasEditadas]);
+  const estadoUnaCampana = unaCampana ? estados.get(unaCampana.campana) : null;
+  const guardarFechaFin = async (fechaFin) => {
+    const e = estadoUnaCampana;
+    if (!e?.clienteId) throw new Error("No se encontró el cliente de esta campaña");
+    const res = await fetch(`/api/canal/${canal}/fecha-fin`, {
+      method: "PUT",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ clienteId: e.clienteId, campana: e.campana, fechaFin }),
+    });
+    const d = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(d?.error || "No se pudo guardar la fecha");
+    setFechasEditadas((x) => ({ ...x, [`${e.cliente}\u0000${e.campana}`]: fechaFin }));
+  };
   const mediosConTestigo = testigosCampana.reduce((s, t) => s + (t.hub?.length ?? 0), 0);
   const filasGeo = tab.key === "geo" ? filas : SIN_FILAS;
   const mapa = usePaisDeProvincias(filasGeo);
@@ -246,6 +284,9 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
           info={unaCampana}
           servicio={servicio}
           testigosMedios={mediosConTestigo}
+          estadoFin={estadoUnaCampana}
+          esStaff={esStaff}
+          onGuardarFechaFin={estadoUnaCampana?.clienteId ? guardarFechaFin : undefined}
           onVolver={
             campana
               ? () => {
@@ -257,7 +298,7 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
         />
       )}
 
-      {reporteFinal && !tieneResumenPropio && <ReporteFinalCampana reporte={reporteFinal} nombre={unaCampana.nombre} />}
+      {reportesCampana.length > 0 && !tieneResumenPropio && <ReporteFinalCampana reportes={reportesCampana} nombre={unaCampana.nombre} />}
 
       <Tabs
         tabs={tabsVista.map((t) => ({ key: t.key, label: t.label }))}
@@ -295,7 +336,9 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
               metricas={metricasServicio}
               servicio={servicio}
               prefiereVistas={canal === "youtube" || canal === "ctv-ott"}
-              conReporteFinal={conReporteFinal}
+              reportesPorCampana={reportesPorCampana}
+              estados={estados}
+              esStaff={esStaff}
               onElegir={(c) => {
                 setCampana(c);
                 window.scrollTo({ top: 0, behavior: "smooth" });

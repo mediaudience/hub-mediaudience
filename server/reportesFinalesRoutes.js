@@ -5,15 +5,19 @@ import { existsSync } from 'node:fs';
 import { cp, mkdir, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { requireUser } from './middleware.js';
 import { registrarActividad } from './activityLog.js';
-import { getDirDeCanal } from './dataAccess.js';
+import { getDirDeCanal, getClienteIdsVisibles } from './dataAccess.js';
 import { archivoPublicado } from './previewTestigosArchivos.js';
 import {
   ARCHIVO_VALIDO,
   CANALES_SIN_REPORTE,
   DATA_DIR,
   REPORTES_DIR,
-  campanaFinalizada,
   carpetaReporte,
+  claveCampana,
+  conEntrega,
+  estadoFin,
+  mapaFechasFin,
+  ultimoDiaConEntrega,
   leerJson,
   nombreDescarga,
   puedeReportesFinales,
@@ -40,6 +44,24 @@ router.use((req, res, next) => {
   next();
 });
 
+// Admin/Super Admin ven todos los clientes; el Ejecutivo Comercial solo los
+// de su país / asignados (mismas reglas que Rendimiento General).
+function clientesPermitidos(user) {
+  return ['super_admin', 'admin'].includes(user.rol) ? null : new Set(getClienteIdsVisibles(user));
+}
+const puedeCliente = (user, clienteId) => {
+  const ids = clientesPermitidos(user);
+  return !ids || ids.has(Number(clienteId));
+};
+
+// Cada ruta /:id verifica que el reporte sea de un cliente que el usuario ve.
+router.param('id', (req, res, next, id) => {
+  if (!/^\d+$/.test(id)) return next('route');
+  const r = db.prepare('SELECT cliente_id FROM reportes_finales WHERE id = ?').get(Number(id));
+  if (r && !puedeCliente(req.user, r.cliente_id)) return res.status(404).json({ error: 'Reporte no encontrado' });
+  next();
+});
+
 // Un reporte que quedó "generando" cuando se reinició el backend no va a
 // terminar nunca: se marca como error para poder reintentarlo.
 db.prepare(
@@ -60,6 +82,8 @@ function filaPublica(r) {
   if (!r) return null;
   return {
     id: r.id,
+    tipo: r.tipo === 'parcial' ? 'parcial' : 'final',
+    corte: r.corte,
     clienteId: r.cliente_id,
     canal: r.canal,
     campana: r.campana,
@@ -98,7 +122,9 @@ async function filasCampana(clienteId, slug, campana) {
 }
 
 function resumir(rows) {
-  const fechas = rows.map((r) => r.fecha).filter(Boolean).sort();
+  // Sin las filas en cero que el equipo deja cargadas para los días que faltan.
+  const conDatos = rows.filter(conEntrega);
+  const fechas = (conDatos.length ? conDatos : rows).map((r) => r.fecha).filter(Boolean).sort();
   const suma = (k) => rows.reduce((s, r) => s + (Number(r[k]) || 0), 0);
   return {
     anunciante: rows[0]?.anunciante ?? '',
@@ -113,10 +139,22 @@ function resumir(rows) {
   };
 }
 
-// Campañas finalizadas de todos los clientes activos (más las que ya tienen
-// reporte aunque sigan en curso), con el estado de su reporte final.
+// Fecha de fin cargada (Rendimiento General) y estado de la campaña.
+function finDeCampana(clienteId, canal, campana, ultimoDato) {
+  const f = db
+    .prepare('SELECT fecha_fin FROM campana_fechas_fin WHERE cliente_id = ? AND canal = ? AND campana = ?')
+    .get(clienteId, canal, campana)?.fecha_fin;
+  return estadoFin(ultimoDato, f ?? null);
+}
+
+const reportesDeCampana = (clienteId, canal, campana) =>
+  db.prepare(`${SELECT_REPORTE} WHERE r.cliente_id = ? AND r.canal = ? AND r.campana = ? ORDER BY r.id DESC`).all(clienteId, canal, campana);
+
+// Todas las campañas de los clientes activos (que el usuario ve), con su
+// estado según la fecha de fin y sus reportes: el final (uno) y los parciales.
 router.get('/campanas', async (req, res, next) => {
   try {
+    const permitidos = clientesPermitidos(req.user);
     const contratos = db
       .prepare(
         `SELECT cc.cliente_id, cc.canal, c.nombre AS cliente, c.pais, p.nombre AS pais_nombre
@@ -124,13 +162,14 @@ router.get('/campanas', async (req, res, next) => {
          LEFT JOIN paises p ON p.codigo = c.pais`
       )
       .all()
-      .filter((r) => !CANALES_SIN_REPORTE.has(r.canal) && getDirDeCanal(r.canal));
-    const reportes = new Map(
-      db
-        .prepare(`${SELECT_REPORTE}`)
-        .all()
-        .map((r) => [`${r.cliente_id}\u0000${r.canal}\u0000${r.campana}`, r])
-    );
+      .filter((r) => !CANALES_SIN_REPORTE.has(r.canal) && getDirDeCanal(r.canal) && (!permitidos || permitidos.has(r.cliente_id)));
+    const reportes = new Map();
+    for (const r of db.prepare(`${SELECT_REPORTE} ORDER BY r.id DESC`).all()) {
+      const k = claveCampana(r.cliente_id, r.canal, r.campana);
+      if (!reportes.has(k)) reportes.set(k, []);
+      reportes.get(k).push(r);
+    }
+    const fechas = mapaFechasFin();
     const salida = [];
     for (const k of contratos) {
       const diario = await leerJson(path.join(DATA_DIR, 'clientes', String(k.cliente_id), getDirDeCanal(k.canal), 'diario.json'));
@@ -141,10 +180,10 @@ router.get('/campanas', async (req, res, next) => {
         porCampana.get(r.campana).push(r);
       }
       for (const [campana, rows] of porCampana) {
-        const rep = reportes.get(`${k.cliente_id}\u0000${k.canal}\u0000${campana}`);
+        const clave = claveCampana(k.cliente_id, k.canal, campana);
+        const reps = reportes.get(clave) ?? [];
         const info = resumir(rows);
-        const finalizada = campanaFinalizada(info.fin);
-        if (!finalizada && !rep) continue;
+        const fin = estadoFin(info.fin, fechas.get(clave) ?? null);
         salida.push({
           clienteId: k.cliente_id,
           cliente: k.cliente,
@@ -153,9 +192,10 @@ router.get('/campanas', async (req, res, next) => {
           canal: k.canal,
           canalNombre: nombreCanal(k.canal),
           campana,
-          finalizada,
           ...info,
-          reporte: rep ? filaPublica(rep) : null,
+          estadoFin: fin,
+          final: filaPublica(reps.find((r) => r.tipo !== 'parcial')),
+          parciales: reps.filter((r) => r.tipo === 'parcial').map(filaPublica),
         });
       }
     }
@@ -177,12 +217,15 @@ router.get('/:id', async (req, res) => {
   const cliente = db
     .prepare('SELECT c.nombre, c.pais, p.nombre AS pais_nombre FROM clientes c LEFT JOIN paises p ON p.codigo = c.pais WHERE c.id = ?')
     .get(r.cliente_id);
+  const campanaInfo = datos ? resumir(datos.diario) : null;
   res.json({
     reporte: filaPublica(r),
+    estadoFin: finDeCampana(r.cliente_id, r.canal, r.campana, campanaInfo?.fin ?? null),
+    otros: reportesDeCampana(r.cliente_id, r.canal, r.campana).filter((x) => x.id !== r.id).map(filaPublica),
     cliente: cliente?.nombre,
     paisNombre: cliente?.pais_nombre,
     canalNombre: nombreCanal(r.canal),
-    campanaInfo: datos ? resumir(datos.diario) : null,
+    campanaInfo,
     borrador: await metaVersion(r.id, 'borrador'),
     publicado: await metaVersion(r.id, 'publicado'),
     iaConfigurada: !!process.env.ANTHROPIC_API_KEY,
@@ -267,7 +310,16 @@ async function generar(id, user, { usarIA }) {
         return { medio, imagen: archivoPublicado(t.id, 'lamina') };
       })
       .filter((t) => existsSync(t.imagen));
+    // Hasta el último día con entrega: las filas en cero de días que todavía
+    // no pasan no entran al reporte.
+    const corte = ultimoDiaConEntrega(datos.diario);
+    if (!corte) throw new Error('La campaña todavía no tiene días con entrega');
+    datos.diario = datos.diario.filter((x) => !x.fecha || x.fecha <= corte);
+    const fin = finDeCampana(r.cliente_id, r.canal, r.campana, corte);
     const entrada = {
+      tipo: r.tipo === 'parcial' ? 'parcial' : 'final',
+      corte,
+      fechaFin: fin.fechaFin,
       cliente: cliente?.nombre,
       paisNombre: cliente?.pais_nombre,
       anunciante: r.anunciante || datos.diario[0]?.anunciante,
@@ -316,8 +368,8 @@ async function generar(id, user, { usarIA }) {
     await rename(tmp, destino);
     db.prepare(
       `UPDATE reportes_finales SET estado = 'borrador', fase = NULL, error = NULL, analisis_json = ?, analisis_info = ?,
-       borrador_at = ?, borrador_por = ?, borrador_laminas = ?, updated_at = datetime('now') WHERE id = ?`
-    ).run(JSON.stringify(res?.analisis ?? null), JSON.stringify(res?.info ?? null), ahora, user.id, laminas, id);
+       borrador_at = ?, borrador_por = ?, borrador_laminas = ?, corte = ?, updated_at = datetime('now') WHERE id = ?`
+    ).run(JSON.stringify(res?.analisis ?? null), JSON.stringify(res?.info ?? null), ahora, user.id, laminas, entrada.corte, id);
   } catch (err) {
     console.error('[reporte-final]', id, err);
     await rm(tmp, { recursive: true, force: true }).catch(() => {});
@@ -333,27 +385,47 @@ function lanzar(id, user, opciones) {
   generar(id, user, opciones);
 }
 
-// Crea (o actualiza) la Entrega final de una campaña y genera el borrador.
+// Crea un reporte de la campaña y genera el borrador.
+//  - tipo 'parcial': la campaña sigue en curso (o le falta la fecha de fin).
+//    Si ya hay un parcial sin publicar, se regenera ese en vez de crear otro.
+//  - tipo 'final': solo cuando pasó la fecha de fin; uno por campaña.
 router.post('/', async (req, res, next) => {
   try {
     const { clienteId, canal, campana } = req.body || {};
+    const tipo = req.body?.tipo === 'parcial' ? 'parcial' : 'final';
     if (!clienteId || !canal || !campana) return res.status(400).json({ error: 'Faltan cliente, servicio o campaña' });
-    if (CANALES_SIN_REPORTE.has(canal)) return res.status(400).json({ error: 'Este servicio todavía no tiene reporte final automático' });
+    if (!puedeCliente(req.user, clienteId)) return res.status(404).json({ error: 'Campaña no encontrada para ese cliente y servicio' });
+    if (CANALES_SIN_REPORTE.has(canal)) return res.status(400).json({ error: 'Este servicio todavía no tiene reporte automático' });
     const v = validarEntrega(req.body.entrega);
     if (v.error) return res.status(400).json({ error: v.error });
     const datos = await filasCampana(clienteId, canal, campana);
     if (!datos?.diario.length) return res.status(404).json({ error: 'Campaña no encontrada para ese cliente y servicio' });
-    let r = db.prepare('SELECT * FROM reportes_finales WHERE cliente_id = ? AND canal = ? AND campana = ?').get(clienteId, canal, campana);
+    const fin = finDeCampana(clienteId, canal, campana, resumir(datos.diario).fin);
+    if (tipo === 'final' && fin.estado !== 'terminada') {
+      return res.status(409).json({
+        error: fin.fechaFin
+          ? `La campaña termina el ${fin.fechaFin}: hasta entonces solo se puede hacer un reporte parcial.`
+          : 'Falta la fecha de fin de la campaña. Cárgala en Rendimiento General (cabecera de la campaña).',
+      });
+    }
+    if (tipo === 'parcial' && fin.estado === 'terminada') {
+      return res.status(409).json({ error: 'La campaña ya terminó: corresponde el reporte final.' });
+    }
+    const reps = reportesDeCampana(clienteId, canal, campana);
+    let r =
+      tipo === 'final'
+        ? reps.find((x) => x.tipo !== 'parcial')
+        : reps.find((x) => x.tipo === 'parcial' && !x.publicado_at);
     if (r?.estado === 'generando') return res.status(409).json({ error: 'Ya se está generando' });
     if (r) {
       db.prepare("UPDATE reportes_finales SET entrega_json = ?, updated_at = datetime('now') WHERE id = ?").run(JSON.stringify(v.entrega), r.id);
     } else {
       const info = db
-        .prepare('INSERT INTO reportes_finales (cliente_id, canal, campana, anunciante, entrega_json, creado_por) VALUES (?, ?, ?, ?, ?, ?)')
-        .run(clienteId, canal, campana, datos.diario[0]?.anunciante ?? null, JSON.stringify(v.entrega), req.user.id);
+        .prepare('INSERT INTO reportes_finales (cliente_id, canal, campana, anunciante, entrega_json, creado_por, tipo) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        .run(clienteId, canal, campana, datos.diario[0]?.anunciante ?? null, JSON.stringify(v.entrega), req.user.id, tipo);
       r = { id: Number(info.lastInsertRowid) };
     }
-    registrarActividad(req, { actor: req.user, accion: 'Reporte final generado', detalle: `${campana} (${canal})` });
+    registrarActividad(req, { actor: req.user, accion: `Reporte ${tipo} generado`, detalle: `${campana} (${canal})` });
     lanzar(r.id, req.user, { usarIA: true });
     res.status(201).json({ reporte: filaPublica(reporte(r.id)) });
   } catch (err) {
@@ -371,7 +443,7 @@ router.put('/:id/entrega', (req, res) => {
   if (v.error) return res.status(400).json({ error: v.error });
   db.prepare("UPDATE reportes_finales SET entrega_json = ?, updated_at = datetime('now') WHERE id = ?").run(JSON.stringify(v.entrega), r.id);
   const usarIA = !!req.body?.reescribirAnalisis || !r.analisis_json;
-  registrarActividad(req, { actor: req.user, accion: 'Reporte final regenerado', detalle: `${r.campana} (${r.canal})${usarIA ? ', análisis nuevo' : ''}` });
+  registrarActividad(req, { actor: req.user, accion: `Reporte ${r.tipo === 'parcial' ? 'parcial' : 'final'} regenerado`, detalle: `${r.campana} (${r.canal})${usarIA ? ', análisis nuevo' : ''}` });
   lanzar(r.id, req.user, { usarIA });
   res.json({ reporte: filaPublica(reporte(r.id)) });
 });
@@ -399,7 +471,7 @@ router.put('/:id/analisis', (req, res) => {
     JSON.stringify({ ...infoPrevia, editado: true, editadoPor: req.user.nombre || req.user.email }),
     r.id
   );
-  registrarActividad(req, { actor: req.user, accion: 'Reporte final editado', detalle: `${r.campana} (${r.canal})` });
+  registrarActividad(req, { actor: req.user, accion: `Reporte ${r.tipo === 'parcial' ? 'parcial' : 'final'} editado`, detalle: `${r.campana} (${r.canal})` });
   lanzar(r.id, req.user, { usarIA: false });
   res.json({ reporte: filaPublica(reporte(r.id)) });
 });
@@ -428,6 +500,11 @@ router.post('/:id/publicar', async (req, res, next) => {
     if (r.estado !== 'borrador' || !existsSync(path.join(carpetaReporte(r.id, 'borrador'), 'reporte.pdf'))) {
       return res.status(409).json({ error: 'No hay un borrador listo para publicar' });
     }
+    if (r.tipo !== 'parcial') {
+      const datos = await filasCampana(r.cliente_id, r.canal, r.campana);
+      const fin = finDeCampana(r.cliente_id, r.canal, r.campana, datos ? resumir(datos.diario).fin : null);
+      if (fin.estado !== 'terminada') return res.status(409).json({ error: 'La campaña todavía no termina: el reporte final se publica después de la fecha de fin.' });
+    }
     const destino = carpetaReporte(r.id, 'publicado');
     const tmp = `${destino}-nuevo`;
     await rm(tmp, { recursive: true, force: true });
@@ -438,7 +515,7 @@ router.post('/:id/publicar', async (req, res, next) => {
     db.prepare(
       "UPDATE reportes_finales SET publicado_at = ?, publicado_por = ?, publicado_laminas = borrador_laminas, updated_at = datetime('now') WHERE id = ?"
     ).run(ahora, req.user.id, r.id);
-    registrarActividad(req, { actor: req.user, accion: 'Reporte final publicado', detalle: `${r.campana} (${r.canal})` });
+    registrarActividad(req, { actor: req.user, accion: `Reporte ${r.tipo === 'parcial' ? 'parcial' : 'final'} publicado`, detalle: `${r.campana} (${r.canal})` });
     res.json({ reporte: filaPublica(reporte(r.id)) });
   } catch (err) {
     next(err);
@@ -450,7 +527,7 @@ router.post('/:id/despublicar', async (req, res) => {
   if (!r) return res.status(404).json({ error: 'Reporte no encontrado' });
   db.prepare("UPDATE reportes_finales SET publicado_at = NULL, publicado_por = NULL, publicado_laminas = NULL, updated_at = datetime('now') WHERE id = ?").run(r.id);
   await rm(carpetaReporte(r.id, 'publicado'), { recursive: true, force: true });
-  registrarActividad(req, { actor: req.user, accion: 'Reporte final quitado del hub', detalle: `${r.campana} (${r.canal})` });
+  registrarActividad(req, { actor: req.user, accion: `Reporte ${r.tipo === 'parcial' ? 'parcial' : 'final'} quitado del hub`, detalle: `${r.campana} (${r.canal})` });
   res.json({ reporte: filaPublica(reporte(r.id)) });
 });
 

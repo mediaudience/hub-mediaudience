@@ -21,7 +21,7 @@ export const ADMIN_NAV_GROUP = {
     { label: "Sheets de Gestión", path: "/admin/gestion-sheets" },
     { label: "Preview Testigos", path: "/admin/preview-testigos" },
     // Solo Super Admin y los Admin con el permiso (ver useNavGroups.js).
-    { label: "Reportes Finales", path: "/admin/reportes-finales", reportesFinales: true },
+    { label: "Reportes de Campaña", path: "/admin/reportes-finales", reportesFinales: true, internoVisible: true },
     { label: "Firmas", path: "/admin/firmas", internoVisible: true },
     { label: "Material Comercial", path: "/admin/material-comercial", internoVisible: true, seccionInterno: "materialComercial" },
   ],

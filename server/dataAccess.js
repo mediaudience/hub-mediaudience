@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import db from './db.js';
-import { reportesPublicadosDeCanal } from './reportesFinales.js';
+import { reportesPublicadosDeCanal, estadoFin, mapaFechasFin, claveCampana, conEntrega } from './reportesFinales.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, '..', 'src', 'data');
@@ -93,7 +93,7 @@ export function getCanalesContratados(user) {
 // si tiene un país asignado (Admin > Usuarios, ver [[project_mediaudience_pais_interno]]),
 // TODOS los clientes activos de ese país -- incluidos los que se creen
 // después, sin tener que volver a tocar los permisos de este usuario.
-function getClienteIdsVisibles(user) {
+export function getClienteIdsVisibles(user) {
   // usuario_externo: su cliente principal (users.cliente_id) MÁS los que un
   // Admin le haya sumado en `usuario_clientes` (puede tener varios desde
   // 2026-11-17). Un externo antiguo sin filas ahí sigue viendo solo el suyo.
@@ -322,7 +322,41 @@ function reportesFinalesVisibles(canalDir, { clienteId, anunciantes } = {}) {
   if (!slug) return [];
   return reportesPublicadosDeCanal(slug)
     .filter((r) => (!clienteId || r.cliente_id === clienteId) && (!anunciantes || anunciantes.includes(r.anunciante)))
-    .map((r) => ({ id: r.id, cliente: r.cliente_nombre, campana: r.campana, laminas: r.publicado_laminas, publicadoAt: r.publicado_at }));
+    .map((r) => ({
+      id: r.id,
+      cliente: r.cliente_nombre,
+      campana: r.campana,
+      tipo: r.tipo === 'parcial' ? 'parcial' : 'final',
+      corte: r.corte,
+      laminas: r.publicado_laminas,
+      publicadoAt: r.publicado_at,
+    }));
+}
+
+// Estado de cada campaña según la fecha de fin que carga el equipo
+// (2026-12-15). Admin/Super Admin reciben además la fecha y los avisos para
+// editarla; el resto solo el estado (en curso / finalizada), sin la fecha.
+function estadosCampanas(canalDir, diarioRows, conFecha) {
+  const slug = slugDeDir(canalDir);
+  if (!slug) return [];
+  const ids = new Map(db.prepare('SELECT id, nombre FROM clientes ORDER BY activo, id').all().map((c) => [c.nombre, c.id]));
+  const fechas = mapaFechasFin(slug);
+  const ultimo = new Map();
+  for (const r of diarioRows) {
+    if (!r?.campana || !r.cliente) continue;
+    const k = `${r.cliente}\u0000${r.campana}`;
+    const f = conEntrega(r) ? r.fecha || '' : '';
+    if (!ultimo.has(k)) ultimo.set(k, { cliente: r.cliente, campana: r.campana, ultimoDato: f });
+    else if (f > ultimo.get(k).ultimoDato) ultimo.get(k).ultimoDato = f;
+  }
+  return [...ultimo.values()].map(({ cliente, campana, ultimoDato }) => {
+    const clienteId = ids.get(cliente);
+    const e = estadoFin(ultimoDato || null, clienteId ? fechas.get(claveCampana(clienteId, slug, campana)) : null);
+    const base = { cliente, campana, estado: e.estado === 'sin_fecha' ? 'en_curso' : e.estado };
+    return conFecha
+      ? { ...base, estado: e.estado, clienteId, fechaFin: e.fechaFin, historica: e.historica, datosDespues: e.datosDespues, ultimoDato }
+      : base;
+  });
 }
 
 export function puedeVerReporteFinal(user, r) {
@@ -348,6 +382,7 @@ export async function getRendimientoGeneral(canalDir, user) {
     return {
       diario: diarioRows, geo: geo ?? [], testigo: testigoConHub, metas: metas ?? [], campanas, anunciantes, clientes, sinDatos: false,
       reportesFinales: reportesFinalesVisibles(canalDir),
+      estadosCampanas: estadosCampanas(canalDir, diarioRows, true),
     };
   }
 
@@ -359,7 +394,7 @@ export async function getRendimientoGeneral(canalDir, user) {
   // nombre de marca, así que se lee y filtra por cliente antes de combinar.
   const clienteIds = getClienteIdsConCanal(getClienteIdsVisibles(user), canalDir);
   if (clienteIds.length === 0) {
-    return { diario: [], geo: [], testigo: [], metas: [], campanas: [], anunciantes: [], clientes: [], sinDatos: true, reportesFinales: [] };
+    return { diario: [], geo: [], testigo: [], metas: [], campanas: [], anunciantes: [], clientes: [], sinDatos: true, reportesFinales: [], estadosCampanas: [] };
   }
 
   const porCliente = await Promise.all(
@@ -391,5 +426,9 @@ export async function getRendimientoGeneral(canalDir, user) {
   const clientes = [...new Set(diario.map((r) => r.cliente).filter(Boolean))];
 
   const reportesFinales = porCliente.flatMap((c) => c.reportesFinales);
-  return { diario, geo, testigo, metas, campanas, anunciantes, clientes, reportesFinales, sinDatos: porCliente.every((c) => c.sinDatos) };
+  return {
+    diario, geo, testigo, metas, campanas, anunciantes, clientes, reportesFinales,
+    estadosCampanas: estadosCampanas(canalDir, diario, false),
+    sinDatos: porCliente.every((c) => c.sinDatos),
+  };
 }

@@ -2,7 +2,10 @@ import { useMemo, useState } from "react";
 import { formatNumber } from "../../utils/format";
 import { cascada, fechaCorta, fmtPct, hoyLima, nombreAnunciante, nombreCampana, pct, suma } from "./util";
 
-export function estadoCampana(fin) {
+// Con la fecha de fin cargada por el equipo (estado del servidor) manda esa;
+// solo si no llegó (datos viejos en caché) se cae al criterio anterior.
+export function estadoCampana(fin, estadoFin) {
+  if (estadoFin) return estadoFin.estado === "terminada" ? "FINALIZADA" : "EN CURSO";
   if (!fin) return null;
   // El Sheet se sincroniza a diario: si el último dato es de ayer o de hoy,
   // la campaña sigue entregando.
@@ -35,7 +38,10 @@ export function resumirCampanas(filas) {
     m.get(r.campana).push(r);
   }
   return [...m.entries()].map(([campana, rs]) => {
-    const fechas = rs.map((r) => r.fecha).filter(Boolean).sort();
+    // Sin las filas en cero que el equipo deja cargadas para días que todavía
+    // no pasan (si no, una campaña en curso mostraría "1 dic – 31 dic").
+    const conDatos = rs.filter((r) => ["impresionesTotales", "clicsTotales", "vistasTotales", "alcance"].some((k) => Number(r[k]) > 0));
+    const fechas = (conDatos.length ? conDatos : rs).map((r) => r.fecha).filter(Boolean).sort();
     return {
       campana,
       anunciante: rs[0].anunciante,
@@ -61,7 +67,10 @@ const ORDENES = {
 
 // Vista de entrada cuando no hay una campaña elegida: tarjetas con lo
 // esencial de cada campaña del periodo/filtros; un clic abre su Resumen.
-export default function ListaCampanas({ filas, metricas, onElegir, servicio, prefiereVistas = false, conReporteFinal }) {
+// `estados`: campaña → estado según su fecha de fin (Map). `reportesPorCampana`:
+// campaña → "final" | "parcial" (el reporte publicado más importante).
+// `esStaff`: Admin/Super Admin ven además el aviso "Sin fecha de fin".
+export default function ListaCampanas({ filas, metricas, onElegir, servicio, prefiereVistas = false, reportesPorCampana, estados, esStaff = false }) {
   const [orden, setOrden] = useState("recientes");
   const campanas = useMemo(() => resumirCampanas(filas).sort(ORDENES[orden].fn), [filas, orden]);
   const conClics = metricas.clics && !(prefiereVistas && metricas.vistas);
@@ -135,10 +144,26 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
                   </p>
                 </div>
                 <div className="flex flex-col items-end gap-1.5 shrink-0">
-                  <EstadoChip estado={estadoCampana(c.fin)} />
-                  {conReporteFinal?.has(c.campana) && (
+                  <EstadoChip estado={estadoCampana(c.fin, estados?.get(c.campana))} />
+                  {reportesPorCampana?.get(c.campana) && (
                     <span className="label-mono text-[9.5px] px-2 py-0.5 rounded border border-brand-purple/40 text-brand-purple whitespace-nowrap">
-                      Reporte final
+                      {reportesPorCampana.get(c.campana) === "final" ? "Reporte final" : "Reporte parcial"}
+                    </span>
+                  )}
+                  {esStaff && estados?.get(c.campana)?.estado === "sin_fecha" && (
+                    <span
+                      className="label-mono text-[9.5px] px-2 py-0.5 rounded border border-semaphore-orange/50 text-semaphore-orange whitespace-nowrap"
+                      title="Solo lo ve el equipo. Abre la campaña y carga su fecha de fin."
+                    >
+                      Sin fecha de fin
+                    </span>
+                  )}
+                  {esStaff && estados?.get(c.campana)?.datosDespues && (
+                    <span
+                      className="label-mono text-[9.5px] px-2 py-0.5 rounded border border-semaphore-orange/50 text-semaphore-orange whitespace-nowrap"
+                      title="El Sheet trae datos después de la fecha de fin. ¿Se extendió?"
+                    >
+                      Revisar fecha de fin
                     </span>
                   )}
                 </div>

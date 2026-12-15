@@ -570,7 +570,74 @@ db.exec(`
     creado_por INTEGER REFERENCES users(id),
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at TEXT NOT NULL DEFAULT (datetime('now')),
-    UNIQUE (cliente_id, canal, campana)
+    tipo TEXT NOT NULL DEFAULT 'final',
+    corte TEXT
+  );
+`)
+// 2026-12-15 (Jose): una campaña puede tener varios reportes PARCIALES
+// (mientras está en curso, `corte` = fecha hasta la que llegan los datos) y
+// un solo reporte FINAL. La tabla original tenía UNIQUE (cliente_id, canal,
+// campana): se rehace sin esa restricción y la unicidad queda solo para el
+// final (índice parcial).
+if (!db.prepare('PRAGMA table_info(reportes_finales)').all().some((c) => c.name === 'tipo')) {
+  db.pragma('foreign_keys = OFF')
+  db.transaction(() => {
+    db.exec(`
+      CREATE TABLE reportes_finales_nueva (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+        canal TEXT NOT NULL,
+        campana TEXT NOT NULL,
+        anunciante TEXT,
+        estado TEXT NOT NULL DEFAULT 'pendiente',
+        fase TEXT,
+        error TEXT,
+        entrega_json TEXT NOT NULL DEFAULT '{}',
+        analisis_json TEXT,
+        analisis_info TEXT,
+        borrador_at TEXT,
+        borrador_por INTEGER REFERENCES users(id),
+        borrador_laminas INTEGER,
+        publicado_at TEXT,
+        publicado_por INTEGER REFERENCES users(id),
+        publicado_laminas INTEGER,
+        creado_por INTEGER REFERENCES users(id),
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+        tipo TEXT NOT NULL DEFAULT 'final',
+        corte TEXT
+      );
+      INSERT INTO reportes_finales_nueva (id, cliente_id, canal, campana, anunciante, estado, fase, error, entrega_json,
+        analisis_json, analisis_info, borrador_at, borrador_por, borrador_laminas, publicado_at, publicado_por,
+        publicado_laminas, creado_por, created_at, updated_at)
+      SELECT id, cliente_id, canal, campana, anunciante, estado, fase, error, entrega_json, analisis_json, analisis_info,
+        borrador_at, borrador_por, borrador_laminas, publicado_at, publicado_por, publicado_laminas, creado_por,
+        created_at, updated_at FROM reportes_finales;
+      DROP TABLE reportes_finales;
+      ALTER TABLE reportes_finales_nueva RENAME TO reportes_finales;
+    `)
+  })()
+  db.pragma('foreign_keys = ON')
+}
+db.exec(`
+  CREATE UNIQUE INDEX IF NOT EXISTS reportes_finales_un_final
+    ON reportes_finales (cliente_id, canal, campana) WHERE tipo = 'final';
+  CREATE INDEX IF NOT EXISTS reportes_finales_campana ON reportes_finales (cliente_id, canal, campana);
+`)
+
+// Fecha de fin de cada campaña (2026-12-15, Jose): la carga el equipo (Admin /
+// Super Admin) en Rendimiento General. Con ella el hub sabe cuándo termina
+// una campaña en vez de adivinarlo por el último dato del Sheet. El usuario
+// externo no la ve.
+db.exec(`
+  CREATE TABLE IF NOT EXISTS campana_fechas_fin (
+    cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+    canal TEXT NOT NULL,
+    campana TEXT NOT NULL,
+    fecha_fin TEXT NOT NULL,
+    actualizado_por INTEGER REFERENCES users(id),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (cliente_id, canal, campana)
   );
 `)
 // Admin que puede aprobar y publicar reportes finales (Super Admin siempre

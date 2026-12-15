@@ -32,7 +32,11 @@ export default function useNavGroups() {
         )
       : esInterno
       ? ADMIN_NAV_GROUP.items.filter(
-          (i) => i.internoVisible && (!i.seccionInterno || perfilPuedeVer(user.perfil, i.seccionInterno))
+          (i) =>
+            i.internoVisible &&
+            (!i.seccionInterno || perfilPuedeVer(user.perfil, i.seccionInterno)) &&
+            // Reportes de campaña: solo el Ejecutivo Comercial (user.puedeReportesFinales).
+            (!i.reportesFinales || user?.puedeReportesFinales)
         )
       : [],
   };

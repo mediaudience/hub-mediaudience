@@ -4,10 +4,13 @@ import Card from "../../components/common/Card";
 import Spinner from "../../components/common/Spinner";
 import EmptyState from "../../components/common/EmptyState";
 import VisorLaminas, { numLamina } from "../../components/reporte/VisorLaminas";
-import { nombreCampana, nombreAnunciante, fechaCorta } from "../../components/reporte/util";
+import { nombreCampana, nombreAnunciante, fechaCorta, fechaLarga } from "../../components/reporte/util";
 import { formatNumber } from "../../utils/format";
 import { useAuth } from "../../context/AuthContext";
 
+// Admin > Reportes de Campaña (2026-12-14; parciales desde 2026-12-15): mientras
+// la campaña está en curso se pueden hacer reportes PARCIALES; cuando pasa su
+// fecha de fin (la carga el equipo en Rendimiento General), el FINAL. Antes:
 // Admin > Reportes Finales (2026-12-14): cuando termina una campaña, el
 // equipo llena la Entrega final, el hub arma el reporte de cierre (diseño
 // Signal + análisis escrito por IA) como borrador, alguien con permiso lo
@@ -41,10 +44,9 @@ function fechaHora(s) {
   });
 }
 
-// Estado de la campaña para el equipo: qué falta hacer.
-function estadoDe(c) {
-  const r = c.reporte;
-  if (!r) return { key: "pendiente", label: "Falta entrega final", clase: "bg-semaphore-orange/10 text-semaphore-orange" };
+// Estado de un reporte para el equipo: qué falta hacer.
+function estadoDe(r) {
+  if (!r) return null;
   if (r.estado === "generando") return { key: "generando", label: "Generando…", clase: "bg-sky-100 text-sky-700" };
   if (r.estado === "error") return { key: "error", label: "Error al generar", clase: "bg-red-100 text-red-700" };
   if (r.publicadoAt && !r.hayCambiosSinPublicar) return { key: "publicado", label: "Publicado", clase: "bg-emerald-100 text-emerald-700" };
@@ -56,8 +58,40 @@ function Chip({ estado }) {
   return <span className={`px-2 py-0.5 rounded-md text-xs font-medium whitespace-nowrap ${estado.clase}`}>{estado.label}</span>;
 }
 
+const nombreTipo = (r) => (r.tipo === "parcial" ? `Parcial${r.corte ? ` · al ${fechaCorta(r.corte)}` : ""}` : "Final");
+
+function TipoChip({ reporte }) {
+  const parcial = reporte.tipo === "parcial";
+  return (
+    <span className={`px-2 py-0.5 rounded-md text-xs font-medium whitespace-nowrap border ${parcial ? "border-sky-200 text-sky-700" : "border-brand-magenta/40 text-brand-magenta"}`}>
+      {nombreTipo(reporte)}
+    </span>
+  );
+}
+
+// Estado de la campaña según su fecha de fin (servidor, estadoFin()).
+function FinCampana({ fin }) {
+  if (!fin) return null;
+  if (fin.fechaFin) {
+    return (
+      <span className={fin.estado === "terminada" ? "text-gray-600" : "text-brand-purple"}>
+        {fin.estado === "terminada" ? "Terminó" : "Termina"} el {fechaCorta(fin.fechaFin)}
+        {fin.datosDespues && <span className="block text-xs text-amber-700">Hay datos después de la fecha de fin</span>}
+        {fin.faltanDatos && <span className="block text-xs text-amber-700">Los datos no llegan a la fecha de fin</span>}
+      </span>
+    );
+  }
+  if (fin.historica) return <span className="text-gray-500">Terminada (antes de dic.)</span>;
+  return <span className="text-amber-700 font-medium">Falta fecha de fin</span>;
+}
+
+// Qué reporte corresponde según la fecha de fin: parcial en curso, final después.
+const puedeParcial = (c) => c.estadoFin?.estado !== "terminada";
+const puedeFinal = (c) => c.estadoFin?.estado === "terminada";
+const reportesDe = (c) => [...(c.final ? [c.final] : []), ...(c.parciales ?? [])];
+
 const FILTROS = [
-  { key: "pendiente", label: "Falta entrega final" },
+  { key: "sinfecha", label: "Sin fecha de fin" },
   { key: "borrador", label: "Por aprobar" },
   { key: "publicado", label: "Publicados" },
   { key: "todos", label: "Todos" },
@@ -65,7 +99,7 @@ const FILTROS = [
 const PERIODOS = [
   { key: "60", label: "Últimos 60 días" },
   { key: "180", label: "Últimos 6 meses" },
-  { key: "todo", label: "Todo" },
+  { key: "todo", label: "Todo el historial" },
 ];
 
 function hace(dias) {
@@ -73,11 +107,23 @@ function hace(dias) {
   return d.toISOString().slice(0, 10);
 }
 
+const MAX_RESULTADOS = 40;
+// Sin tildes ni mayúsculas: "pacifico" encuentra "BancoDelPacífico".
+const normalizar = (t) => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const chipFiltro = (activo) =>
+  `rounded-full px-3 py-1 text-[13px] border ${
+    activo ? "bg-brand-magenta text-on-accent border-brand-magenta" : "bg-white border-slate-200 text-gray-700 hover:border-brand-magenta"
+  }`;
+const selectCompacto =
+  "rounded-lg border border-slate-200 bg-gray-50 px-2.5 py-1.5 text-[13px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-magenta";
+
+// El reporte final es a demanda (no toda campaña lo lleva): arriba se busca
+// la campaña terminada que lo necesita; abajo, solo los reportes ya iniciados.
 function Lista() {
   const navigate = useNavigate();
   const [datos, setDatos] = useState(null);
   const [error, setError] = useState(null);
-  const [filtro, setFiltro] = useState("pendiente");
+  const [filtro, setFiltro] = useState("borrador");
   const [periodo, setPeriodo] = useState("60");
   const [buscar, setBuscar] = useState("");
   const [pais, setPais] = useState("");
@@ -86,63 +132,165 @@ function Lista() {
     apiFetch(`${API}/campanas`).then(setDatos, (e) => setError(e.message));
   }, []);
 
+  const todas = useMemo(() => datos?.campanas ?? [], [datos]);
   const paises = useMemo(
-    () => [...new Map((datos?.campanas ?? []).filter((c) => c.pais).map((c) => [c.pais, c.paisNombre || c.pais])).entries()],
-    [datos]
+    () => [...new Map(todas.filter((c) => c.pais).map((c) => [c.pais, c.paisNombre || c.pais])).entries()],
+    [todas]
   );
+  const delPais = (c) => !pais || c.pais === pais;
 
-  const visibles = useMemo(() => {
-    const q = buscar.trim().toLowerCase();
+  const q = normalizar(buscar.trim());
+  const resultados = useMemo(() => {
+    if (q.length < 2) return [];
     const desde = periodo === "todo" ? "" : hace(Number(periodo));
-    return (datos?.campanas ?? []).filter((c) => {
-      const e = estadoDe(c).key;
-      if (filtro === "pendiente" && !(e === "pendiente" || e === "error")) return false;
-      if (filtro === "borrador" && !(e === "borrador" || e === "generando")) return false;
-      if (filtro === "publicado" && e !== "publicado") return false;
-      if (desde && c.fin < desde && filtro !== "borrador") return false;
-      if (pais && c.pais !== pais) return false;
-      if (q && !`${c.cliente} ${c.campana} ${c.canalNombre}`.toLowerCase().includes(q)) return false;
-      return true;
-    });
-  }, [datos, filtro, periodo, buscar, pais]);
+    return todas.filter(
+      (c) =>
+        (!desde || c.fin >= desde) &&
+        (!pais || c.pais === pais) &&
+        q.split(/\s+/).every((p) => normalizar(`${c.cliente} ${c.campana} ${nombreCampana(c.campana, c.motivo)} ${c.canalNombre}`).includes(p))
+    );
+  }, [todas, q, periodo, pais]);
 
-  const cuenta = (k) =>
-    (datos?.campanas ?? []).filter((c) => {
-      const e = estadoDe(c).key;
-      return k === "pendiente" ? (e === "pendiente" || e === "error") && c.fin >= hace(60) : k === "borrador" ? e === "borrador" || e === "generando" : false;
-    }).length;
+  // Una fila por reporte (los parciales y el final de cada campaña).
+  const conReporte = useMemo(
+    () => todas.filter(delPais).flatMap((c) => reportesDe(c).map((r) => ({ ...c, reporte: r }))),
+    [todas, pais] // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const sinFecha = useMemo(() => todas.filter((c) => delPais(c) && c.estadoFin?.estado === "sin_fecha"), [todas, pais]); // eslint-disable-line react-hooks/exhaustive-deps
+  const reportes = conReporte.filter((c) => {
+    const e = estadoDe(c.reporte).key;
+    if (filtro === "borrador") return e === "borrador" || e === "generando" || e === "error";
+    if (filtro === "publicado") return e === "publicado";
+    return true;
+  });
+  const porAprobar = conReporte.filter((c) => ["borrador", "generando", "error"].includes(estadoDe(c.reporte).key)).length;
 
   if (error) return <EmptyState title="No se pudo cargar" description={error} />;
   if (!datos) return <div className="py-20 flex justify-center"><Spinner /></div>;
 
+  const crear = (c, tipo) => {
+    const existente = tipo === "final" ? c.final : (c.parciales ?? []).find((r) => !r.publicadoAt);
+    if (existente) return navigate(`/admin/reportes-finales/${existente.id}`);
+    navigate(
+      `/admin/reportes-finales/nuevo?tipo=${tipo}&cliente=${c.clienteId}&canal=${encodeURIComponent(c.canal)}&campana=${encodeURIComponent(c.campana)}`
+    );
+  };
+  const abrir = (c) => (c.reporte ? navigate(`/admin/reportes-finales/${c.reporte.id}`) : crear(c, puedeFinal(c) ? "final" : "parcial"));
+
+  // Botones de la búsqueda: parcial mientras está en curso, final al terminar.
+  const botones = (c) => (
+    <div className="flex justify-end gap-2" onClick={(e) => e.stopPropagation()}>
+      {puedeParcial(c) && (
+        <button type="button" className={btnClass} onClick={() => crear(c, "parcial")}>
+          Reporte parcial
+        </button>
+      )}
+      {puedeFinal(c) ? (
+        <button type="button" className={c.final ? btnClass : btnPrimario} onClick={() => crear(c, "final")}>
+          {c.final ? "Abrir final" : "Reporte final"}
+        </button>
+      ) : (
+        <button
+          type="button"
+          className={btnClass}
+          disabled
+          title={c.estadoFin?.fechaFin ? `Se habilita después del ${fechaCorta(c.estadoFin.fechaFin)}` : "Falta la fecha de fin (Rendimiento General)"}
+        >
+          Reporte final
+        </button>
+      )}
+    </div>
+  );
+
+  const tabla = (filas, conBoton) => (
+    <div className="overflow-x-auto">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="text-left text-xs text-slate-label border-b border-slate-100">
+            <th className="px-4 py-2.5 font-medium">Campaña</th>
+            <th className="px-4 py-2.5 font-medium">Cliente</th>
+            <th className="px-4 py-2.5 font-medium">Servicio</th>
+            <th className="px-4 py-2.5 font-medium">Datos</th>
+            <th className="px-4 py-2.5 font-medium">Fin</th>
+            <th className="px-4 py-2.5 font-medium text-right">Impresiones</th>
+            <th className="px-4 py-2.5 font-medium">Reporte</th>
+            <th className="px-4 py-2.5" />
+          </tr>
+        </thead>
+        <tbody>
+          {filas.map((c) => {
+            const est = c.reporte ? estadoDe(c.reporte) : null;
+            const reps = reportesDe(c);
+            return (
+              <tr key={`${c.clienteId}-${c.canal}-${c.campana}-${c.reporte?.id ?? ""}`} className="border-b border-slate-50 hover:bg-gray-50 cursor-pointer" onClick={() => abrir(c)}>
+                <td className="px-4 py-2.5">
+                  <p className="font-medium text-gray-900">{nombreCampana(c.campana, c.motivo)}</p>
+                  <p className="font-mono text-[11px] text-gray-400 break-all">{c.campana}</p>
+                </td>
+                <td className="px-4 py-2.5 text-gray-700">{c.cliente}</td>
+                <td className="px-4 py-2.5 text-gray-700">{c.canalNombre}</td>
+                <td className="px-4 py-2.5 text-gray-600 whitespace-nowrap">
+                  {fechaCorta(c.inicio)} – {fechaCorta(c.fin)} {c.fin?.slice(0, 4)}
+                </td>
+                <td className="px-4 py-2.5 whitespace-nowrap text-sm">
+                  <FinCampana fin={c.estadoFin} />
+                </td>
+                <td className="px-4 py-2.5 text-right tabular-nums text-gray-700">{formatNumber(c.imp)}</td>
+                <td className="px-4 py-2.5">
+                  {est ? (
+                    <span className="flex flex-wrap gap-1.5">
+                      <TipoChip reporte={c.reporte} />
+                      <Chip estado={est} />
+                    </span>
+                  ) : reps.length ? (
+                    <span className="flex flex-wrap gap-1.5">{reps.map((r) => <TipoChip key={r.id} reporte={r} />)}</span>
+                  ) : (
+                    <span className="text-xs text-gray-400">—</span>
+                  )}
+                </td>
+                <td className="px-4 py-2.5 text-right whitespace-nowrap">
+                  {conBoton === "crear" ? (
+                    botones(c)
+                  ) : conBoton ? (
+                    <button type="button" className={btnClass} onClick={(e) => (e.stopPropagation(), abrir(c))}>
+                      Abrir
+                    </button>
+                  ) : null}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+
   return (
     <div className="flex flex-col gap-4">
       {!datos.iaConfigurada && (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          La IA todavía no está configurada en el servidor: los reportes se generan con textos de plantilla. Quien revisa
-          puede editarlos antes de publicar.
+        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-800">
+          La IA no está configurada: los reportes salen con textos de plantilla, que se pueden editar antes de publicar.
         </div>
       )}
+
+      {/* Buscador + filtros en una sola fila */}
       <div className="flex flex-wrap items-center gap-2">
-        {FILTROS.map((f) => {
-          const n = f.key === "pendiente" || f.key === "borrador" ? cuenta(f.key) : null;
-          return (
-            <button
-              key={f.key}
-              type="button"
-              onClick={() => setFiltro(f.key)}
-              className={`rounded-full px-3.5 py-1.5 text-sm border ${
-                filtro === f.key ? "bg-brand-magenta text-on-accent border-brand-magenta" : "bg-white border-slate-200 text-gray-700 hover:border-brand-magenta"
-              }`}
-            >
-              {f.label}
-              {n ? <span className="ml-1.5 font-semibold">{n}</span> : null}
+        <div className="relative flex-1 min-w-[280px]">
+          <input
+            value={buscar}
+            onChange={(e) => setBuscar(e.target.value)}
+            placeholder="Busca la campaña (cliente o campaña) para su reporte parcial o final…"
+            className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-[15px] text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-magenta"
+            autoFocus
+          />
+          {buscar && (
+            <button type="button" onClick={() => setBuscar("")} aria-label="Borrar búsqueda" className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
+              ✕
             </button>
-          );
-        })}
-        <div className="flex-1" />
+          )}
+        </div>
         {paises.length > 1 && (
-          <select value={pais} onChange={(e) => setPais(e.target.value)} className={`${inputClass} w-auto`} aria-label="País">
+          <select value={pais} onChange={(e) => setPais(e.target.value)} className={selectCompacto} aria-label="País">
             <option value="">Todos los países</option>
             {paises.map(([c, nombre]) => (
               <option key={c} value={c}>
@@ -151,66 +299,58 @@ function Lista() {
             ))}
           </select>
         )}
-        <select value={periodo} onChange={(e) => setPeriodo(e.target.value)} className={`${inputClass} w-auto`} aria-label="Periodo">
+        <select value={periodo} onChange={(e) => setPeriodo(e.target.value)} className={selectCompacto} aria-label="Con datos en">
           {PERIODOS.map((p) => (
             <option key={p.key} value={p.key}>
               {p.label}
             </option>
           ))}
         </select>
-        <input value={buscar} onChange={(e) => setBuscar(e.target.value)} placeholder="Buscar cliente o campaña" className={`${inputClass} w-60`} />
       </div>
 
-      <Card>
-        {visibles.length === 0 ? (
-          <p className="py-12 text-center text-sm text-gray-500">No hay campañas en esta vista.</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-xs text-slate-label border-b border-slate-100">
-                  <th className="px-4 py-2.5 font-medium">Campaña</th>
-                  <th className="px-4 py-2.5 font-medium">Cliente</th>
-                  <th className="px-4 py-2.5 font-medium">Servicio</th>
-                  <th className="px-4 py-2.5 font-medium">Fechas</th>
-                  <th className="px-4 py-2.5 font-medium text-right">Impresiones</th>
-                  <th className="px-4 py-2.5 font-medium">Estado</th>
-                  <th className="px-4 py-2.5" />
-                </tr>
-              </thead>
-              <tbody>
-                {visibles.map((c) => {
-                  const est = estadoDe(c);
-                  const abrir = () =>
-                    c.reporte
-                      ? navigate(`/admin/reportes-finales/${c.reporte.id}`)
-                      : navigate(`/admin/reportes-finales/nuevo?cliente=${c.clienteId}&canal=${encodeURIComponent(c.canal)}&campana=${encodeURIComponent(c.campana)}`);
-                  return (
-                    <tr key={`${c.clienteId}-${c.canal}-${c.campana}`} className="border-b border-slate-50 hover:bg-gray-50 cursor-pointer" onClick={abrir}>
-                      <td className="px-4 py-2.5">
-                        <p className="font-medium text-gray-900">{nombreCampana(c.campana, c.motivo)}</p>
-                        <p className="font-mono text-[11px] text-gray-400 break-all">{c.campana}</p>
-                      </td>
-                      <td className="px-4 py-2.5 text-gray-700">{c.cliente}</td>
-                      <td className="px-4 py-2.5 text-gray-700">{c.canalNombre}</td>
-                      <td className="px-4 py-2.5 text-gray-600 whitespace-nowrap">
-                        {fechaCorta(c.inicio)} – {fechaCorta(c.fin)} {c.fin?.slice(0, 4)}
-                      </td>
-                      <td className="px-4 py-2.5 text-right tabular-nums text-gray-700">{formatNumber(c.imp)}</td>
-                      <td className="px-4 py-2.5">
-                        <Chip estado={est} />
-                      </td>
-                      <td className="px-4 py-2.5 text-right whitespace-nowrap">
-                        <button type="button" className={est.key === "pendiente" ? btnPrimario : btnClass} onClick={(e) => (e.stopPropagation(), abrir())}>
-                          {est.key === "pendiente" ? "Llenar entrega final" : "Abrir"}
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+      {q.length >= 2 ? (
+        <Card>
+          <div className="px-4 pt-3 pb-1 text-xs text-slate-label">
+            {resultados.length === 0
+              ? "Ninguna campaña coincide. Prueba con otro nombre o amplía el periodo."
+              : `${resultados.length} ${resultados.length === 1 ? "campaña" : "campañas"}${resultados.length > MAX_RESULTADOS ? `, se muestran ${MAX_RESULTADOS}` : ""}. Parcial mientras está en curso; final después de su fecha de fin.`}
           </div>
+          {resultados.length > 0 && tabla(resultados.slice(0, MAX_RESULTADOS), "crear")}
+        </Card>
+      ) : q.length === 1 ? (
+        <p className="text-sm text-gray-500 px-1">Escribe al menos 2 letras.</p>
+      ) : null}
+
+      <div className="flex flex-wrap items-center gap-2 mt-2">
+        <h2 className="text-base font-semibold text-gray-900 mr-2">Reportes</h2>
+        {FILTROS.map((f) => (
+          <button key={f.key} type="button" onClick={() => setFiltro(f.key)} className={chipFiltro(filtro === f.key)}>
+            {f.label}
+            {f.key === "borrador" && porAprobar ? <span className="ml-1.5 font-semibold">{porAprobar}</span> : null}
+            {f.key === "sinfecha" && sinFecha.length ? <span className="ml-1.5 font-semibold">{sinFecha.length}</span> : null}
+          </button>
+        ))}
+      </div>
+      <Card>
+        {filtro === "sinfecha" ? (
+          sinFecha.length === 0 ? (
+            <p className="py-10 text-center text-sm text-gray-500">Todas las campañas desde diciembre tienen su fecha de fin.</p>
+          ) : (
+            <>
+              <p className="px-4 pt-3 pb-1 text-xs text-slate-label">
+                Campañas con datos desde diciembre sin fecha de fin. Cárgala en Rendimiento General (cabecera de la campaña); sin ella no se habilita el reporte final.
+              </p>
+              {tabla(sinFecha, "crear")}
+            </>
+          )
+        ) : reportes.length === 0 ? (
+          <p className="py-10 text-center text-sm text-gray-500">
+            {conReporte.length === 0
+              ? "Todavía no hay reportes. Busca una campaña arriba para crear el primero."
+              : "No hay reportes en esta vista."}
+          </p>
+        ) : (
+          tabla(reportes, true)
         )}
       </Card>
     </div>
@@ -315,6 +455,7 @@ function Nuevo() {
   const clienteId = Number(params.get("cliente"));
   const canal = params.get("canal");
   const campana = params.get("campana");
+  const tipo = params.get("tipo") === "parcial" ? "parcial" : "final";
   const [info, setInfo] = useState(null);
   const [error, setError] = useState(null);
   const [enviando, setEnviando] = useState(false);
@@ -323,37 +464,54 @@ function Nuevo() {
     apiFetch(`${API}/campanas`).then(
       (d) => {
         const c = d.campanas.find((x) => x.clienteId === clienteId && x.canal === canal && x.campana === campana);
-        if (c?.reporte) navigate(`/admin/reportes-finales/${c.reporte.id}`, { replace: true });
+        const existente = !c ? null : tipo === "final" ? c.final : (c.parciales ?? []).find((r) => !r.publicadoAt);
+        if (existente) navigate(`/admin/reportes-finales/${existente.id}`, { replace: true });
         else setInfo(c ?? false);
       },
       (e) => setError(e.message)
     );
-  }, [clienteId, canal, campana, navigate]);
+  }, [clienteId, canal, campana, tipo, navigate]);
 
   if (error) return <EmptyState title="No se pudo cargar" description={error} />;
   if (info === null) return <div className="py-20 flex justify-center"><Spinner /></div>;
   if (!info) return <EmptyState title="Campaña no encontrada" description="Vuelve a la lista y elígela de nuevo." />;
 
+  const bloqueado = tipo === "final" ? !puedeFinal(info) : !puedeParcial(info);
+  // La entrega del reporte anterior (último parcial) sirve de punto de partida.
+  const previa = [...(info.parciales ?? [])].sort((a, b) => b.id - a.id)[0]?.entrega ?? info.final?.entrega ?? {};
+
   return (
     <div className="flex flex-col gap-4 max-w-3xl">
-      <CabeceraDetalle cliente={info.cliente} canalNombre={info.canalNombre} campana={info.campana} motivo={info.motivo} info={info} />
+      <CabeceraDetalle cliente={info.cliente} canalNombre={info.canalNombre} campana={info.campana} motivo={info.motivo} info={info} fin={info.estadoFin} />
+      {bloqueado ? (
+        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          {tipo === "final"
+            ? info.estadoFin?.fechaFin
+              ? `La campaña termina el ${fechaLarga(info.estadoFin.fechaFin)}. Hasta entonces puedes hacer un reporte parcial; el final se habilita al día siguiente.`
+              : "Falta la fecha de fin de la campaña. Cárgala en Rendimiento General (cabecera de la campaña) para habilitar el reporte final."
+            : "La campaña ya terminó: corresponde el reporte final."}
+        </div>
+      ) : (
       <Card>
         <div className="p-5">
-          <h3 className="font-semibold text-gray-900">Entrega final</h3>
+          <h3 className="font-semibold text-gray-900">{tipo === "parcial" ? "Reporte parcial" : "Entrega final"}</h3>
           <p className="text-sm text-gray-500 mt-0.5 mb-4">
+            {tipo === "parcial"
+              ? `Muestra cómo va la campaña con los datos hasta el ${fechaLarga(info.fin)}. `
+              : ""}
             Completa lo que no está en el Sheet. Al enviar, el hub arma el borrador del reporte (tarda 1 a 2 minutos) y
             queda listo para revisar y publicar.
           </p>
           {error && <p className="text-sm text-red-600 mb-3">{error}</p>}
           <FormEntrega
-            inicial={{}}
+            inicial={previa}
             enviando={enviando}
-            textoBoton="Generar reporte"
+            textoBoton={tipo === "parcial" ? "Generar reporte parcial" : "Generar reporte final"}
             onEnviar={async (entrega) => {
               setEnviando(true);
               setError(null);
               try {
-                const d = await apiFetch(API, { method: "POST", body: JSON.stringify({ clienteId, canal, campana, entrega }) });
+                const d = await apiFetch(API, { method: "POST", body: JSON.stringify({ clienteId, canal, campana, tipo, entrega }) });
                 navigate(`/admin/reportes-finales/${d.reporte.id}`, { replace: true });
               } catch (e) {
                 setError(e.message);
@@ -363,15 +521,16 @@ function Nuevo() {
           />
         </div>
       </Card>
+      )}
     </div>
   );
 }
 
-function CabeceraDetalle({ cliente, canalNombre, campana, motivo, info }) {
+function CabeceraDetalle({ cliente, canalNombre, campana, motivo, info, fin }) {
   return (
     <div>
       <Link to="/admin/reportes-finales" className="text-sm text-brand-magenta hover:underline">
-        ‹ Todas las campañas
+        ‹ Reportes de campaña
       </Link>
       <h2 className="mt-2 text-xl font-semibold text-gray-900">{nombreCampana(campana, motivo)}</h2>
       <p className="text-sm text-gray-600">
@@ -379,6 +538,11 @@ function CabeceraDetalle({ cliente, canalNombre, campana, motivo, info }) {
         {info?.inicio ? ` · ${fechaCorta(info.inicio)} – ${fechaCorta(info.fin)} ${info.fin.slice(0, 4)}` : ""}
         {info?.anunciante ? ` · ${nombreAnunciante(info.anunciante)}` : ""}
       </p>
+      {fin && (
+        <p className="text-sm mt-0.5">
+          <FinCampana fin={fin} />
+        </p>
+      )}
       <p className="font-mono text-[11px] text-gray-400 break-all">{campana}</p>
     </div>
   );
@@ -522,7 +686,37 @@ function Detalle({ id }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <CabeceraDetalle cliente={d.cliente} canalNombre={d.canalNombre} campana={r.campana} motivo={d.campanaInfo?.motivo} info={d.campanaInfo} />
+      <CabeceraDetalle cliente={d.cliente} canalNombre={d.canalNombre} campana={r.campana} motivo={d.campanaInfo?.motivo} info={d.campanaInfo} fin={d.estadoFin} />
+
+      <div className="flex flex-wrap items-center gap-2">
+        <TipoChip reporte={r} />
+        {d.otros?.length > 0 && (
+          <span className="text-sm text-gray-500">
+            Otros reportes de esta campaña:{" "}
+            {d.otros.map((o, i) => (
+              <span key={o.id}>
+                {i > 0 && " · "}
+                <Link to={`/admin/reportes-finales/${o.id}`} className="text-brand-magenta hover:underline">
+                  {nombreTipo(o)}
+                  {o.publicadoAt ? " (publicado)" : ""}
+                </Link>
+              </span>
+            ))}
+          </span>
+        )}
+      </div>
+      {r.tipo !== "parcial" && d.estadoFin?.estado !== "terminada" && (
+        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          {d.estadoFin?.fechaFin
+            ? `La campaña termina el ${fechaLarga(d.estadoFin.fechaFin)}: el reporte final se publica después de esa fecha.`
+            : "Falta la fecha de fin de la campaña (Rendimiento General): sin ella no se puede publicar el reporte final."}
+        </div>
+      )}
+      {d.estadoFin?.faltanDatos && (
+        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          Los datos del Sheet llegan hasta el {fechaLarga(d.campanaInfo?.fin)} y la campaña terminó el {fechaLarga(d.estadoFin.fechaFin)}: puede faltar sincronizar los últimos días.
+        </div>
+      )}
 
       {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
       {aviso && <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{aviso}</div>}
@@ -551,6 +745,7 @@ function Detalle({ id }) {
               <div className="flex-1 min-w-[240px]">
                 <h3 className="font-semibold text-gray-900">
                   {r.publicadoAt && !r.hayCambiosSinPublicar ? "Reporte publicado" : "Borrador para revisar"}
+                  {r.tipo === "parcial" && r.corte ? ` · datos al ${fechaLarga(r.corte)}` : ""}
                 </h3>
                 <p className="text-sm text-gray-500">
                   {b.laminas} láminas · generado {fechaHora(b.at)} por {b.por}
@@ -579,7 +774,7 @@ function Detalle({ id }) {
                   <button
                     type="button"
                     className={btnPrimario}
-                    disabled={ocupado || generando}
+                    disabled={ocupado || generando || (r.tipo !== "parcial" && d.estadoFin?.estado !== "terminada")}
                     onClick={() => {
                       if (window.confirm("¿Publicar este reporte en la campaña del cliente? Lo verán todos los usuarios con acceso a esa campaña."))
                         accion(() => apiFetch(`${API}/${id}/publicar`, { method: "POST" }), "Publicado: el cliente ya lo ve en su campaña.");
@@ -622,7 +817,7 @@ function Detalle({ id }) {
 
       <div className="flex flex-wrap gap-2">
         <button type="button" className={panel === "entrega" ? btnPrimario : btnClass} onClick={() => setPanel(panel === "entrega" ? null : "entrega")} disabled={generando}>
-          Entrega final
+          {r.tipo === "parcial" ? "Datos del reporte" : "Entrega final"}
         </button>
         {r.analisis && (
           <button type="button" className={panel === "textos" ? btnPrimario : btnClass} onClick={() => setPanel(panel === "textos" ? null : "textos")} disabled={generando}>
@@ -634,7 +829,7 @@ function Detalle({ id }) {
       {panel === "entrega" && (
         <Card>
           <div className="p-5">
-            <h3 className="font-semibold text-gray-900 mb-3">Entrega final</h3>
+            <h3 className="font-semibold text-gray-900 mb-3">{r.tipo === "parcial" ? "Datos del reporte parcial" : "Entrega final"}</h3>
             <FormEntrega
               inicial={r.entrega}
               enviando={ocupado}
@@ -666,7 +861,7 @@ function Detalle({ id }) {
           total={b.laminas}
           inicial={visor}
           urlLamina={(i) => urlArchivo("borrador", numLamina(i))}
-          titulo={`Borrador · ${nombreCampana(r.campana, d.campanaInfo?.motivo)}`}
+          titulo={`Borrador ${r.tipo === "parcial" ? "parcial" : "final"} · ${nombreCampana(r.campana, d.campanaInfo?.motivo)}`}
           onCerrar={() => setVisor(null)}
         />
       )}
@@ -678,14 +873,15 @@ export default function ReportesFinales() {
   const { id } = useParams();
   const { user } = useAuth();
   if (!user?.puedeReportesFinales) {
-    return <EmptyState title="Sin acceso" description="Pide a un Super Admin el permiso de aprobar reportes finales (Administración > Usuarios)." />;
+    return <EmptyState title="Sin acceso" description="Pide a un Super Admin el permiso de aprobar reportes de campaña (Administración > Usuarios)." />;
   }
   return (
     <div>
       <div className="mb-5">
-        <h1 className="text-2xl font-semibold text-gray-900">Reportes Finales</h1>
+        <h1 className="text-2xl font-semibold text-gray-900">Reportes de Campaña</h1>
         <p className="text-sm text-gray-500 mt-1">
-          Campañas terminadas: llena la entrega final, revisa el borrador que arma el hub y publícalo en la campaña del cliente.
+          A demanda: busca la campaña. Mientras está en curso, haz un reporte parcial; después de su fecha de fin, el final. Revisa el
+          borrador y publícalo en la campaña del cliente.
         </p>
       </div>
       {id === "nuevo" ? <Nuevo /> : id ? <Detalle id={id} /> : <Lista />}

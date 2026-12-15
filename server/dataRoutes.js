@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { requireUser } from './middleware.js';
 import { perfilPuedeVer } from '../shared/perfilesInterno.js';
-import { getCanalesPublicos, getDirDeCanal, getRendimientoGeneral, getClientesVisibles, puedeVerTestigoHub, puedeVerReporteFinal } from './dataAccess.js';
+import { getCanalesPublicos, getDirDeCanal, getRendimientoGeneral, getClientesVisibles, puedeVerTestigoHub, puedeVerReporteFinal, getCampanasClienteCanal } from './dataAccess.js';
+import { registrarActividad } from './activityLog.js';
 import { ARCHIVO_VALIDO, carpetaReporte, nombreDescarga } from './reportesFinales.js';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -89,6 +90,48 @@ router.get('/:canal/rendimiento-general', async (req, res, next) => {
   }
   try {
     res.json(await getRendimientoGeneral(req.canalDir, req.user));
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Fecha de fin de una campaña (2026-12-15): la carga Admin/Super Admin desde
+// la cabecera de la campaña en Rendimiento General. fechaFin null = borrarla.
+router.put('/:canal/fecha-fin', async (req, res, next) => {
+  if (!['super_admin', 'admin'].includes(req.user.rol)) return res.status(403).json({ error: 'No autorizado' });
+  try {
+    const canal = req.params.canal;
+    const clienteId = Number(req.body?.clienteId);
+    const campana = String(req.body?.campana ?? '');
+    const fechaFin = req.body?.fechaFin ?? null;
+    if (!clienteId || !campana) return res.status(400).json({ error: 'Faltan el cliente o la campaña' });
+    if (fechaFin !== null && !(/^\d{4}-\d{2}-\d{2}$/.test(fechaFin) && !Number.isNaN(Date.parse(`${fechaFin}T12:00:00Z`)))) {
+      return res.status(400).json({ error: 'Fecha inválida' });
+    }
+    const cliente = db.prepare('SELECT nombre FROM clientes WHERE id = ?').get(clienteId);
+    const existe = cliente && (await getCampanasClienteCanal(clienteId, canal)).some((c) => c.campana === campana);
+    if (!existe) return res.status(404).json({ error: 'Campaña no encontrada para ese cliente y servicio' });
+    const previa = db
+      .prepare('SELECT fecha_fin FROM campana_fechas_fin WHERE cliente_id = ? AND canal = ? AND campana = ?')
+      .get(clienteId, canal, campana)?.fecha_fin ?? null;
+    if (fechaFin === null) {
+      db.prepare('DELETE FROM campana_fechas_fin WHERE cliente_id = ? AND canal = ? AND campana = ?').run(clienteId, canal, campana);
+    } else {
+      db.prepare(
+        `INSERT INTO campana_fechas_fin (cliente_id, canal, campana, fecha_fin, actualizado_por, updated_at)
+         VALUES (?, ?, ?, ?, ?, datetime('now'))
+         ON CONFLICT (cliente_id, canal, campana) DO UPDATE SET fecha_fin = excluded.fecha_fin,
+           actualizado_por = excluded.actualizado_por, updated_at = excluded.updated_at`
+      ).run(clienteId, canal, campana, fechaFin, req.user.id);
+    }
+    if (previa !== fechaFin) {
+      registrarActividad(req, {
+        actor: req.user,
+        accion: fechaFin ? 'Fecha de fin de campaña' : 'Fecha de fin borrada',
+        detalle: `${campana} (${cliente.nombre}, ${canal}): ${previa ?? 'sin fecha'} → ${fechaFin ?? 'sin fecha'}`,
+      });
+    }
+    res.json({ ok: true, fechaFin });
   } catch (err) {
     next(err);
   }

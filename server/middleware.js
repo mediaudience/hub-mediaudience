@@ -1,5 +1,6 @@
 import db from './db.js';
 import { getCanalesContratados } from './dataAccess.js';
+import { tienePermisoReportes } from './reportesFinales.js';
 
 const HORA = 1000 * 60 * 60;
 
@@ -50,7 +51,7 @@ export function requireUser(req, res, next) {
     pais: user.pais,
     perfil: user.perfil,
     gestionVeTodosPaises: !!user.gestion_ve_todos_paises,
-    puedeReportesFinales: user.rol === 'super_admin' || (user.rol === 'admin' && !!user.puede_reportes_finales),
+    puedeReportesFinales: tienePermisoReportes(user.rol, user.perfil, user.puede_reportes_finales),
     debeCambiarPassword: !!user.debe_cambiar_password,
     canalesContratados: getCanalesContratados({ id: user.id, rol: user.rol, clienteId: user.cliente_id }),
   };

@@ -22,12 +22,20 @@ export const CANALES_SIN_REPORTE = new Set(['performance']);
 // Archivos que se sirven de una versión (borrador o publicada).
 export const ARCHIVO_VALIDO = /^(reporte\.pdf|reporte\.pptx|l-\d{1,3}\.jpg)$/;
 
-// Super Admin siempre; Admin solo si un Super Admin le dio el permiso en
-// Admin > Usuarios ("Puede aprobar reportes finales").
+// Quién aprueba y publica reportes de campaña (parciales y finales):
+// - Super Admin siempre.
+// - Admin, salvo que un Super Admin le quite el permiso en Admin > Usuarios.
+// - Ejecutivo Comercial (usuario_interno), solo de los clientes que ve
+//   (2026-12-15, pedido de Jose).
+export function tienePermisoReportes(rol, perfil, flagAdmin) {
+  if (rol === 'super_admin') return true;
+  if (rol === 'admin') return !!flagAdmin;
+  return rol === 'usuario_interno' && perfil === 'ejecutivo_comercial';
+}
+
 export function puedeReportesFinales(user) {
   if (!user) return false;
-  if (user.rol === 'super_admin') return true;
-  return user.rol === 'admin' && !!user.puedeReportesFinales;
+  return !!user.puedeReportesFinales;
 }
 
 export async function leerJson(ruta) {
@@ -42,19 +50,59 @@ export function hoyLima() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date());
 }
 
-// Mismo criterio que estadoCampana() del hub: si el último dato es de ayer o
-// de hoy, la campaña sigue entregando.
-export function campanaFinalizada(fin) {
-  if (!fin) return false;
+// Jose (2026-12-15): toda campaña cuyo último dato es hasta el 30 de
+// noviembre de 2026 se toma como terminada (histórica), sin pedir fecha de
+// fin. Desde diciembre de 2026 manda la fecha que carga el equipo.
+export const CORTE_HISTORICAS = '2026-11-30';
+
+// Estado de una campaña según su fecha de fin (2026-12-15: ya no se adivina
+// por el último dato del Sheet).
+//  - 'en_curso': tiene fecha de fin y todavía no pasó.
+//  - 'terminada': la fecha de fin ya pasó (o es histórica, sin fecha).
+//  - 'sin_fecha': reciente y nadie cargó la fecha de fin.
+// datosDespues: el Sheet trae datos posteriores a la fecha de fin (¿se extendió?).
+// faltanDatos: ya terminó pero los datos no llegan hasta la fecha de fin.
+export function estadoFin(ultimoDato, fechaFin) {
   const hoy = hoyLima();
-  const ayer = new Date(Date.parse(`${hoy}T12:00:00Z`) - 86400000).toISOString().slice(0, 10);
-  return fin < ayer;
+  if (fechaFin) {
+    const terminada = fechaFin < hoy;
+    return {
+      estado: terminada ? 'terminada' : 'en_curso',
+      fechaFin,
+      historica: false,
+      datosDespues: !!ultimoDato && ultimoDato > fechaFin,
+      faltanDatos: terminada && !!ultimoDato && ultimoDato < fechaFin,
+    };
+  }
+  const historica = !!ultimoDato && ultimoDato <= CORTE_HISTORICAS;
+  return { estado: historica ? 'terminada' : 'sin_fecha', fechaFin: null, historica, datosDespues: false, faltanDatos: false };
+}
+
+// El equipo deja en el Sheet filas en cero hasta el final de la campaña
+// (días que todavía no pasan): el "último dato" es el último día con entrega.
+const METRICAS_ENTREGA = ['impresionesTotales', 'clicsTotales', 'vistasTotales', 'alcance'];
+export const conEntrega = (r) => METRICAS_ENTREGA.some((k) => Number(r?.[k]) > 0);
+export function ultimoDiaConEntrega(rows) {
+  let max = null;
+  for (const r of rows ?? []) if (r?.fecha && conEntrega(r) && (!max || r.fecha > max)) max = r.fecha;
+  return max;
+}
+
+export const claveCampana = (clienteId, canal, campana) => `${clienteId}\u0000${canal}\u0000${campana}`;
+
+// Todas las fechas de fin cargadas, por cliente + servicio + campaña.
+export function mapaFechasFin(canal) {
+  const filas = canal
+    ? db.prepare('SELECT cliente_id, canal, campana, fecha_fin FROM campana_fechas_fin WHERE canal = ?').all(canal)
+    : db.prepare('SELECT cliente_id, canal, campana, fecha_fin FROM campana_fechas_fin').all();
+  return new Map(filas.map((r) => [claveCampana(r.cliente_id, r.canal, r.campana), r.fecha_fin]));
 }
 
 export function reportesPublicadosDeCanal(slug) {
   return db
     .prepare(
-      `SELECT r.id, r.cliente_id, c.nombre AS cliente_nombre, r.campana, r.anunciante, r.publicado_at, r.publicado_laminas
+      `SELECT r.id, r.cliente_id, c.nombre AS cliente_nombre, r.campana, r.anunciante, r.publicado_at, r.publicado_laminas,
+              r.tipo, r.corte
        FROM reportes_finales r JOIN clientes c ON c.id = r.cliente_id
        WHERE r.canal = ? AND r.publicado_at IS NOT NULL`
     )
@@ -64,6 +112,7 @@ export function reportesPublicadosDeCanal(slug) {
 export function nombreDescarga(r, archivo) {
   const ext = path.extname(archivo);
   const base = String(r?.campana || 'Reporte').replace(/[^\p{L}\p{N}_-]+/gu, '_');
-  return `${base}_Reporte-Final${ext}`;
+  const tipo = r?.tipo === 'parcial' ? `Reporte-Parcial${r.corte ? `_${r.corte}` : ''}` : 'Reporte-Final';
+  return `${base}_${tipo}${ext}`;
 }
 

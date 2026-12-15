@@ -112,6 +112,14 @@ export function analizar(rows) {
   const formatos = [...porFormato.entries()]
     .map(([nombre, rs]) => ({ nombre, ...tot(rs) }))
     .sort((a, b) => b.imp - a.imp);
+  // Días en cero al final = filas que el equipo deja cargadas para días que
+  // todavía no pasan: no cuentan como días de la campaña. (Un cero en medio
+  // sí es un día real sin entrega y se mantiene.)
+  const sinEntrega = (fecha) => {
+    const t = tot(porDia.get(fecha));
+    return !(t.imp > 0 || t.cli > 0 || t.vis > 0 || t.alc > 0);
+  };
+  while (dias.length > 1 && sinEntrega(dias[dias.length - 1])) dias.pop();
   return {
     total: tot(rows),
     dias: dias.map((fecha) => {
@@ -165,3 +173,24 @@ export function useCountUp(valor, dur = 1100) {
 
 // Retraso escalonado para entradas en cascada (clase .rep-entra en index.css).
 export const cascada = (i, base = 0) => ({ animationDelay: `${(base + i * 0.07).toFixed(2)}s` });
+
+// Fecha de fin cargada por el equipo (2026-12-15): mismo criterio que
+// estadoFin() de server/reportesFinales.js, para recalcular al editarla sin
+// recargar los datos.
+// Último dato hasta el 30 nov 2026 = terminada sin pedir fecha (Jose, 2026-12-15).
+export const CORTE_HISTORICAS = "2026-11-30";
+export function estadoFinLocal(ultimoDato, fechaFin) {
+  const hoy = hoyLima();
+  if (fechaFin) {
+    const terminada = fechaFin < hoy;
+    return { estado: terminada ? "terminada" : "en_curso", fechaFin, historica: false, datosDespues: !!ultimoDato && ultimoDato > fechaFin };
+  }
+  const historica = !!ultimoDato && ultimoDato <= CORTE_HISTORICAS;
+  return { estado: historica ? "terminada" : "sin_fecha", fechaFin: null, historica, datosDespues: false };
+}
+
+const MESES_LARGOS_MIN = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+export function fechaLarga(iso) {
+  const [y, m, d] = String(iso ?? "").split("-").map(Number);
+  return m ? `${d} de ${MESES_LARGOS_MIN[m - 1]} de ${y}` : iso;
+}

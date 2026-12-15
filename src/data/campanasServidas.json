@@ -644,7 +644,15 @@
     "anunciante": "PE_TeApuesto"
   },
   {
+    "campana": "PE_TeApuesto_CasinoOnline_01Diciembre2026",
+    "anunciante": "PE_TeApuesto"
+  },
+  {
     "campana": "PE_TeApuesto_CasinoOnline_Bonificado_16Noviembre2026",
+    "anunciante": "PE_TeApuesto"
+  },
+  {
+    "campana": "PE_TeApuesto_CasinoOnline_Bonificado_01Diciembre2026",
     "anunciante": "PE_TeApuesto"
   },
   {

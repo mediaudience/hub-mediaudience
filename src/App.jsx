@@ -50,6 +50,10 @@ export default function App() {
                 (socios/equipo por país) -- ver internoVisible en navConfig.js. */}
             <Route path="admin/firmas" element={<Firmas />} />
             <Route path="admin/material-comercial" element={<MaterialComercial />} />
+            {/* Reportes de campaña (parciales y finales): Admin/Super Admin y
+                Ejecutivo Comercial; la página y la API revisan el permiso. */}
+            <Route path="admin/reportes-finales" element={<ReportesFinales />} />
+            <Route path="admin/reportes-finales/:id" element={<ReportesFinales />} />
           </Route>
 
           <Route element={<RequireAdmin />}>
@@ -58,9 +62,6 @@ export default function App() {
             <Route path="admin/gestion-sheets" element={<AdminGestionSheets />} />
             <Route path="admin/preview-testigos" element={<PreviewTestigos />} />
             <Route path="admin/preview-testigos/:id" element={<PreviewTestigos />} />
-            <Route path="admin/reportes-finales" element={<ReportesFinales />} />
-            <Route path="admin/reportes-finales/:id" element={<ReportesFinales />} />
-
             <Route element={<RequireSuperAdmin />}>
               <Route path="admin/servicios" element={<AdminServicios />} />
               <Route path="admin/paises" element={<AdminPaises />} />
