@@ -1884,6 +1884,30 @@
     "cliente": "EC_Banco del Pacífico"
   },
   {
+    "campana": "EC_BancoDelPacífico_PlanDíasPacificard_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_PlanDíasPacificard_Etapa1",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Guayaquil",
+    "impresionesTotales": 394651,
+    "clicsTotales": 1098,
+    "ctr": 0.28,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_PlanDíasPacificard_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_PlanDíasPacificard_Etapa1",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Quito",
+    "impresionesTotales": 273379,
+    "clicsTotales": 710,
+    "ctr": 0.26,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
     "campana": "PE_TeApuesto_CasinoOnline_16Noviembre2026",
     "anunciante": "PE_TeApuesto",
     "motivo": "Noviembre_CasinoOnline",

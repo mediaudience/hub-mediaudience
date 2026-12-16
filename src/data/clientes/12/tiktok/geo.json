@@ -362,5 +362,19 @@
     "vistas6seg": 6652,
     "seguidores": 6,
     "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "EC_CrisSal_Apugol_06Noviembre_Vistas",
+    "anunciante": "EC_CrisSal",
+    "motivo": "Noviembre_Apugol_Vistas",
+    "mes": "Diciembre",
+    "formato": "In-Feed",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 184426,
+    "clicsTotales": 441,
+    "ctr": 0.24,
+    "vistas6seg": 41537,
+    "seguidores": 62,
+    "cliente": "EC_Paradais"
   }
 ]

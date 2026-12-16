@@ -850,5 +850,29 @@
     "clicsTotales": 416,
     "ctr": 0.67,
     "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_PlanDíasPacificard_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_PlanDíasPacificard_Etapa1",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Guayaquil",
+    "impresionesTotales": 394651,
+    "clicsTotales": 1098,
+    "ctr": 0.28,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_PlanDíasPacificard_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_PlanDíasPacificard_Etapa1",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Quito",
+    "impresionesTotales": 273379,
+    "clicsTotales": 710,
+    "ctr": 0.26,
+    "cliente": "EC_Banco del Pacífico"
   }
 ]

@@ -232,5 +232,50 @@
     "formato": "In-Feed",
     "link": "",
     "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "EC_CrisSal_Apugol_06Noviembre_Vistas",
+    "anunciante": "EC_CrisSal",
+    "motivo": "Noviembre_TalkshowApugol_Vistas",
+    "mes": "Noviembre",
+    "formato": "In-Feed",
+    "link": "",
+    "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "EC_CrisSal_Apugol_06Noviembre_Vistas",
+    "anunciante": "EC_CrisSal",
+    "motivo": "Noviembre_TalkshowSmartrollito_Vistas",
+    "mes": "Noviembre",
+    "formato": "In-Feed",
+    "link": "",
+    "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "EC_CrisSal_Apugol_06Noviembre_Vistas",
+    "anunciante": "EC_CrisSal",
+    "motivo": "Noviembre_TalkshowLaHuecaGourmet_Vistas",
+    "mes": "Noviembre",
+    "formato": "In-Feed",
+    "link": "",
+    "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "EC_CrisSal_Apugol_06Noviembre_Vistas",
+    "anunciante": "EC_CrisSal",
+    "motivo": "Noviembre_TalkshowCrisSal_Vistas",
+    "mes": "Noviembre",
+    "formato": "In-Feed",
+    "link": "",
+    "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "EC_CrisSal_Apugol_06Noviembre_Vistas",
+    "anunciante": "EC_CrisSal",
+    "motivo": "Noviembre_VivianaSalame_Vistas",
+    "mes": "Noviembre",
+    "formato": "In-Feed",
+    "link": "",
+    "cliente": "EC_Paradais"
   }
 ]

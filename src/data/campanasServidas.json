@@ -216,6 +216,10 @@
     "anunciante": "EC_GOA"
   },
   {
+    "campana": "EC_GOA_CuidadoCapilar_03Diciembre2026_Alcance",
+    "anunciante": "EC_GOA"
+  },
+  {
     "campana": "EC_Etafashion_72HorasBllackFriday_31Octubre2026",
     "anunciante": "EC_Etafashion"
   },
@@ -330,6 +334,10 @@
   {
     "campana": "EC_Bambú_BambúNavidad_19Noviembre2026_Vistas",
     "anunciante": "EC_Bambú"
+  },
+  {
+    "campana": "EC_CrisSal_Apugol_06Noviembre_Vistas",
+    "anunciante": "EC_CrisSal"
   },
   {
     "campana": "EC_NetlifeBusiness_CrecerTuNegocio_08Septiembre2026",
@@ -605,6 +613,10 @@
   },
   {
     "campana": "EC_BancoDelPacífico_BlackFriday_Ciudad_Noviembre2026",
+    "anunciante": "EC_BancoDelPacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_PlanDíasPacificard_Diciembre2026",
     "anunciante": "EC_BancoDelPacífico"
   },
   {
