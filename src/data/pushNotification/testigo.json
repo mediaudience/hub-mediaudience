@@ -610,5 +610,14 @@
     "formato": "Push Display",
     "link": "https://drive.google.com/drive/folders/1FThyRiZ13AO18D_s7e51NTDqLI0-9vr3?usp=sharing",
     "cliente": "PE_Interbank"
+  },
+  {
+    "campana": "EC_Sika_GánaleAleFenómenoDeElNiño_01Diciembre2026_Alcance",
+    "anunciante": "EC_Sika",
+    "motivo": "Dicembre_GánaleAleFenómenoDeElNiño",
+    "mes": "Diciembre",
+    "formato": "Push Programático",
+    "link": "",
+    "cliente": "EC_Sika"
   }
 ]

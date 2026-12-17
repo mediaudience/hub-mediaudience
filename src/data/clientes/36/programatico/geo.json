@@ -1,0 +1,26 @@
+[
+  {
+    "campana": "EC_Sika_GánaleAleFenómenoDeElNiño_01Diciembre2026_Alcance",
+    "anunciante": "EC_Sika",
+    "motivo": "Dicembre_GánaleAleFenómenoDeElNiño_OpenWeb",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 113659,
+    "clicsTotales": 1564,
+    "ctr": 1.38,
+    "cliente": "EC_Sika"
+  },
+  {
+    "campana": "EC_Sika_GánaleAleFenómenoDeElNiño_01Diciembre2026_Alcance",
+    "anunciante": "EC_Sika",
+    "motivo": "Dicembre_GánaleAleFenómenoDeElNiño_App",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 115896,
+    "clicsTotales": 1634,
+    "ctr": 1.41,
+    "cliente": "EC_Sika"
+  }
+]

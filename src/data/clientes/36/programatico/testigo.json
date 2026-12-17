@@ -1,0 +1,20 @@
+[
+  {
+    "campana": "EC_Sika_GánaleAleFenómenoDeElNiño_01Diciembre2026_Alcance",
+    "anunciante": "EC_Sika",
+    "motivo": "Dicembre_GánaleAleFenómenoDeElNiño_OpenWeb",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "link": "",
+    "cliente": "EC_Sika"
+  },
+  {
+    "campana": "EC_Sika_GánaleAleFenómenoDeElNiño_01Diciembre2026_Alcance",
+    "anunciante": "EC_Sika",
+    "motivo": "Dicembre_GánaleAleFenómenoDeElNiño_App",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "link": "",
+    "cliente": "EC_Sika"
+  }
+]

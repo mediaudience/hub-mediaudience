@@ -628,6 +628,10 @@
     "anunciante": "EC_BancoDelPacífico"
   },
   {
+    "campana": "EC_BancoDelPacífico_PlanNavidad_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico"
+  },
+  {
     "campana": "EC_BancoDelPacífico_TestimoniosPYME_23Junio2026",
     "anunciante": "EC_BancoDelPacífico"
   },
@@ -838,5 +842,13 @@
   {
     "campana": "EC_Interbank_CampañaADN_26Noviembre2026",
     "anunciante": "PE_Interbank"
+  },
+  {
+    "campana": "EC_Sika_GánaleAleFenómenoDeElNiño_01Diciembre2026_Alcance",
+    "anunciante": "EC_Sika"
+  },
+  {
+    "campana": "EC_Sika_GánaleAleFenómenoDeElNiño_YT_01Diciembre_CPM",
+    "anunciante": "EC_Sika"
   }
 ]

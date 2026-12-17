@@ -1258,5 +1258,19 @@
     "vistas6seg": 1051,
     "seguidores": 5,
     "cliente": "EC_JAC"
+  },
+  {
+    "campana": "EC_Sika_GánaleAleFenómenoDeElNiño_01Diciembre2026_Alcance",
+    "anunciante": "EC_Sika",
+    "motivo": "Diciembre_GánaleAlFenómenoDeElNiño_Alcance",
+    "mes": "Diciembre",
+    "formato": "In-Feed",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 113207,
+    "clicsTotales": 110,
+    "ctr": 0.1,
+    "vistas6seg": 1256,
+    "seguidores": 2,
+    "cliente": "EC_Sika"
   }
 ]

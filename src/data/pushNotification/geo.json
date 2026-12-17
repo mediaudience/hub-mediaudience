@@ -2650,5 +2650,17 @@
     "clicsTotales": 8709,
     "ctr": 5.79,
     "cliente": "PE_Interbank"
+  },
+  {
+    "campana": "EC_Sika_GánaleAleFenómenoDeElNiño_01Diciembre2026_Alcance",
+    "anunciante": "EC_Sika",
+    "motivo": "Dicembre_GánaleAleFenómenoDeElNiño",
+    "mes": "Diciembre",
+    "formato": "Push Programático",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 206539,
+    "clicsTotales": 2180,
+    "ctr": 1.06,
+    "cliente": "EC_Sika"
   }
 ]
