@@ -20,10 +20,10 @@ export function EstadoChip({ estado }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 h-6 px-2 rounded border font-mono text-[10px] tracking-[0.14em] ${
-        enCurso ? "border-brand-purple/50 text-brand-purple" : "border-semaphore-green/45 text-semaphore-green"
+        enCurso ? "border-semaphore-green/45 text-semaphore-green" : "border-brand-purple/50 text-brand-purple"
       }`}
     >
-      <span className={`inline-block h-1.5 w-1.5 rounded-full ${enCurso ? "bg-brand-purple rep-late-azul" : "bg-semaphore-green rep-late"}`} />
+      <span className={`inline-block h-1.5 w-1.5 rounded-full ${enCurso ? "bg-semaphore-green rep-late" : "bg-brand-purple rep-late-azul"}`} />
       {estado}
     </span>
   );
@@ -61,10 +61,12 @@ export function resumirCampanas(filas) {
 
 const MESES_LARGOS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
-const ORDENES = {
-  recientes: { label: "Más recientes", fn: (a, b) => String(b.fin).localeCompare(String(a.fin)) || b.imp - a.imp },
-  impresiones: { label: "Más impresiones", fn: (a, b) => b.imp - a.imp },
-  nombre: { label: "Nombre", fn: (a, b) => a.nombre.localeCompare(b.nombre) },
+// Más recientes primero; las tarjetas se separan por estado (2026-12-17,
+// pedido de Jose: En curso en verde, Finalizadas en azul).
+const masRecientes = (a, b) => String(b.fin).localeCompare(String(a.fin)) || b.imp - a.imp;
+const FILTROS = {
+  "EN CURSO": { label: "En curso", activo: "bg-semaphore-green text-on-accent", texto: "text-semaphore-green" },
+  FINALIZADA: { label: "Finalizadas", activo: "bg-brand-purple text-on-accent", texto: "text-brand-purple" },
 };
 
 // Vista de entrada cuando no hay una campaña elegida: tarjetas con lo
@@ -73,17 +75,23 @@ const ORDENES = {
 // campaña → "final" | "parcial" (el reporte publicado más importante).
 // `esStaff`: Admin/Super Admin ven además el aviso "Sin fecha de fin".
 export default function ListaCampanas({ filas, metricas, onElegir, servicio, prefiereVistas = false, reportesPorCampana, estados, esStaff = false }) {
-  const [orden, setOrden] = useState("recientes");
-  const campanas = useMemo(() => resumirCampanas(filas).sort(ORDENES[orden].fn), [filas, orden]);
+  const todas = useMemo(
+    () => resumirCampanas(filas).map((c) => ({ ...c, estado: estadoCampana(c.fin, estados?.get(c.campana)) ?? "FINALIZADA" })).sort(masRecientes),
+    [filas, estados]
+  );
+  const cuenta = (e) => todas.filter((c) => c.estado === e).length;
+  const [elegido, setElegido] = useState(null);
+  // Por defecto En curso; si no hay ninguna en curso, Finalizadas.
+  const filtro = elegido && cuenta(elegido) > 0 ? elegido : cuenta("EN CURSO") > 0 ? "EN CURSO" : "FINALIZADA";
+  const campanas = useMemo(() => todas.filter((c) => c.estado === filtro), [todas, filtro]);
   const conClics = metricas.clics && !(prefiereVistas && metricas.vistas);
   const conVistas = !conClics && metricas.vistas;
   const totImp = campanas.reduce((s, c) => s + c.imp, 0);
   const totK = campanas.reduce((s, c) => s + (conClics ? c.cli : conVistas ? c.vis : 0), 0);
 
-  // Con "Más recientes" las tarjetas se agrupan por el mes en que terminó
-  // cada campaña (con 60+ campañas en el histórico, así se ubican rápido).
+  // Las tarjetas se agrupan por el mes en que terminó cada campaña (con 60+
+  // campañas en el histórico, así se ubican rápido).
   const grupos = useMemo(() => {
-    if (orden !== "recientes") return [{ titulo: null, items: campanas }];
     const m = new Map();
     for (const c of campanas) {
       const [y, mm] = String(c.fin ?? "").split("-");
@@ -92,34 +100,35 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
       m.get(t).push(c);
     }
     return [...m.entries()].map(([titulo, items]) => ({ titulo, items }));
-  }, [campanas, orden]);
+  }, [campanas]);
 
-  if (!campanas.length) return null;
+  if (!todas.length) return null;
   return (
     <div className="flex flex-col gap-4">
       <div className="rep-entra flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="label-mono text-[10.5px] text-gray-500">{servicio}</p>
           <h2 className="font-display text-[26px] font-medium text-gray-900 leading-tight mt-1">
-            {campanas.length} {campanas.length === 1 ? "campaña" : "campañas"}
+            {campanas.length} {campanas.length === 1 ? "campaña" : "campañas"} <span className={FILTROS[filtro].texto}>{filtro === "EN CURSO" ? "en curso" : campanas.length === 1 ? "finalizada" : "finalizadas"}</span>
           </h2>
           <p className="text-[13px] text-gray-500 mt-1">
             {formatNumber(totImp)} impresiones
             {conClics || conVistas ? ` · ${formatNumber(totK)} ${conClics ? "clics" : "vistas"}` : ""}. Elige una para ver su reporte.
           </p>
         </div>
-        <div className="inline-flex rounded-md border border-line overflow-hidden" role="group" aria-label="Ordenar campañas">
-          {Object.entries(ORDENES).map(([key, o]) => (
+        <div className="inline-flex rounded-md border border-line overflow-hidden" role="group" aria-label="Estado de las campañas">
+          {Object.entries(FILTROS).map(([key, f]) => (
             <button
               key={key}
               type="button"
-              aria-pressed={orden === key}
-              onClick={() => setOrden(key)}
-              className={`h-9 px-3.5 text-[12.5px] font-medium transition-colors ${
-                orden === key ? "bg-brand-purple text-on-accent" : "text-gray-600 hover:text-gray-900"
+              aria-pressed={filtro === key}
+              disabled={cuenta(key) === 0}
+              onClick={() => setElegido(key)}
+              className={`h-9 px-3.5 text-[12.5px] font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+                filtro === key ? f.activo : "text-gray-600 hover:text-gray-900"
               }`}
             >
-              {o.label}
+              {f.label} ({cuenta(key)})
             </button>
           ))}
         </div>
@@ -147,7 +156,7 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
                   </p>
                 </div>
                 <div className="flex flex-col items-end gap-1.5 shrink-0">
-                  <EstadoChip estado={estadoCampana(c.fin, estados?.get(c.campana))} />
+                  <EstadoChip estado={c.estado} />
                   {reportesPorCampana?.get(c.campana) && (
                     <span className="label-mono text-[9.5px] px-2 py-0.5 rounded border border-brand-purple/40 text-brand-purple whitespace-nowrap">
                       {reportesPorCampana.get(c.campana) === "final" ? "Reporte final" : "Reporte parcial"}
