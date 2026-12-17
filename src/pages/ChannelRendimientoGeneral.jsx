@@ -279,7 +279,7 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
         showDownload={false}
       />
 
-      {unaCampana && !tieneResumenPropio && (
+      {unaCampana && (
         <CabeceraCampana
           info={unaCampana}
           servicio={servicio}
@@ -291,14 +291,14 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
             campana
               ? () => {
                   setCampana(null);
-                  setTabKey("resumen");
+                  setTabKey(tabsVista[0].key);
                 }
               : undefined
           }
         />
       )}
 
-      {reportesCampana.length > 0 && !tieneResumenPropio && <ReporteFinalCampana reportes={reportesCampana} nombre={unaCampana.nombre} />}
+      {reportesCampana.length > 0 && <ReporteFinalCampana reportes={reportesCampana} nombre={unaCampana.nombre} />}
 
       <Tabs
         tabs={tabsVista.map((t) => ({ key: t.key, label: t.label }))}
@@ -348,7 +348,24 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
             <p className="py-16 text-center text-gray-500">No hay datos para los filtros elegidos.</p>
           )
         ) : tab.vista === "performance-resumen" ? (
-          <PerformanceResumen filas={filas} metas={metas} />
+          // Performance (2026-12-17): sin campaña elegida, las mismas tarjetas
+          // que los demás servicios; al elegir una, su resumen con metas.
+          !unaCampana && infoCampanas.length > 1 ? (
+            <ListaCampanas
+              filas={filasDiario}
+              metricas={metricasServicio}
+              servicio={servicio}
+              reportesPorCampana={reportesPorCampana}
+              estados={estados}
+              esStaff={esStaff}
+              onElegir={(c) => {
+                setCampana(c);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
+          ) : (
+            <PerformanceResumen filas={filas} metas={metas} />
+          )
         ) : agruparPorDia ? (
           <TablaDiaria filas={filas} columns={tab.columns} />
         ) : tab.key === "testigo" ? (

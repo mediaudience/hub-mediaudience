@@ -277,5 +277,14 @@
     "formato": "In-Feed",
     "link": "",
     "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "EC_GoldenBear_ExpediciónSuperior_02Diciembre2026_Vistas",
+    "anunciante": "EC_GoldenBear",
+    "motivo": "Diciembre_ExpediciónSuperior_Vistas",
+    "mes": "Diciembre",
+    "formato": "In-Feed",
+    "link": "",
+    "cliente": "EC_Paradais"
   }
 ]

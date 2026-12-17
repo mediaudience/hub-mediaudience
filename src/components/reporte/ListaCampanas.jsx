@@ -53,6 +53,8 @@ export function resumirCampanas(filas) {
       imp: suma(rs, "impresionesTotales"),
       cli: suma(rs, "clicsTotales"),
       vis: suma(rs, "vistasTotales"),
+      // Performance (CPA/leads): conversiones aprobadas en vez de CTR.
+      conv: rs.some((r) => "convAprobadas" in r) ? suma(rs, "convAprobadas") : null,
     };
   });
 }
@@ -140,7 +142,8 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
                 <div className="min-w-0">
                   <p className="font-display text-[17px] font-medium text-gray-900 leading-snug group-hover:text-brand-purple transition-colors">{c.nombre}</p>
                   <p className="text-[12.5px] text-gray-500 mt-1">
-                    {nombreAnunciante(c.anunciante)} · {fechaCorta(c.inicio)} – {fechaCorta(c.fin)} · {c.piezas} {c.piezas === 1 ? "pieza" : "piezas"}
+                    {nombreAnunciante(c.anunciante)} · {fechaCorta(c.inicio)} – {fechaCorta(c.fin)}
+                    {c.piezas > 0 ? ` · ${c.piezas} ${c.piezas === 1 ? "pieza" : "piezas"}` : ""}
                   </p>
                 </div>
                 <div className="flex flex-col items-end gap-1.5 shrink-0">
@@ -179,7 +182,12 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
                     <p className="font-display text-[18px] font-medium text-gray-900 tabular-nums mt-0.5">{formatNumber(k)}</p>
                   </div>
                 )}
-                {k != null && (
+                {c.conv != null ? (
+                  <div>
+                    <p className="label-mono text-[9.5px] text-gray-400">Conversiones</p>
+                    <p className="font-display text-[18px] font-medium text-gray-900 tabular-nums mt-0.5">{formatNumber(c.conv)}</p>
+                  </div>
+                ) : k != null && (
                   <div>
                     <p className="label-mono text-[9.5px] text-gray-400">{conClics ? "CTR" : "VTR"}</p>
                     <p className="font-display text-[18px] font-medium text-gray-900 tabular-nums mt-0.5">{fmtPct(pct(k, c.imp))}</p>

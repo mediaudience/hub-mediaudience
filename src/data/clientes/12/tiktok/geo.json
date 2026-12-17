@@ -376,5 +376,33 @@
     "vistas6seg": 41537,
     "seguidores": 62,
     "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "EC_GoldenBear_ExpediciónSuperior_02Diciembre2026_Vistas",
+    "anunciante": "EC_GoldenBear",
+    "motivo": "Diciembre_ExpediciónSuperior_Vistas",
+    "mes": "Diciembre",
+    "formato": "In-Feed",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 15663,
+    "clicsTotales": 48,
+    "ctr": 0.31,
+    "vistas6seg": 6384,
+    "seguidores": 11,
+    "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "",
+    "anunciante": "",
+    "motivo": "",
+    "mes": "",
+    "formato": "",
+    "ubicacion": "",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
+    "vistas6seg": 0,
+    "seguidores": 0,
+    "cliente": "EC_Paradais"
   }
 ]
