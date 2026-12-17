@@ -19,7 +19,7 @@ export function EstadoChip({ estado }) {
   const enCurso = estado === "EN CURSO";
   return (
     <span
-      className={`inline-flex items-center gap-1.5 h-6 px-2 rounded border font-mono text-[10px] tracking-[0.14em] ${
+      className={`inline-flex items-center gap-1.5 h-6 px-2 rounded border font-mono text-[11px] tracking-[0.14em] ${
         enCurso ? "border-semaphore-green/45 text-semaphore-green" : "border-brand-purple/50 text-brand-purple"
       }`}
     >
@@ -107,11 +107,11 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
     <div className="flex flex-col gap-4">
       <div className="rep-entra flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="label-mono text-[10.5px] text-gray-500">{servicio}</p>
+          <p className="label-mono text-[11.5px] text-gray-500">{servicio}</p>
           <h2 className="font-display text-[26px] font-medium text-gray-900 leading-tight mt-1">
             {campanas.length} {campanas.length === 1 ? "campaña" : "campañas"} <span className={FILTROS[filtro].texto}>{filtro === "EN CURSO" ? "en curso" : campanas.length === 1 ? "finalizada" : "finalizadas"}</span>
           </h2>
-          <p className="text-[13px] text-gray-500 mt-1">
+          <p className="text-[14px] text-gray-500 mt-1">
             {formatNumber(totImp)} impresiones
             {conClics || conVistas ? ` · ${formatNumber(totK)} ${conClics ? "clics" : "vistas"}` : ""}. Elige una para ver su reporte.
           </p>
@@ -124,7 +124,7 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
               aria-pressed={filtro === key}
               disabled={cuenta(key) === 0}
               onClick={() => setElegido(key)}
-              className={`h-9 px-3.5 text-[12.5px] font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+              className={`h-9 px-3.5 text-[13.5px] font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
                 filtro === key ? f.activo : "text-gray-600 hover:text-gray-900"
               }`}
             >
@@ -135,7 +135,7 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
       </div>
       {grupos.map(({ titulo, items }) => (
       <div key={titulo || "todas"} className="flex flex-col gap-3">
-      {titulo && <h3 className="rep-entra label-mono text-[11px] text-gray-500 mt-2">{titulo} · {items.length} {items.length === 1 ? "campaña" : "campañas"}</h3>}
+      {titulo && <h3 className="rep-entra label-mono text-[12px] text-gray-500 mt-2">{titulo} · {items.length} {items.length === 1 ? "campaña" : "campañas"}</h3>}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {items.map((c, i) => {
           const k = conClics ? c.cli : conVistas ? c.vis : null;
@@ -149,8 +149,8 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-display text-[17px] font-medium text-gray-900 leading-snug group-hover:text-brand-purple transition-colors">{c.nombre}</p>
-                  <p className="text-[12.5px] text-gray-500 mt-1">
+                  <p className="font-display text-[18px] font-medium text-gray-900 leading-snug group-hover:text-brand-purple transition-colors">{c.nombre}</p>
+                  <p className="text-[13.5px] text-gray-500 mt-1">
                     {nombreAnunciante(c.anunciante)} · {fechaCorta(c.inicio)} – {fechaCorta(c.fin)}
                     {c.piezas > 0 ? ` · ${c.piezas} ${c.piezas === 1 ? "pieza" : "piezas"}` : ""}
                   </p>
@@ -158,13 +158,13 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
                 <div className="flex flex-col items-end gap-1.5 shrink-0">
                   <EstadoChip estado={c.estado} />
                   {reportesPorCampana?.get(c.campana) && (
-                    <span className="label-mono text-[9.5px] px-2 py-0.5 rounded border border-brand-purple/40 text-brand-purple whitespace-nowrap">
+                    <span className="label-mono text-[10.5px] px-2 py-0.5 rounded border border-brand-purple/40 text-brand-purple whitespace-nowrap">
                       {reportesPorCampana.get(c.campana) === "final" ? "Reporte final" : "Reporte parcial"}
                     </span>
                   )}
                   {esStaff && estados?.get(c.campana)?.estado === "sin_fecha" && (
                     <span
-                      className="label-mono text-[9.5px] px-2 py-0.5 rounded border border-semaphore-orange/50 text-semaphore-orange whitespace-nowrap"
+                      className="label-mono text-[10.5px] px-2 py-0.5 rounded border border-semaphore-orange/50 text-semaphore-orange whitespace-nowrap"
                       title="Solo lo ve el equipo. Abre la campaña y carga su fecha de fin."
                     >
                       Sin fecha de fin
@@ -172,7 +172,7 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
                   )}
                   {esStaff && estados?.get(c.campana)?.datosDespues && (
                     <span
-                      className="label-mono text-[9.5px] px-2 py-0.5 rounded border border-semaphore-orange/50 text-semaphore-orange whitespace-nowrap"
+                      className="label-mono text-[10.5px] px-2 py-0.5 rounded border border-semaphore-orange/50 text-semaphore-orange whitespace-nowrap"
                       title="El Sheet trae datos después de la fecha de fin. ¿Se extendió?"
                     >
                       Revisar fecha de fin
@@ -182,24 +182,24 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
               </div>
               <div className="grid grid-cols-3 gap-3 border-t border-line pt-3">
                 <div>
-                  <p className="label-mono text-[9.5px] text-gray-400">Impresiones</p>
-                  <p className="font-display text-[18px] font-medium text-gray-900 tabular-nums mt-0.5">{formatNumber(c.imp)}</p>
+                  <p className="label-mono text-[10.5px] text-gray-400">Impresiones</p>
+                  <p className="font-display text-[19px] font-medium text-gray-900 tabular-nums mt-0.5">{formatNumber(c.imp)}</p>
                 </div>
                 {k != null && (
                   <div>
-                    <p className="label-mono text-[9.5px] text-gray-400">{conClics ? "Clics" : "Vistas"}</p>
-                    <p className="font-display text-[18px] font-medium text-gray-900 tabular-nums mt-0.5">{formatNumber(k)}</p>
+                    <p className="label-mono text-[10.5px] text-gray-400">{conClics ? "Clics" : "Vistas"}</p>
+                    <p className="font-display text-[19px] font-medium text-gray-900 tabular-nums mt-0.5">{formatNumber(k)}</p>
                   </div>
                 )}
                 {c.conv != null ? (
                   <div>
-                    <p className="label-mono text-[9.5px] text-gray-400">Conversiones</p>
-                    <p className="font-display text-[18px] font-medium text-gray-900 tabular-nums mt-0.5">{formatNumber(c.conv)}</p>
+                    <p className="label-mono text-[10.5px] text-gray-400">Conversiones</p>
+                    <p className="font-display text-[19px] font-medium text-gray-900 tabular-nums mt-0.5">{formatNumber(c.conv)}</p>
                   </div>
                 ) : k != null && (
                   <div>
-                    <p className="label-mono text-[9.5px] text-gray-400">{conClics ? "CTR" : "VTR"}</p>
-                    <p className="font-display text-[18px] font-medium text-gray-900 tabular-nums mt-0.5">{fmtPct(pct(k, c.imp))}</p>
+                    <p className="label-mono text-[10.5px] text-gray-400">{conClics ? "CTR" : "VTR"}</p>
+                    <p className="font-display text-[19px] font-medium text-gray-900 tabular-nums mt-0.5">{fmtPct(pct(k, c.imp))}</p>
                   </div>
                 )}
               </div>

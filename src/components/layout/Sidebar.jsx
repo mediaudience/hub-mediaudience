@@ -73,7 +73,7 @@ export default function Sidebar({ open, onNavigate }) {
                   type="button"
                   onClick={() => toggleGroup(group.id)}
                   aria-expanded={open}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-md label-mono text-[10.5px] text-gray-400 hover:text-gray-800 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-purple"
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-md label-mono text-[11.5px] text-gray-400 hover:text-gray-800 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-purple"
                 >
                   <span className="flex items-center gap-1.5">
                     {isAdminGroup && (

@@ -43,7 +43,7 @@ export default function Login() {
     <AuthLayout>
 
             <h1 className="text-gray-900 font-display font-medium text-[30px] leading-tight tracking-tight mb-2">Ingresar</h1>
-            <p className="text-gray-500 text-[15px] mb-8 leading-relaxed">
+            <p className="text-gray-500 text-[16px] mb-8 leading-relaxed">
               Usa el correo con el que te invitamos al hub.
             </p>
 
@@ -60,7 +60,7 @@ export default function Login() {
                   autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[15px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
+                  className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[16px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
                 />
               </div>
 
@@ -76,7 +76,7 @@ export default function Login() {
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[15px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
+                  className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[16px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
                 />
               </div>
 
@@ -110,7 +110,7 @@ export default function Login() {
                 <rect x="4" y="10" width="16" height="11" rx="2" />
                 <path d="M8 10V7a4 4 0 0 1 8 0v3" />
               </svg>
-              <p className="text-[13px] leading-relaxed text-gray-500">
+              <p className="text-[14px] leading-relaxed text-gray-500">
                 Si tu sesión se cierra por inactividad, te enviaremos un código a tu correo para volver a entrar.
               </p>
             </div>

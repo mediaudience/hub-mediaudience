@@ -16,7 +16,7 @@ export default function DownloadButton({ onDownload, variant = "outline" }) {
       disabled={!onDownload}
       aria-disabled={!onDownload}
       title={onDownload ? "Descargar lo que estás viendo" : "No hay datos para descargar en esta vista"}
-      className={`flex items-center gap-2 text-sm font-medium h-10 px-4 rounded-md border whitespace-nowrap font-mono text-[13px] ${
+      className={`flex items-center gap-2 text-sm font-medium h-10 px-4 rounded-md border whitespace-nowrap font-mono text-[14px] ${
         onDownload
           ? esSolido
             ? "bg-brand-purple text-on-accent border-transparent hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple"

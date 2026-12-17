@@ -155,7 +155,7 @@ export default function MapaProvincias({ rows, columns, pais, indice }) {
   return (
     <div className="flex flex-col gap-4">
       {top3.length >= 2 && total.imp > 0 && (
-        <p className="rep-entra bg-surface border border-brand-purple/30 rounded-md px-5 py-4 text-[14px] text-gray-700">
+        <p className="rep-entra bg-surface border border-brand-purple/30 rounded-md px-5 py-4 text-[15px] text-gray-700">
           <strong className="text-gray-900">Lectura rápida:</strong> {top3.map(([n]) => n).join(", ").replace(/, ([^,]*)$/, " y $1")} concentran el{" "}
           {Math.round((top3.reduce((s, [, d]) => s + d.imp, 0) / total.imp) * 100)}% de las impresiones. Hubo entrega en {porProv.size}{" "}
           {pais === "Peru" ? "departamentos" : "provincias"}.
@@ -165,8 +165,8 @@ export default function MapaProvincias({ rows, columns, pais, indice }) {
         <section className="rep-entra bg-surface border border-line rounded-md p-5 flex flex-col gap-3">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h3 className="font-display text-[17px] font-medium text-gray-900">Mapa de entrega · {NOMBRE_PAIS[pais] ?? pais}</h3>
-              <p className="text-[12.5px] text-gray-500 mt-0.5">Pasa el mouse o toca {pais === "Peru" ? "un departamento" : "una provincia"}</p>
+              <h3 className="font-display text-[18px] font-medium text-gray-900">Mapa de entrega · {NOMBRE_PAIS[pais] ?? pais}</h3>
+              <p className="text-[13.5px] text-gray-500 mt-0.5">Pasa el mouse o toca {pais === "Peru" ? "un departamento" : "una provincia"}</p>
             </div>
             {metricas.length > 1 && (
               <div className="inline-flex rounded-md border border-line overflow-hidden" role="group" aria-label="Métrica del mapa">
@@ -176,7 +176,7 @@ export default function MapaProvincias({ rows, columns, pais, indice }) {
                     type="button"
                     aria-pressed={m.key === metrica.key}
                     onClick={() => setMKey(m.key)}
-                    className={`h-9 px-3 text-[12.5px] font-medium transition-colors ${
+                    className={`h-9 px-3 text-[13.5px] font-medium transition-colors ${
                       m.key === metrica.key ? "bg-brand-purple text-on-accent" : "text-gray-600 hover:text-gray-900"
                     }`}
                   >
@@ -227,7 +227,7 @@ export default function MapaProvincias({ rows, columns, pais, indice }) {
             </svg>
             {foco && (
               <div className="pointer-events-none absolute top-2 right-2 w-[210px] rounded-md border border-brand-purple/40 bg-ink-deep/95 px-4 py-3 flex flex-col gap-1.5">
-                <p className="font-display text-[17px] font-medium text-gray-900">{foco.nombre}</p>
+                <p className="font-display text-[18px] font-medium text-gray-900">{foco.nombre}</p>
                 {focoDatos ? (
                   <>
                     {focoDatos.imp > 0 && <Fila et="Impresiones" v={formatNumber(focoDatos.imp)} />}
@@ -238,12 +238,12 @@ export default function MapaProvincias({ rows, columns, pais, indice }) {
                     {total.imp > 0 && <Fila et="% del total" v={`${((focoDatos.imp / total.imp) * 100).toFixed(1)}%`} acento />}
                   </>
                 ) : (
-                  <p className="text-[12.5px] text-gray-500">Sin entrega en esta campaña</p>
+                  <p className="text-[13.5px] text-gray-500">Sin entrega en esta campaña</p>
                 )}
               </div>
             )}
           </div>
-          <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-gray-500">
+          <div className="flex flex-wrap items-center gap-3 text-[12.5px] text-gray-500">
             <span className="tabular-nums">{fmt(min)}</span>
             <span className="h-2.5 w-40 rounded-full" style={{ background: `linear-gradient(90deg, ${ESCALA.join(", ")})` }} />
             <span className="tabular-nums">{fmt(max)}</span>
@@ -255,7 +255,7 @@ export default function MapaProvincias({ rows, columns, pais, indice }) {
         </section>
 
         <section className="rep-entra bg-surface border border-line rounded-md p-5 flex flex-col gap-1" style={{ animationDelay: "0.12s" }}>
-          <h3 className="font-display text-[17px] font-medium text-gray-900 mb-2">Ranking · {metrica.label}</h3>
+          <h3 className="font-display text-[18px] font-medium text-gray-900 mb-2">Ranking · {metrica.label}</h3>
           {top.map((f, i) => {
             const activa = f.nombre === focoNombre;
             return (
@@ -267,21 +267,21 @@ export default function MapaProvincias({ rows, columns, pais, indice }) {
                 onMouseLeave={() => setHover(null)}
                 className={`flex items-center gap-3 w-full min-h-[34px] px-2 rounded text-left transition-colors ${activa ? "bg-brand-purple/12" : "hover:bg-brand-purple/5"}`}
               >
-                <span className="w-6 font-mono text-[11px] text-gray-400">{String(i + 1).padStart(2, "0")}</span>
-                <span className="w-[150px] truncate text-[13.5px] text-gray-900">{f.nombre}</span>
+                <span className="w-6 font-mono text-[12px] text-gray-400">{String(i + 1).padStart(2, "0")}</span>
+                <span className="w-[150px] truncate text-[14.5px] text-gray-900">{f.nombre}</span>
                 <span className="flex-1 h-2.5 rounded bg-surface-2 overflow-hidden">
                   <span
                     className="block h-full rounded transition-all duration-500"
                     style={{ width: `${(f.v / top[0].v) * 100}%`, background: activa ? "#95CDFF" : "#1F74BF" }}
                   />
                 </span>
-                <span className="w-[84px] text-right font-mono text-[12px] text-gray-700 tabular-nums">{fmt(f.v)}</span>
+                <span className="w-[84px] text-right font-mono text-[13px] text-gray-700 tabular-nums">{fmt(f.v)}</span>
               </button>
             );
           })}
-          {metrica.tasa && <p className="text-[11.5px] text-gray-400 mt-2">El {metrica.label} se muestra solo donde hubo entrega suficiente para que sea representativo.</p>}
+          {metrica.tasa && <p className="text-[12.5px] text-gray-400 mt-2">El {metrica.label} se muestra solo donde hubo entrega suficiente para que sea representativo.</p>}
           {otras.length > 0 && (
-            <p className="text-[12px] text-gray-500 mt-3 border-t border-line pt-3">
+            <p className="text-[13px] text-gray-500 mt-3 border-t border-line pt-3">
               Fuera del mapa: {otras.slice(0, 4).map((o) => `${nombreCorto(o.nombre)} (${formatNumber(o.imp)} imp)`).join(", ")}
               {otras.length > 4 ? ` y ${otras.length - 4} más` : ""}. Están en la tabla de abajo.
             </p>
@@ -294,7 +294,7 @@ export default function MapaProvincias({ rows, columns, pais, indice }) {
 
 function Fila({ et, v, acento }) {
   return (
-    <p className="flex justify-between gap-3 text-[12.5px] text-gray-500">
+    <p className="flex justify-between gap-3 text-[13.5px] text-gray-500">
       <span>{et}</span>
       <span className={`tabular-nums ${acento ? "text-brand-purple font-semibold" : "text-gray-900"}`}>{v}</span>
     </p>

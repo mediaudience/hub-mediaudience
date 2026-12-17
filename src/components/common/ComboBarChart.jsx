@@ -27,10 +27,10 @@ function Panel({ data, xKey, series, height, showXAxis }) {
         <CartesianGrid stroke="#1A2135" vertical={false} />
         <XAxis
           dataKey={xKey}
-          tick={showXAxis ? { fontSize: 12, fill: "#8A93A9" } : false}
+          tick={showXAxis ? { fontSize: 13, fill: "#8A93A9" } : false}
           axisLine={{ stroke: "rgba(255,255,255,0.12)" }}
         />
-        <YAxis tick={{ fontSize: 12, fill: "#8A93A9" }} tickFormatter={kFormatter} axisLine={false} />
+        <YAxis tick={{ fontSize: 13, fill: "#8A93A9" }} tickFormatter={kFormatter} axisLine={false} />
         <Tooltip formatter={(value) => value.toLocaleString("es-EC")} />
         {series.map((s) =>
           s.type === "line" ? (

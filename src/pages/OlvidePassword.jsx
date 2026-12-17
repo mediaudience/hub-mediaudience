@@ -31,7 +31,7 @@ export default function OlvidePassword() {
 
           {enviado ? (
             <>
-              <p className="text-gray-500 text-[15px] mb-8 leading-relaxed">
+              <p className="text-gray-500 text-[16px] mb-8 leading-relaxed">
                 Si <strong>{email}</strong> tiene una cuenta en el panel, te mandamos un enlace para elegir una
                 contraseña nueva. Revisa tu correo (y la carpeta de spam, por las dudas).
               </p>
@@ -41,7 +41,7 @@ export default function OlvidePassword() {
             </>
           ) : (
             <>
-              <p className="text-gray-500 text-[15px] mb-8 leading-relaxed">
+              <p className="text-gray-500 text-[16px] mb-8 leading-relaxed">
                 Escribe tu email y te mandamos un enlace para restablecerla.
               </p>
               <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
@@ -57,7 +57,7 @@ export default function OlvidePassword() {
                     autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[15px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
+                    className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[16px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
                   />
                 </div>
 

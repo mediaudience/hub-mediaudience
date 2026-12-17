@@ -111,11 +111,11 @@ const MAX_RESULTADOS = 40;
 // Sin tildes ni mayúsculas: "pacifico" encuentra "BancoDelPacífico".
 const normalizar = (t) => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const chipFiltro = (activo) =>
-  `rounded-full px-3 py-1 text-[13px] border ${
+  `rounded-full px-3 py-1 text-[14px] border ${
     activo ? "bg-brand-magenta text-on-accent border-brand-magenta" : "bg-white border-slate-200 text-gray-700 hover:border-brand-magenta"
   }`;
 const selectCompacto =
-  "rounded-lg border border-slate-200 bg-gray-50 px-2.5 py-1.5 text-[13px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-magenta";
+  "rounded-lg border border-slate-200 bg-gray-50 px-2.5 py-1.5 text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-magenta";
 
 // El reporte final es a demanda (no toda campaña lo lleva): arriba se busca
 // la campaña terminada que lo necesita; abajo, solo los reportes ya iniciados.
@@ -225,7 +225,7 @@ function Lista() {
               <tr key={`${c.clienteId}-${c.canal}-${c.campana}-${c.reporte?.id ?? ""}`} className="border-b border-slate-50 hover:bg-gray-50 cursor-pointer" onClick={() => abrir(c)}>
                 <td className="px-4 py-2.5">
                   <p className="font-medium text-gray-900">{nombreCampana(c.campana, c.motivo)}</p>
-                  <p className="font-mono text-[11px] text-gray-400 break-all">{c.campana}</p>
+                  <p className="font-mono text-[12px] text-gray-400 break-all">{c.campana}</p>
                 </td>
                 <td className="px-4 py-2.5 text-gray-700">{c.cliente}</td>
                 <td className="px-4 py-2.5 text-gray-700">{c.canalNombre}</td>
@@ -280,7 +280,7 @@ function Lista() {
             value={buscar}
             onChange={(e) => setBuscar(e.target.value)}
             placeholder="Busca la campaña (cliente o campaña) para su reporte parcial o final…"
-            className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-[15px] text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-magenta"
+            className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-[16px] text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-magenta"
             autoFocus
           />
           {buscar && (
@@ -543,7 +543,7 @@ function CabeceraDetalle({ cliente, canalNombre, campana, motivo, info, fin }) {
           <FinCampana fin={fin} />
         </p>
       )}
-      <p className="font-mono text-[11px] text-gray-400 break-all">{campana}</p>
+      <p className="font-mono text-[12px] text-gray-400 break-all">{campana}</p>
     </div>
   );
 }
@@ -807,7 +807,7 @@ function Detalle({ id }) {
                   className="group relative rounded-md overflow-hidden border border-slate-200 hover:border-brand-magenta focus:outline-none focus:ring-2 focus:ring-brand-magenta"
                 >
                   <img src={urlArchivo("borrador", numLamina(i))} alt={`Lámina ${i}`} loading="lazy" className="w-full aspect-video object-cover bg-gray-900" />
-                  <span className="absolute bottom-1 right-1.5 text-[10px] font-mono text-white/80 bg-black/50 rounded px-1">{i}</span>
+                  <span className="absolute bottom-1 right-1.5 text-[11px] font-mono text-white/80 bg-black/50 rounded px-1">{i}</span>
                 </button>
               ))}
             </div>

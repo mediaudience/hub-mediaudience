@@ -20,11 +20,11 @@ export default function AuthLayout({ children }) {
           <p className="font-display font-medium text-[52px] leading-[1.05] tracking-[-0.03em] text-gray-900">
             El rendimiento de tus campañas, <span className="text-brand-purple">en un solo lugar</span>
           </p>
-          <p className="text-[17px] leading-relaxed text-gray-500">
+          <p className="text-[18px] leading-relaxed text-gray-500">
             Connected TV, Mobile Push, Programmatic, YouTube y TikTok, actualizados cada día desde tus reportes.
           </p>
         </div>
-        <div className="flex flex-wrap gap-6 label-mono text-[11px] text-gray-400">
+        <div className="flex flex-wrap gap-6 label-mono text-[12px] text-gray-400">
           <span>Perú</span>
           <span>Ecuador</span>
           <span>México</span>

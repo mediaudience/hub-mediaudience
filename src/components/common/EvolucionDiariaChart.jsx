@@ -122,8 +122,8 @@ export default function EvolucionDiariaChart({ rows, columns }) {
               </linearGradient>
             </defs>
             <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
-            <XAxis dataKey="fecha" tick={{ fontSize: 11, fill: "#8A93A9" }} axisLine={{ stroke: "rgba(255,255,255,0.12)" }} minTickGap={28} />
-            <YAxis tick={{ fontSize: 12, fill: "#8A93A9" }} axisLine={false} tickFormatter={kFormat} width={46} />
+            <XAxis dataKey="fecha" tick={{ fontSize: 12, fill: "#8A93A9" }} axisLine={{ stroke: "rgba(255,255,255,0.12)" }} minTickGap={28} />
+            <YAxis tick={{ fontSize: 13, fill: "#8A93A9" }} axisLine={false} tickFormatter={kFormat} width={46} />
             <Tooltip content={<TooltipEvolucion tieneClics={!!clicsCol} />} />
             <Area
               type="monotone"

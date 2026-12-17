@@ -42,7 +42,7 @@ function Miniatura({ h, onAbrir }) {
       <span className="block h-[52px] w-[92px] overflow-hidden rounded border border-line bg-ink-deep group-hover:border-brand-magenta">
         {vista && <img src={urlHub(h, vista)} alt="" loading="lazy" className="h-full w-full object-cover" />}
       </span>
-      <span className="mt-0.5 block truncate text-[11px] text-gray-500 group-hover:text-brand-magenta">{h.medio}</span>
+      <span className="mt-0.5 block truncate text-[12px] text-gray-500 group-hover:text-brand-magenta">{h.medio}</span>
     </button>
   );
 }
@@ -81,7 +81,7 @@ function Visor({ fila, inicio, onCerrar }) {
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-line">
           <div className="min-w-0">
             <p className="text-sm font-medium text-gray-900 truncate">{fila.campana}</p>
-            <p className="label-mono text-[10px] text-gray-500 truncate">
+            <p className="label-mono text-[11px] text-gray-500 truncate">
               {h.medio}
               {total > 1 && ` · ${i + 1} de ${total} medios`}
             </p>

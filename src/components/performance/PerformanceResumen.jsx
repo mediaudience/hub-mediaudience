@@ -78,7 +78,7 @@ function AvanceCampana({ meta, filas }) {
         </div>
         {meta.cpaObjetivo > 0 && (
           <div className="text-right">
-            <p className="label-mono text-[10px] text-gray-500">CPA real / objetivo</p>
+            <p className="label-mono text-[11px] text-gray-500">CPA real / objetivo</p>
             <p className="text-lg font-medium tabular-nums" style={{ color: cpaReal === null ? undefined : cpaOk ? TIER_COLORS.green : TIER_COLORS.red }}>
               {cpaReal === null ? "—" : formatUSD(cpaReal)}
               <span className="text-gray-500 text-sm"> / {formatUSD(meta.cpaObjetivo)}</span>
@@ -197,7 +197,7 @@ function EvolucionPerformance({ filas }) {
   }, [filas]);
 
   if (porDia.length === 0) return null;
-  const eje = { tick: { fontSize: 11, fill: "#8A93A9" }, axisLine: { stroke: "rgba(255,255,255,0.12)" } };
+  const eje = { tick: { fontSize: 12, fill: "#8A93A9" }, axisLine: { stroke: "rgba(255,255,255,0.12)" } };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -213,7 +213,7 @@ function EvolucionPerformance({ filas }) {
             </defs>
             <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
             <XAxis dataKey="fecha" {...eje} minTickGap={20} />
-            <YAxis tick={{ fontSize: 11, fill: "#8A93A9" }} axisLine={false} tickFormatter={kFormat} width={42} />
+            <YAxis tick={{ fontSize: 12, fill: "#8A93A9" }} axisLine={false} tickFormatter={kFormat} width={42} />
             <Tooltip content={<TooltipDia etiqueta="Clics" />} />
             <Area type="monotone" dataKey="clics" stroke={AZUL} strokeWidth={2.2} fill="url(#perfClicsFill)" />
           </AreaChart>
@@ -225,7 +225,7 @@ function EvolucionPerformance({ filas }) {
           <BarChart data={porDia} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
             <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
             <XAxis dataKey="fecha" {...eje} minTickGap={20} />
-            <YAxis tick={{ fontSize: 11, fill: "#8A93A9" }} axisLine={false} allowDecimals={false} width={42} />
+            <YAxis tick={{ fontSize: 12, fill: "#8A93A9" }} axisLine={false} allowDecimals={false} width={42} />
             <Tooltip content={<TooltipDia etiqueta="Conversiones" />} cursor={{ fill: "rgba(255,255,255,0.04)" }} />
             <Bar dataKey="conversiones" fill={VERDE} radius={[3, 3, 0, 0]} maxBarSize={28} />
           </BarChart>

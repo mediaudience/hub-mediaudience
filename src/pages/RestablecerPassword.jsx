@@ -43,7 +43,7 @@ export default function RestablecerPassword() {
 
         {!token ? (
           <>
-            <p className="text-gray-500 text-[15px] mb-8 leading-relaxed">
+            <p className="text-gray-500 text-[16px] mb-8 leading-relaxed">
               Este enlace no es válido. Pedí uno nuevo desde la pantalla de inicio de sesión.
             </p>
             <Link to="/olvide-password" className="text-sm font-bold text-brand-purple hover:underline">
@@ -64,7 +64,7 @@ export default function RestablecerPassword() {
                 autoComplete="new-password"
                 value={passwordNueva}
                 onChange={(e) => setPasswordNueva(e.target.value)}
-                className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[15px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
+                className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[16px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
               />
             </div>
             <div>
@@ -79,7 +79,7 @@ export default function RestablecerPassword() {
                 autoComplete="new-password"
                 value={passwordConfirmar}
                 onChange={(e) => setPasswordConfirmar(e.target.value)}
-                className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[15px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
+                className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[16px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
               />
             </div>
 

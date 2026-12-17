@@ -51,7 +51,7 @@ export default function Home() {
               <Link key={item.path} to={item.path} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple rounded-md">
                 <Card className="p-6 h-full flex flex-col justify-between gap-6">
                   <span className="font-display font-medium text-[22px] text-gray-900">{item.label}</span>
-                  <span className="font-mono text-[12.5px] text-brand-purple">Ver rendimiento general →</span>
+                  <span className="font-mono text-[13.5px] text-brand-purple">Ver rendimiento general →</span>
                 </Card>
               </Link>
             ))}

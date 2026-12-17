@@ -121,7 +121,7 @@ function FormSubida({ paises, paisActual, onSubido, onCerrar }) {
   return (
     <Card className="p-6 mb-6" hover={false}>
       <div className="flex items-baseline justify-between gap-3 mb-1">
-        <h2 className="label-mono text-[10.5px] text-gray-500">Subir material</h2>
+        <h2 className="label-mono text-[11.5px] text-gray-500">Subir material</h2>
         <button type="button" onClick={onCerrar} className="text-xs text-gray-500 hover:text-gray-900">
           Cerrar
         </button>
@@ -238,7 +238,7 @@ function VistaPrevia({ a, esStaff, onBorrar, onCerrar }) {
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-line">
           <div className="min-w-0">
             <p className="text-sm font-medium text-gray-900 truncate">{a.nombre}</p>
-            <p className="label-mono text-[10px] text-gray-500">
+            <p className="label-mono text-[11px] text-gray-500">
               {formatoTamano(a.tamano)} · {formatoFecha(a.created_at)}
               {a.subido_por_nombre && ` · ${a.subido_por_nombre}`}
             </p>
@@ -298,7 +298,7 @@ function TarjetaArchivo({ a, esStaff, onBorrar, onVer, paisNombre }) {
       <div className="p-3 flex flex-col gap-1 flex-1">
         <p className="text-sm font-medium text-gray-900 break-words">{a.nombre}</p>
         {a.descripcion && <p className="text-xs text-gray-600">{a.descripcion}</p>}
-        <p className="label-mono text-[10px] text-gray-500 mt-auto pt-1">
+        <p className="label-mono text-[11px] text-gray-500 mt-auto pt-1">
           {paisNombre && <span className="text-brand-purple">{paisNombre} · </span>}
           {formatoTamano(a.tamano)} · {formatoFecha(a.created_at)}
         </p>
@@ -355,7 +355,7 @@ function CampoDato({ campo, valor, onChange }) {
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-sm text-gray-900">
         {campo.etiqueta}
-        {campo.pais && <span className="label-mono text-[9.5px] text-brand-purple ml-2">propio del país</span>}
+        {campo.pais && <span className="label-mono text-[10.5px] text-brand-purple ml-2">propio del país</span>}
       </label>
       {campo.tipo === "kpi" ? (
         <div className="flex gap-2">
@@ -367,7 +367,7 @@ function CampoDato({ campo, valor, onChange }) {
       ) : campo.tipo === "texto" ? (
         <input id={id} className={inputClass} value={valor} onChange={(e) => onChange(e.target.value)} />
       ) : (
-        <textarea id={id} className={`${inputClass} font-mono text-[13px]`} value={valor}
+        <textarea id={id} className={`${inputClass} font-mono text-[14px]`} value={valor}
           rows={Math.min(8, Math.max(2, String(valor).split("\n").length + 1))}
           onChange={(e) => onChange(e.target.value)} />
       )}
@@ -417,7 +417,7 @@ function SelectorCompacta({ pais, nombrePais, valor, onChange }) {
         <h3 className="font-display font-semibold text-gray-900">Versión compacta de {nombrePais}</h3>
         {laminas.length > 0 && (
           <span className="flex items-center gap-3">
-            <span className="font-mono text-[11px] text-brand-purple">
+            <span className="font-mono text-[12px] text-brand-purple">
               {elegidas} de {laminas.length} láminas
             </span>
             {elegidas > 0 && (
@@ -443,7 +443,7 @@ function SelectorCompacta({ pais, nombrePais, valor, onChange }) {
         <div className="flex flex-col gap-5">
           {grupos.map((g, gi) => (
             <section key={`${g.bloque}-${gi}`}>
-              <h4 className="label-mono text-[10px] text-gray-500 mb-2">{g.bloque}</h4>
+              <h4 className="label-mono text-[11px] text-gray-500 mb-2">{g.bloque}</h4>
               <div className="grid gap-3 grid-cols-2 md:grid-cols-4 xl:grid-cols-6">
                 {g.items.map((l) => {
                   const activa = valor.includes(l.clave);
@@ -455,12 +455,12 @@ function SelectorCompacta({ pais, nombrePais, valor, onChange }) {
                       }`}>
                       <img src={`/api/presentaciones/${pais}/vista/${fuente.tipo}/${l.n}?v=${encodeURIComponent(fuente.at || "")}`}
                         alt={l.titulo || `Lámina ${l.n}`} loading="lazy" className="block w-full aspect-video object-cover bg-ink-deep" />
-                      <span className={`absolute top-1.5 right-1.5 w-5 h-5 rounded-full grid place-items-center text-[11px] font-bold ${
+                      <span className={`absolute top-1.5 right-1.5 w-5 h-5 rounded-full grid place-items-center text-[12px] font-bold ${
                         activa ? "bg-brand-purple text-white" : "bg-black/60 text-white/70 border border-white/40"
                       }`}>
                         {activa ? "✓" : ""}
                       </span>
-                      <span className="block px-2 py-1.5 text-[11px] text-gray-600 truncate">
+                      <span className="block px-2 py-1.5 text-[12px] text-gray-600 truncate">
                         <span className="font-mono text-brand-purple mr-1.5">{String(l.n).padStart(2, "0")}</span>
                         {l.titulo || "—"}
                       </span>
@@ -610,7 +610,7 @@ function GestorPresentaciones({ paisInicial, onVerVista }) {
                   : "border-line text-gray-600 hover:text-gray-900 hover:border-brand-purple/35"
               }`}>
               {p.nombre}
-              <span className={`label-mono text-[9.5px] ${p.guardado ? "text-brand-purple" : "text-gray-400"}`}>
+              <span className={`label-mono text-[10.5px] ${p.guardado ? "text-brand-purple" : "text-gray-400"}`}>
                 {p.generando ? "generando" : p.guardado ? `${p.productos} productos` : "sin armar"}
               </span>
             </button>
@@ -627,7 +627,7 @@ function GestorPresentaciones({ paisInicial, onVerVista }) {
       ) : (
         <div className="grid gap-5 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] items-start">
           <Card className="p-5" hover={false}>
-            <h3 className="label-mono text-[10.5px] text-gray-500 mb-3">Siempre van</h3>
+            <h3 className="label-mono text-[11.5px] text-gray-500 mb-3">Siempre van</h3>
             <ul className="flex flex-col gap-1.5 mb-5">
               {[
                 { clave: "portada", nombre: "Portada", detalle: "Logo grande, frase y slogan" },
@@ -645,8 +645,8 @@ function GestorPresentaciones({ paisInicial, onVerVista }) {
               ))}
             </ul>
             <div className="flex items-baseline justify-between mb-3">
-              <h3 className="label-mono text-[10.5px] text-gray-500">Productos de {nombrePais}</h3>
-              <span className="font-mono text-[11px] text-brand-purple">{laminas} láminas</span>
+              <h3 className="label-mono text-[11.5px] text-gray-500">Productos de {nombrePais}</h3>
+              <span className="font-mono text-[12px] text-brand-purple">{laminas} láminas</span>
             </div>
             <ul className="flex flex-col gap-1.5">
               {ordenados.map((p) => {
@@ -663,7 +663,7 @@ function GestorPresentaciones({ paisInicial, onVerVista }) {
                       aria-label={`Incluir ${p.nombre}`} className="accent-brand-purple" />
                     <button type="button" onClick={() => verDatos(p.clave)} title="Ver sus datos"
                       className={`flex-1 text-left text-sm hover:text-brand-purple ${activo ? "text-gray-900" : "text-gray-500"}`}>
-                      <span className="font-mono text-[11px] text-brand-purple mr-2 inline-block w-5">
+                      <span className="font-mono text-[12px] text-brand-purple mr-2 inline-block w-5">
                         {activo ? String(n + 1).padStart(2, "0") : "—"}
                       </span>
                       {p.nombre}
@@ -685,7 +685,7 @@ function GestorPresentaciones({ paisInicial, onVerVista }) {
           </Card>
 
           <Card className="p-5" hover={false}>
-            <h3 className="label-mono text-[10.5px] text-gray-500 mb-3">Datos de {nombrePais}</h3>
+            <h3 className="label-mono text-[11.5px] text-gray-500 mb-3">Datos de {nombrePais}</h3>
             <div className="flex flex-col gap-2">
               {secciones.map((sec) => (
                 <section key={sec.clave} id={`seccion-${sec.clave}`}
@@ -696,7 +696,7 @@ function GestorPresentaciones({ paisInicial, onVerVista }) {
                     <span>
                       {sec.nombre}
                       {sec.laminas && !incluidos.includes(sec.clave) && (
-                        <span className="label-mono text-[9.5px] text-gray-400 ml-2">no incluido</span>
+                        <span className="label-mono text-[10.5px] text-gray-400 ml-2">no incluido</span>
                       )}
                     </span>
                     <span className="text-gray-500">{abierta === sec.clave ? "−" : "+"}</span>
@@ -1039,7 +1039,7 @@ function VistaPresentaciones({ paisInicial, onCambiarPais, onEditar, soloLectura
                     : "border-line text-gray-600 hover:text-gray-900 hover:border-brand-purple/35"
                 }`}>
                 {titulo}
-                <span className="label-mono text-[9.5px] text-brand-purple">{m?.laminas ? `${m.laminas} láminas` : "sin generar"}</span>
+                <span className="label-mono text-[10.5px] text-brand-purple">{m?.laminas ? `${m.laminas} láminas` : "sin generar"}</span>
               </button>
             ))}
           </div>
@@ -1140,7 +1140,7 @@ function VistaPresentaciones({ paisInicial, onCambiarPais, onEditar, soloLectura
 
           {laminas > 0 ? (
             <section>
-              <h3 className="label-mono text-[10.5px] text-gray-500 mb-3">
+              <h3 className="label-mono text-[11.5px] text-gray-500 mb-3">
                 {tipo.startsWith("borrador") ? "Borrador" : "Publicada"} · {variante === "compacta" ? "Compacta" : "Completa"} ·{" "}
                 {nombrePais} · {laminas} láminas
               </h3>
@@ -1151,7 +1151,7 @@ function VistaPresentaciones({ paisInicial, onCambiarPais, onEditar, soloLectura
                       className="block w-full rounded-md overflow-hidden border border-line hover:border-brand-purple/60 bg-ink-deep aspect-video">
                       <img src={src(n)} alt={`Lámina ${n}`} loading="lazy" className="w-full h-full object-contain" />
                     </button>
-                    <figcaption className="font-mono text-[11px] text-gray-500 mt-1.5">{String(n).padStart(2, "0")}</figcaption>
+                    <figcaption className="font-mono text-[12px] text-gray-500 mt-1.5">{String(n).padStart(2, "0")}</figcaption>
                   </figure>
                 ))}
               </div>
@@ -1285,7 +1285,7 @@ export default function MaterialComercial() {
   return (
     <div>
       <div className="mb-6">
-        <p className="label-mono text-[10.5px] text-brand-purple mb-2">Línea gráfica · Signal</p>
+        <p className="label-mono text-[11.5px] text-brand-purple mb-2">Línea gráfica · Signal</p>
         <h1 className="font-display font-medium text-gray-900 text-[28px] md:text-[34px] leading-tight tracking-tight">
           Material Comercial
         </h1>
@@ -1366,7 +1366,7 @@ export default function MaterialComercial() {
                   }`}
                 >
                   {p.nombre}
-                  <span className={`font-mono text-[11px] ${activo ? "text-brand-purple" : "text-gray-400"}`}>
+                  <span className={`font-mono text-[12px] ${activo ? "text-brand-purple" : "text-gray-400"}`}>
                     {p.codigo ? conteo[p.codigo] || 0 : archivos.length}
                   </span>
                 </button>
@@ -1376,7 +1376,7 @@ export default function MaterialComercial() {
 
           {gruposDelPais.length > 0 && (
             <div role="group" aria-label="Categoría" className="flex flex-wrap items-center gap-1.5 mb-6">
-              <span className="label-mono text-[10px] text-gray-500 mr-1">Categoría</span>
+              <span className="label-mono text-[11px] text-gray-500 mr-1">Categoría</span>
               {[{ codigo: "", nombre: "Todas", n: totalDelPais }, ...gruposDelPais.map((g) => ({ ...g, n: g.items.length }))].map(
                 (c) => {
                   const activa = c.codigo === categoria;
@@ -1393,7 +1393,7 @@ export default function MaterialComercial() {
                       }`}
                     >
                       {c.nombre}
-                      <span className={`font-mono text-[10px] ${activa ? "text-on-accent/70" : "text-gray-400"}`}>{c.n}</span>
+                      <span className={`font-mono text-[11px] ${activa ? "text-on-accent/70" : "text-gray-400"}`}>{c.n}</span>
                     </button>
                   );
                 }
@@ -1415,7 +1415,7 @@ export default function MaterialComercial() {
             <div className="flex flex-col gap-6">
               {grupos.map((g) => (
                 <section key={g.codigo}>
-                  <h2 className="label-mono text-[10.5px] text-gray-500 mb-3">
+                  <h2 className="label-mono text-[11.5px] text-gray-500 mb-3">
                     {g.nombre} <span className="text-gray-400">· {g.items.length}</span>
                   </h2>
                   <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">

@@ -31,7 +31,7 @@ export default function CambiarPassword() {
     <AuthLayout>
 
           <h1 className="text-gray-900 font-display font-medium text-[30px] leading-tight tracking-tight mb-2">Crea tu contraseña</h1>
-          <p className="text-gray-500 text-[15px] mb-8 leading-relaxed">
+          <p className="text-gray-500 text-[16px] mb-8 leading-relaxed">
             Por seguridad, antes de continuar debes reemplazar la contraseña temporal.
           </p>
 
@@ -47,7 +47,7 @@ export default function CambiarPassword() {
                 autoComplete="current-password"
                 value={passwordActual}
                 onChange={(e) => setPasswordActual(e.target.value)}
-                className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[15px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
+                className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[16px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
               />
             </div>
 
@@ -63,7 +63,7 @@ export default function CambiarPassword() {
                 autoComplete="new-password"
                 value={passwordNueva}
                 onChange={(e) => setPasswordNueva(e.target.value)}
-                className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[15px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
+                className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[16px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
               />
               <p className="text-xs text-slate-label mt-1">Mínimo 8 caracteres.</p>
             </div>
@@ -80,7 +80,7 @@ export default function CambiarPassword() {
                 autoComplete="new-password"
                 value={passwordConfirmar}
                 onChange={(e) => setPasswordConfirmar(e.target.value)}
-                className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[15px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
+                className="w-full h-12 rounded-md bg-surface border border-line px-4 text-[16px] text-gray-900 focus:outline-none focus:border-brand-purple focus:ring-3 focus:ring-brand-purple/20"
               />
             </div>
 

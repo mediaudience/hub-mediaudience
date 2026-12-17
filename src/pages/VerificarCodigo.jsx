@@ -49,11 +49,11 @@ export default function VerificarCodigo({ email }) {
   return (
     <AuthLayout>
 
-          <span className="inline-block mb-5 label-mono text-[11px] text-semaphore-orange border border-semaphore-orange/40 rounded-md px-2.5 py-1.5">
+          <span className="inline-block mb-5 label-mono text-[12px] text-semaphore-orange border border-semaphore-orange/40 rounded-md px-2.5 py-1.5">
             Sesión expirada por inactividad
           </span>
           <h1 className="text-gray-900 font-display font-medium text-[30px] leading-tight tracking-tight mb-2">Revisa tu correo</h1>
-          <p className="text-gray-500 text-[15px] mb-8 leading-relaxed">
+          <p className="text-gray-500 text-[16px] mb-8 leading-relaxed">
             Te enviamos un código de 4 dígitos a <strong className="text-gray-900 font-medium">{email}</strong>. Vence en 5 minutos.
           </p>
 

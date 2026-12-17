@@ -8,6 +8,12 @@
    teniendo sentido sobre fondo oscuro. "white" es la superficie de las
    tarjetas; el texto sobre el acento usa text-on-accent. */
 @theme {
+  /* Letra un poco más grande en todo el hub (2026-12-17, pedido de Jose):
+     +1 px en los tamaños chicos y medianos; títulos y espaciado sin cambios. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
   --color-brand-purple: #58b0ff;
   --color-brand-magenta: #58b0ff;
   --color-accent-hover: #8ccbff;
@@ -88,7 +94,7 @@ h3 {
 /* Etiquetas en mayúsculas estilo Signal (labels de KPIs, cabeceras de tabla). */
 .label-mono {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }

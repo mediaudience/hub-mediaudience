@@ -34,11 +34,11 @@ export default function KpiTarjeta({ etiqueta, valor, formato, nota, serie, colo
       }`}
       style={cascada(i, 0.05)}
     >
-      <p className={`label-mono text-[10.5px] ${acento ? "text-semaphore-green" : "text-gray-500"}`}>{etiqueta}</p>
+      <p className={`label-mono text-[11.5px] ${acento ? "text-semaphore-green" : "text-gray-500"}`}>{etiqueta}</p>
       <p className="font-display font-medium text-[34px] leading-none tracking-tight text-gray-900 tabular-nums">
         {Number.isFinite(valor) ? formato(animado) : valor}
       </p>
-      {nota && <p className="text-[13px] text-gray-500 leading-snug">{nota}</p>}
+      {nota && <p className="text-[14px] text-gray-500 leading-snug">{nota}</p>}
       {children}
       {serie && <Sparkline valores={serie} color={color} />}
     </div>

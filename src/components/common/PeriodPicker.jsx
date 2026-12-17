@@ -38,7 +38,7 @@ function Calendar({ label, year, month, onNav, selectedDay, onSelectDay }) {
       </div>
       <div className="grid grid-cols-7 gap-y-1 text-center">
         {WEEKDAYS.map((w) => (
-          <span key={w} className="text-[11px] font-semibold text-slate-label">{w}</span>
+          <span key={w} className="text-[12px] font-semibold text-slate-label">{w}</span>
         ))}
         {cells.map((d, i) => {
           const isSelected =

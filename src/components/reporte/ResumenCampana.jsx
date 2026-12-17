@@ -12,8 +12,8 @@ function Bloque({ titulo, sub, children, className = "", i = 0, accion }) {
       {(titulo || accion) && (
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            {titulo && <h3 className="font-display text-[17px] font-medium text-gray-900">{titulo}</h3>}
-            {sub && <p className="text-[12.5px] text-gray-500 mt-0.5">{sub}</p>}
+            {titulo && <h3 className="font-display text-[18px] font-medium text-gray-900">{titulo}</h3>}
+            {sub && <p className="text-[13.5px] text-gray-500 mt-0.5">{sub}</p>}
           </div>
           {accion}
         </div>
@@ -170,11 +170,11 @@ export default function ResumenCampana({ filas, testigos, metricas, onIrA, prefi
       {lectura.length > 0 && (
         <section className="rep-entra bg-surface border border-brand-purple/30 rounded-md p-5 grid grid-cols-1 lg:grid-cols-[180px_repeat(3,minmax(0,1fr))] gap-5" style={cascada(0, 0.3)}>
           <div>
-            <p className="label-mono text-[10.5px] text-brand-purple">Lectura rápida</p>
-            <p className="text-[11.5px] text-gray-500 mt-1">Se arma sola con los datos de la campaña</p>
+            <p className="label-mono text-[11.5px] text-brand-purple">Lectura rápida</p>
+            <p className="text-[12.5px] text-gray-500 mt-1">Se arma sola con los datos de la campaña</p>
           </div>
           {lectura.slice(0, 3).map((l) => (
-            <p key={l.t} className="text-[14px] leading-relaxed text-gray-700">
+            <p key={l.t} className="text-[15px] leading-relaxed text-gray-700">
               <strong className="text-gray-900 font-semibold">{l.t}</strong> {l.c}
             </p>
           ))}
@@ -188,7 +188,7 @@ export default function ResumenCampana({ filas, testigos, metricas, onIrA, prefi
           sub={formatos.length > 1 ? "Cuánto aporta cada pieza, día a día" : null}
           accion={
             formatos.length > 1 && (
-              <div className="flex flex-wrap justify-end gap-x-3 gap-y-1 text-[11.5px] text-gray-500">
+              <div className="flex flex-wrap justify-end gap-x-3 gap-y-1 text-[12.5px] text-gray-500">
                 {formatos.map((f, i) => (
                   <span key={f.nombre} className="flex items-center gap-1.5">
                     <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: COLORES_PIEZA[i % COLORES_PIEZA.length] }} />
@@ -201,7 +201,7 @@ export default function ResumenCampana({ filas, testigos, metricas, onIrA, prefi
         >
           <BarrasDiarias dias={dias} formatos={formatos} metrica={k} etiquetaMetrica={nombreK} />
           {onIrA && (
-            <button type="button" onClick={() => onIrA("detalle")} className="mt-2 text-[13px] text-brand-purple hover:underline">
+            <button type="button" onClick={() => onIrA("detalle")} className="mt-2 text-[14px] text-brand-purple hover:underline">
               Ver detalle diario ›
             </button>
           )}
@@ -216,7 +216,7 @@ export default function ResumenCampana({ filas, testigos, metricas, onIrA, prefi
                   return (
                     <div key={f.nombre}>
                       <div className="flex items-baseline justify-between gap-3">
-                        <span className="flex items-center gap-2 text-[13.5px] text-gray-900 font-medium">
+                        <span className="flex items-center gap-2 text-[14.5px] text-gray-900 font-medium">
                           <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: col }} />
                           {f.nombre}
                         </span>
@@ -226,7 +226,7 @@ export default function ResumenCampana({ filas, testigos, metricas, onIrA, prefi
                         <div className="rep-crece-x absolute inset-y-0 left-0 rounded" style={{ width: `${(tasa(f) / maxTasaPieza) * 100}%`, background: col }} />
                         <div className="absolute -top-1 -bottom-1 w-[2px] bg-gray-900" style={{ left: `${(tasaTotal / maxTasaPieza) * 100}%` }} />
                       </div>
-                      <p className="mt-1.5 font-mono text-[11px] text-gray-400">
+                      <p className="mt-1.5 font-mono text-[12px] text-gray-400">
                         {formatNumber(f.imp)} imp · {formatNumber(f[k])} {nombreK.toLowerCase()} · {Math.round(pct(f.imp, total.imp))}% del alcance
                       </p>
                     </div>
@@ -243,7 +243,7 @@ export default function ResumenCampana({ filas, testigos, metricas, onIrA, prefi
               sub={hub.length ? `${hub.length} ${hub.length === 1 ? "medio" : "medios"} con testigo` : "Capturas de la campaña al aire"}
               accion={
                 onIrA && (
-                  <button type="button" onClick={() => onIrA("testigo")} className="text-[13px] text-brand-purple hover:underline whitespace-nowrap">
+                  <button type="button" onClick={() => onIrA("testigo")} className="text-[14px] text-brand-purple hover:underline whitespace-nowrap">
                     Ver todos ›
                   </button>
                 )
@@ -261,13 +261,13 @@ export default function ResumenCampana({ filas, testigos, metricas, onIrA, prefi
                         className="group text-left rounded-md border border-line overflow-hidden bg-ink-deep transition-transform hover:-translate-y-1 hover:border-brand-purple/60"
                       >
                         <img src={urlHub(h, vista)} alt={`Testigo en ${h.medio}`} loading="lazy" className="block aspect-video w-full object-cover" />
-                        <span className="block px-2.5 py-1.5 text-[12px] text-gray-700 truncate">{h.medio}</span>
+                        <span className="block px-2.5 py-1.5 text-[13px] text-gray-700 truncate">{h.medio}</span>
                       </button>
                     );
                   })}
                 </div>
               ) : (
-                <a href={linkDrive} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-md border border-line px-4 text-[13px] text-gray-900 hover:border-brand-purple">
+                <a href={linkDrive} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-md border border-line px-4 text-[14px] text-gray-900 hover:border-brand-purple">
                   Ver testigos en Drive ↗
                 </a>
               )}

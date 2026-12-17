@@ -70,7 +70,7 @@ function AccountMenu() {
             <p className="text-sm font-semibold text-gray-800 truncate">{user?.nombre}</p>
             <p className="text-xs text-slate-label truncate">{user?.email}</p>
             {user?.rol && (
-              <span className="inline-block mt-2 px-2 py-0.5 rounded-md label-mono text-[10px] border border-brand-purple/40 bg-brand-purple/10 text-brand-purple">
+              <span className="inline-block mt-2 px-2 py-0.5 rounded-md label-mono text-[11px] border border-brand-purple/40 bg-brand-purple/10 text-brand-purple">
                 {ROL_LABEL[user.rol] ?? user.rol}
               </span>
             )}
@@ -93,7 +93,7 @@ function AccountMenu() {
                 </button>
                 {clientesPorPais.map(([pais, lista]) => (
                   <div key={pais} className="flex flex-col gap-0.5">
-                    <p className="px-2 pt-1.5 pb-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-label/70 shrink-0">
+                    <p className="px-2 pt-1.5 pb-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-label/70 shrink-0">
                       {pais}
                     </p>
                     {lista.map((c) => (

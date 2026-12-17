@@ -181,7 +181,7 @@ export default function CampanasServidas() {
                       return (
                         <td key={c.key} className="px-2.5 py-2 text-center">
                           <span
-                            className="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold text-on-accent"
+                            className="inline-block px-2 py-0.5 rounded-md text-[12px] font-semibold text-on-accent"
                             style={{ backgroundColor: TIER_COLORS[progressTier(r.porcentajeConsumo)] }}
                           >
                             {(r.porcentajeConsumo ?? 0).toFixed(2)}%

@@ -64,7 +64,7 @@ function EstadoChip({ estado }) {
   };
   const textos = { listo: "Listo", capturando: "Capturando", error: "Con error" };
   return (
-    <span className={`label-mono !text-[10px] rounded border px-1.5 py-0.5 whitespace-nowrap ${estilos[estado] || ""}`}>
+    <span className={`label-mono !text-[11px] rounded border px-1.5 py-0.5 whitespace-nowrap ${estilos[estado] || ""}`}>
       {textos[estado] || estado}
     </span>
   );
@@ -172,14 +172,14 @@ function DestinoSelector({ clientes, valor, onChange, permitirOtro = false, idBa
 
 function HubChip({ t }) {
   if (!t.campana) {
-    return <span className="label-mono !text-[10px] rounded border border-semaphore-orange/50 text-semaphore-orange px-1.5 py-0.5 whitespace-nowrap">Sin campaña</span>;
+    return <span className="label-mono !text-[11px] rounded border border-semaphore-orange/50 text-semaphore-orange px-1.5 py-0.5 whitespace-nowrap">Sin campaña</span>;
   }
   if (!t.publicado_at) {
-    return <span className="label-mono !text-[10px] rounded border border-slate-300 text-gray-500 px-1.5 py-0.5 whitespace-nowrap">Sin publicar</span>;
+    return <span className="label-mono !text-[11px] rounded border border-slate-300 text-gray-500 px-1.5 py-0.5 whitespace-nowrap">Sin publicar</span>;
   }
   return (
     <span
-      className={`label-mono !text-[10px] rounded border px-1.5 py-0.5 whitespace-nowrap ${
+      className={`label-mono !text-[11px] rounded border px-1.5 py-0.5 whitespace-nowrap ${
         t.cambios_sin_publicar ? "border-brand-magenta/40 text-brand-magenta" : "border-green-600/40 text-green-600"
       }`}
     >
@@ -271,7 +271,7 @@ function Lista() {
       )}
 
       <Card className="p-5 mb-6" hover={false}>
-        <h2 className="label-mono text-[10.5px] text-gray-500 mb-3">Nuevo testigo</h2>
+        <h2 className="label-mono text-[11.5px] text-gray-500 mb-3">Nuevo testigo</h2>
         <form onSubmit={crear} className="grid gap-3">
           <div className="grid gap-3 md:grid-cols-[1fr_0.8fr_1.8fr] items-end">
             <DestinoSelector
@@ -350,7 +350,7 @@ function Lista() {
               <thead>
                 <tr className="border-b border-line text-left">
                   {["Campaña", "Medio", "Creatividades", "Captura", "Hub del cliente", "Actualizado", "Por", ""].map((h) => (
-                    <th key={h} className="label-mono !text-[10.5px] text-gray-400 font-normal px-4 py-3 whitespace-nowrap">
+                    <th key={h} className="label-mono !text-[11.5px] text-gray-400 font-normal px-4 py-3 whitespace-nowrap">
                       {h}
                     </th>
                   ))}
@@ -1054,7 +1054,7 @@ function Editor({ id }) {
           <section className="p-4">
             <div className="flex items-baseline justify-between mb-3">
               <h2 className="font-display text-sm font-semibold text-gray-900">Creatividades</h2>
-              <span className="label-mono !text-[10.5px] text-gray-400">{t.creativos.length} cargadas</span>
+              <span className="label-mono !text-[11.5px] text-gray-400">{t.creativos.length} cargadas</span>
             </div>
             <label
               htmlFor="pt-file"
@@ -1102,7 +1102,7 @@ function Editor({ id }) {
                   <span
                     key={`${f.ancho}x${f.alto}`}
                     title={f.dispositivo}
-                    className={`font-mono text-[10.5px] rounded border px-1.5 ${hay ? "border-green-600/40 text-green-600" : "border-slate-200 text-gray-400"}`}
+                    className={`font-mono text-[11.5px] rounded border px-1.5 ${hay ? "border-green-600/40 text-green-600" : "border-slate-200 text-gray-400"}`}
                   >
                     {f.ancho}×{f.alto}
                   </span>
@@ -1120,7 +1120,7 @@ function Editor({ id }) {
                       <div className="truncate text-xs text-gray-900" title={c.nombre}>
                         {c.nombre}
                       </div>
-                      <div className="font-mono text-[10.5px] text-green-600">
+                      <div className="font-mono text-[11.5px] text-green-600">
                         {c.ancho}×{c.alto}
                         {c.ancho_px !== c.ancho ? " @2x" : ""}
                       </div>
@@ -1142,7 +1142,7 @@ function Editor({ id }) {
           <section className="p-4">
             <div className="flex items-baseline justify-between mb-3">
               <h2 className="font-display text-sm font-semibold text-gray-900">Espacios</h2>
-              <span className="label-mono !text-[10.5px] text-gray-400">
+              <span className="label-mono !text-[11.5px] text-gray-400">
                 {nConCreativo} de {nEspacios} con creatividad
               </span>
             </div>
@@ -1150,7 +1150,7 @@ function Editor({ id }) {
             {t.estado === "listo" &&
               ["desktop", "mobile"].map((dev) => (
                 <div key={dev} className="mb-3 last:mb-0">
-                  <div className="label-mono !text-[10px] text-gray-400 mb-1.5">{dev === "desktop" ? "Desktop" : "Mobile"}</div>
+                  <div className="label-mono !text-[11px] text-gray-400 mb-1.5">{dev === "desktop" ? "Desktop" : "Mobile"}</div>
                   {(t[dev]?.espacios || []).length === 0 && (
                     <p className="text-xs text-gray-500 mb-1">No se encontraron espacios. Agrégalos a mano abajo.</p>
                   )}
@@ -1172,11 +1172,11 @@ function Editor({ id }) {
                             >
                               {e.w}×{e.h}
                             </button>
-                            <span className="text-[11px] text-gray-500">{e.origen === "manual" ? "agregado a mano" : "detectado"}</span>
+                            <span className="text-[12px] text-gray-500">{e.origen === "manual" ? "agregado a mano" : "detectado"}</span>
                             <button
                               type="button"
                               onClick={() => quitarEspacio(dev, e.id)}
-                              className="ml-auto text-[11px] text-gray-400 hover:text-red-600"
+                              className="ml-auto text-[12px] text-gray-400 hover:text-red-600"
                             >
                               Quitar
                             </button>

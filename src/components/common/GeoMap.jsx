@@ -295,7 +295,7 @@ export default function GeoMap({ rows, columns }) {
                 >
                   <title>{c.ubicacion}</title>
                 </circle>
-                <text x={x} y={y - r - 5} textAnchor="middle" className="fill-gray-700" style={{ fontSize: 9, fontWeight: 600, pointerEvents: "none" }}>
+                <text x={x} y={y - r - 5} textAnchor="middle" className="fill-gray-700" style={{ fontSize: 10, fontWeight: 600, pointerEvents: "none" }}>
                   {c.ubicacion}
                 </text>
               </g>

@@ -28,7 +28,7 @@ function ordenar(reportes) {
 }
 
 const btn =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-[13px] text-gray-800 hover:border-brand-purple";
+  "inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-[14px] text-gray-800 hover:border-brand-purple";
 
 // Reportes publicados de la campaña (Admin > Reportes de Campaña): tarjeta con
 // el principal (portada, Ver reporte, PDF y PowerPoint) y los anteriores.
@@ -53,18 +53,18 @@ export default function ReporteFinalCampana({ reportes, nombre }) {
           <img src={urlLamina(principal)(1)} alt="Portada del reporte" className="w-full aspect-video object-cover" loading="lazy" />
         </button>
         <div className="flex-1 p-4 flex flex-col gap-2 justify-center">
-          <p className="label-mono text-[10.5px] text-brand-purple">{titulo(principal)}</p>
-          <p className="font-display text-[18px] font-medium text-gray-900 leading-tight">
+          <p className="label-mono text-[11.5px] text-brand-purple">{titulo(principal)}</p>
+          <p className="font-display text-[19px] font-medium text-gray-900 leading-tight">
             {esFinal(principal) ? "Resultados y análisis de" : "Avance y análisis de"} {nombre}
           </p>
-          <p className="text-[12.5px] text-gray-500">
+          <p className="text-[13.5px] text-gray-500">
             {principal.laminas} láminas · publicado el {fechaLima(principal.publicadoAt)}
           </p>
           <div className="flex flex-wrap gap-2 mt-1">
             <button
               type="button"
               onClick={() => setAbierto(principal)}
-              className="inline-flex items-center justify-center rounded-lg bg-brand-magenta px-3.5 py-2 text-[13px] font-semibold text-on-accent hover:bg-accent-hover"
+              className="inline-flex items-center justify-center rounded-lg bg-brand-magenta px-3.5 py-2 text-[14px] font-semibold text-on-accent hover:bg-accent-hover"
             >
               Ver reporte
             </button>
@@ -80,12 +80,12 @@ export default function ReporteFinalCampana({ reportes, nombre }) {
 
       {anteriores.length > 0 && (
         <details className="border-t border-line group">
-          <summary className="cursor-pointer select-none px-4 py-2.5 text-[13px] text-gray-600 hover:text-gray-900">
+          <summary className="cursor-pointer select-none px-4 py-2.5 text-[14px] text-gray-600 hover:text-gray-900">
             Reportes anteriores ({anteriores.length})
           </summary>
           <ul className="px-4 pb-3 flex flex-col divide-y divide-line">
             {anteriores.map((r) => (
-              <li key={r.id} className="py-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
+              <li key={r.id} className="py-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px]">
                 <span className="flex-1 min-w-[220px] text-gray-800">
                   {titulo(r)}
                   <span className="text-gray-400"> · {r.laminas} láminas</span>

@@ -292,7 +292,7 @@ export default function Firmas() {
   return (
     <div>
       <div className="mb-6">
-        <p className="label-mono text-[10.5px] text-brand-purple mb-2">Línea gráfica · Signal</p>
+        <p className="label-mono text-[11.5px] text-brand-purple mb-2">Línea gráfica · Signal</p>
         <h1 className="font-display font-medium text-gray-900 text-[28px] md:text-[34px] leading-tight tracking-tight">
           Firmas de correo
         </h1>
@@ -311,7 +311,7 @@ export default function Firmas() {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] items-start">
         <Card className="p-6" hover={false}>
           <div className="flex items-baseline justify-between gap-3 mb-4">
-            <h2 className="label-mono text-[10.5px] text-gray-500 truncate">{tituloForm}</h2>
+            <h2 className="label-mono text-[11.5px] text-gray-500 truncate">{tituloForm}</h2>
             {modo.tipo !== "mia" ? (
               <button type="button" onClick={verMia} className="text-xs text-brand-purple hover:underline whitespace-nowrap">
                 Volver a mi firma
@@ -381,7 +381,7 @@ export default function Firmas() {
 
         <div className="flex flex-col gap-4 min-w-0">
           <Card className="p-6" hover={false}>
-            <h2 className="label-mono text-[10.5px] text-gray-500 mb-1">Elige tu versión</h2>
+            <h2 className="label-mono text-[11.5px] text-gray-500 mb-1">Elige tu versión</h2>
             <p className="text-sm text-slate-label mb-5">Las dos son oficiales. Usa la que más te guste.</p>
             <div className="flex flex-col gap-6">
               {FIRMA_TEMAS.map((tema) => (
@@ -456,7 +456,7 @@ export default function Firmas() {
           </Card>
 
           <Card className="p-6" hover={false}>
-            <h2 className="label-mono text-[10.5px] text-gray-500 mb-4">Cómo instalarla</h2>
+            <h2 className="label-mono text-[11.5px] text-gray-500 mb-4">Cómo instalarla</h2>
             <div className="grid gap-5 md:grid-cols-2 text-sm text-gray-700">
               <div>
                 <h3 className="font-display font-semibold text-gray-900 mb-2">Gmail</h3>
@@ -507,7 +507,7 @@ export default function Firmas() {
         <Card className="mt-6 overflow-hidden" hover={false}>
           <div className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-line">
             <div>
-              <h2 className="label-mono text-[10.5px] text-gray-500">
+              <h2 className="label-mono text-[11.5px] text-gray-500">
                 Firmas registradas <span className="text-gray-400">· {registro.length}</span>
               </h2>
               <p className="mt-1 text-xs text-slate-label">Solo lo ven Admin y Super Admin.</p>
@@ -559,7 +559,7 @@ export default function Firmas() {
                                     href={url}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="min-w-0 flex-1 break-all font-mono text-[11px] leading-4 text-brand-purple hover:underline"
+                                    className="min-w-0 flex-1 break-all font-mono text-[12px] leading-4 text-brand-purple hover:underline"
                                   >
                                     {url}
                                   </a>
