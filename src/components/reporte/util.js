@@ -43,6 +43,11 @@ export function nombreCampana(campana, motivo) {
   return out || String(campana ?? "");
 }
 
+// Motivo legible: "Diciembre_ExpediciónSuperior01_Vistas" -> "Expedición Superior01 · Vistas".
+export function nombreMotivo(motivo) {
+  return nombreCampana("", motivo) || String(motivo ?? "");
+}
+
 const PARTICULAS = new Set(["De", "Del", "La", "Las", "Los", "El", "Y", "En"]);
 const minusculasParticulas = (t) => t.split(" ").map((w, i) => (i > 0 && PARTICULAS.has(w) ? w.toLowerCase() : w)).join(" ");
 export const nombreAnunciante = (a) => minusculasParticulas(separarCamel(String(a ?? "").replace(/^[A-Z]{2}_/, "")));

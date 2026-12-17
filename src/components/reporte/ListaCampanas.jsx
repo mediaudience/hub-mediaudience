@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { formatNumber } from "../../utils/format";
-import { cascada, fechaCorta, fmtPct, hoyLima, nombreAnunciante, nombreCampana, pct, suma } from "./util";
+import { cascada, fechaCorta, fmtPct, hoyLima, nombreAnunciante, nombreCampana, nombreMotivo, pct, suma } from "./util";
 
 // Con la fecha de fin cargada por el equipo (estado del servidor) manda esa;
 // solo si no llegó (datos viejos en caché) se cae al criterio anterior.
@@ -29,6 +29,13 @@ export function EstadoChip({ estado }) {
   );
 }
 
+// Motivos de una campaña, el más reciente primero.
+export function motivosDe(rs) {
+  const ult = new Map();
+  for (const r of rs) if (r.motivo && String(r.fecha ?? "") >= (ult.get(r.motivo) ?? "")) ult.set(r.motivo, String(r.fecha ?? ""));
+  return [...ult.entries()].sort((a, b) => b[1].localeCompare(a[1]) || a[0].localeCompare(b[0])).map(([m]) => m);
+}
+
 // Datos por campaña a partir de las filas diarias ya filtradas.
 export function resumirCampanas(filas) {
   const m = new Map();
@@ -46,7 +53,10 @@ export function resumirCampanas(filas) {
       campana,
       anunciante: rs[0].anunciante,
       motivo: rs.find((r) => r.motivo)?.motivo,
-      nombre: nombreCampana(campana, rs.find((r) => r.motivo)?.motivo),
+      // Nombre desde la columna Campaña del Sheet (2026-12-17, Jose: antes
+      // salía el primer motivo). Los motivos van dentro de la campaña.
+      nombre: nombreCampana(campana),
+      motivos: motivosDe(rs),
       inicio: fechas[0],
       fin: fechas[fechas.length - 1],
       piezas: new Set(rs.map((r) => r.formato).filter(Boolean)).size,
@@ -84,6 +94,13 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
   // Por defecto En curso; si no hay ninguna en curso, Finalizadas.
   const filtro = elegido && cuenta(elegido) > 0 ? elegido : cuenta("EN CURSO") > 0 ? "EN CURSO" : "FINALIZADA";
   const campanas = useMemo(() => todas.filter((c) => c.estado === filtro), [todas, filtro]);
+  // Dos campañas con el mismo nombre legible (p. ej. la misma creatividad
+  // en dos tandas) se distinguen por su fecha de inicio.
+  const repetidos = useMemo(() => {
+    const n = new Map();
+    for (const c of todas) n.set(c.nombre, (n.get(c.nombre) ?? 0) + 1);
+    return n;
+  }, [todas]);
   const conClics = metricas.clics && !(prefiereVistas && metricas.vistas);
   const conVistas = !conClics && metricas.vistas;
   const totImp = campanas.reduce((s, c) => s + c.imp, 0);
@@ -149,11 +166,28 @@ export default function ListaCampanas({ filas, metricas, onElegir, servicio, pre
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-display text-[18px] font-medium text-gray-900 leading-snug group-hover:text-brand-purple transition-colors">{c.nombre}</p>
+                  <p className="font-display text-[18px] font-medium text-gray-900 leading-snug group-hover:text-brand-purple transition-colors">{c.nombre}
+                    {repetidos.get(c.nombre) > 1 && c.inicio ? <span className="text-gray-500"> · desde {fechaCorta(c.inicio)}</span> : null}
+                  </p>
                   <p className="text-[13.5px] text-gray-500 mt-1">
                     {nombreAnunciante(c.anunciante)} · {fechaCorta(c.inicio)} – {fechaCorta(c.fin)}
                     {c.piezas > 0 ? ` · ${c.piezas} ${c.piezas === 1 ? "pieza" : "piezas"}` : ""}
                   </p>
+                  {c.motivos.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {c.motivos.slice(0, 3).map((mo) => (
+                        <span key={mo} title={mo} className="max-w-full truncate text-[12px] leading-5 px-2 rounded border border-line text-gray-600">
+                          {nombreMotivo(mo)}
+                        </span>
+                      ))}
+                      {c.motivos.length > 3 && (
+                        <span className="text-[12px] leading-5 px-2 rounded border border-line text-gray-500" title={c.motivos.slice(3).join("\n")}>
+                          +{c.motivos.length - 3} {c.motivos.length - 3 === 1 ? "motivo" : "motivos"}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  <p className="font-mono text-[11px] text-gray-400 mt-2 break-all">{c.campana}</p>
                 </div>
                 <div className="flex flex-col items-end gap-1.5 shrink-0">
                   <EstadoChip estado={c.estado} />

@@ -21,6 +21,7 @@ import EmbudoVistas from "../components/reporte/EmbudoVistas";
 import MapaProvincias, { usePaisDeProvincias } from "../components/reporte/MapaProvincias";
 import { metricasDisponibles, estadoFinLocal } from "../components/reporte/util";
 import ReporteFinalCampana from "../components/reporte/ReporteFinalCampana";
+import MotivosCampana from "../components/reporte/MotivosCampana";
 import { useAuth } from "../context/AuthContext";
 
 const NOMBRE_SERVICIO = {
@@ -137,14 +138,34 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
     () => [...new Set(filasDelClienteActivo.map((r) => r.anunciante).filter(Boolean))].sort(),
     [filasDelClienteActivo]
   );
+  // Filtros en cascada (2026-12-17): Campaña se acota al anunciante elegido
+  // y Motivo a la campaña/anunciante elegidos. Motivo junta las pestañas del
+  // Sheet (Diario + la abierta) y va del más reciente al más antiguo, así los
+  // del mes en curso salen primero.
   const campanasDisponibles = useMemo(
-    () => [...new Set(filasDelClienteActivo.map((r) => r.campana).filter(Boolean))].sort(),
-    [filasDelClienteActivo]
+    () => [...new Set(filasDelClienteActivo.filter((r) => !anunciante || r.anunciante === anunciante).map((r) => r.campana).filter(Boolean))].sort(),
+    [filasDelClienteActivo, anunciante]
   );
-  const motivosDisponibles = useMemo(
-    () => [...new Set(filasDelClienteActivo.map((r) => r.motivo).filter(Boolean))].sort(),
-    [filasDelClienteActivo]
-  );
+  const motivosDisponibles = useMemo(() => {
+    const fuentes = tab.source === uiTabs[0].source ? [datasetCrudo] : [data[uiTabs[0].source] ?? SIN_FILAS, datasetCrudo];
+    const ult = new Map();
+    for (const rows of fuentes)
+      for (const r of rows) {
+        if (!r.motivo || (clienteActivo && r.cliente !== clienteActivo)) continue;
+        if ((anunciante && r.anunciante !== anunciante) || (campana && r.campana !== campana)) continue;
+        const f = String(r.fecha ?? "");
+        if (!ult.has(r.motivo) || f > ult.get(r.motivo)) ult.set(r.motivo, f);
+      }
+    return [...ult.entries()].sort((a, b) => b[1].localeCompare(a[1]) || a[0].localeCompare(b[0])).map(([m]) => m);
+  }, [tab.source, uiTabs, datasetCrudo, data, clienteActivo, anunciante, campana]);
+  // Un motivo/campaña elegido que ya no está en las opciones (porque se
+  // cambió el anunciante o la campaña) se limpia solo.
+  useEffect(() => {
+    if (motivo && !motivosDisponibles.includes(motivo)) setMotivo(null);
+  }, [motivo, motivosDisponibles]);
+  useEffect(() => {
+    if (campana && !campanasDisponibles.includes(campana)) setCampana(null);
+  }, [campana, campanasDisponibles]);
 
   const filas = useMemo(
     () =>
@@ -338,7 +359,10 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
 
         {tab.vista === "resumen-auto" ? (
           unaCampana ? (
-            <ResumenCampana filas={filasDiario} testigos={testigosCampana} metricas={metricasServicio} onIrA={irA} prefiereVistas={canal === "youtube" || canal === "ctv-ott"} />
+            <>
+              <ResumenCampana filas={filasDiario} testigos={testigosCampana} metricas={metricasServicio} onIrA={irA} prefiereVistas={canal === "youtube" || canal === "ctv-ott"} />
+              <MotivosCampana filas={filasDiario} metricas={metricasServicio} prefiereVistas={canal === "youtube" || canal === "ctv-ott"} />
+            </>
           ) : infoCampanas.length > 1 ? (
             <ListaCampanas
               filas={filasDiario}

@@ -6,8 +6,8 @@ import useNavGroups from "../../hooks/useNavGroups";
 function GroupArrow({ open }) {
   return (
     <svg
-      width="12"
-      height="12"
+      width="13"
+      height="13"
       viewBox="0 0 24 24"
       fill="none"
       className={`transition-transform duration-200 ${open ? "rotate-90" : ""}`}
@@ -47,12 +47,12 @@ export default function Sidebar({ open, onNavigate }) {
             end
             onClick={onNavigate}
             className={({ isActive }) =>
-              `flex items-center gap-2 px-3 py-2.5 mb-3 rounded-md text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-purple ${
+              `flex items-center gap-2 px-3 py-2.5 mb-3 rounded-md text-[16px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-purple ${
                 isActive ? "bg-brand-purple/10 text-gray-900 shadow-[inset_2px_0_0_#58b0ff]" : "text-gray-600 hover:bg-surface hover:text-gray-900"
               }`
             }
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
               <path d="M4 11.5L12 4l8 7.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M6 10v9a1 1 0 001 1h4v-6h2v6h4a1 1 0 001-1v-9" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
             </svg>
@@ -73,11 +73,11 @@ export default function Sidebar({ open, onNavigate }) {
                   type="button"
                   onClick={() => toggleGroup(group.id)}
                   aria-expanded={open}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-md label-mono text-[11.5px] text-gray-400 hover:text-gray-800 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-purple"
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-md label-mono text-[13px] text-gray-400 hover:text-gray-800 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-purple"
                 >
                   <span className="flex items-center gap-1.5">
                     {isAdminGroup && (
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                         <path
                           d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"
                           stroke="currentColor"
@@ -90,7 +90,7 @@ export default function Sidebar({ open, onNavigate }) {
                       // Blanco de tiro / bullseye -- alude a "targetear" una
                       // campaña, y retoma el mismo motivo de círculos
                       // concéntricos que ya usa GradientHeader.jsx como marca.
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                         <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
                         <circle cx="12" cy="12" r="5" stroke="currentColor" strokeWidth="2" />
                         <circle cx="12" cy="12" r="1.5" fill="currentColor" />
@@ -98,7 +98,7 @@ export default function Sidebar({ open, onNavigate }) {
                     )}
                     {isGestionGroup && (
                       // Clipboard con check -- gestión/seguimiento interno del negocio.
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                         <rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" strokeWidth="2" />
                         <path d="M9 4V3a1 1 0 011-1h4a1 1 0 011 1v1" stroke="currentColor" strokeWidth="2" />
                         <path d="M9 12.5l2 2 4-4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -116,7 +116,7 @@ export default function Sidebar({ open, onNavigate }) {
                         to={item.path}
                         onClick={onNavigate}
                         className={({ isActive }) =>
-                          `px-3 py-2 rounded-md text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-purple ${
+                          `px-3 py-2 rounded-md text-[16px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-purple ${
                             isActive
                               ? "bg-brand-purple/10 text-gray-900 shadow-[inset_2px_0_0_#58b0ff]"
                               : "text-gray-600 hover:bg-surface hover:text-gray-900"

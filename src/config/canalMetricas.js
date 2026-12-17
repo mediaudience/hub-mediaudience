@@ -129,6 +129,7 @@ export const CANAL_METRICAS = {
         columns: [
           { key: "campana", label: "Campaña" },
           { key: "anunciante", label: "Anunciante" },
+          { key: "motivo", label: "Motivo" },
           { key: "formato", label: "Formato" },
           { key: "ubicacion", label: "Ubicación" },
           { key: "impresionesTotales", label: "Impresiones Totales", align: "right", type: "numero" },
@@ -283,6 +284,7 @@ export const CANAL_METRICAS = {
         columns: [
           { key: "campana", label: "Campaña" },
           { key: "anunciante", label: "Anunciante" },
+          { key: "motivo", label: "Motivo" },
           { key: "formato", label: "Formato" },
           { key: "ubicacion", label: "Ubicación" },
           { key: "impresionesTotales", label: "Impresiones Totales", align: "right", type: "numero" },
@@ -430,6 +432,7 @@ export const CANAL_METRICAS = {
         columns: [
           { key: "campana", label: "Campaña" },
           { key: "anunciante", label: "Anunciante" },
+          { key: "motivo", label: "Motivo" },
           { key: "formato", label: "Formato" },
           { key: "ubicacion", label: "Ubicación" },
           { key: "impresionesTotales", label: "Impresiones Totales", align: "right", type: "numero" },
@@ -579,6 +582,7 @@ export const CANAL_METRICAS = {
         columns: [
           { key: "campana", label: "Campaña" },
           { key: "anunciante", label: "Anunciante" },
+          { key: "motivo", label: "Motivo" },
           { key: "formato", label: "Formato" },
           { key: "ubicacion", label: "Ubicación" },
           { key: "impresionesTotales", label: "Impresiones Totales", align: "right", type: "numero" },
@@ -763,6 +767,7 @@ export const CANAL_METRICAS = {
         columns: [
           { key: "campana", label: "Campaña" },
           { key: "anunciante", label: "Anunciante" },
+          { key: "motivo", label: "Motivo" },
           { key: "formato", label: "Formato" },
           { key: "ubicacion", label: "Ubicación" },
           { key: "impresionesTotales", label: "Impresiones Totales", align: "right", type: "numero" },

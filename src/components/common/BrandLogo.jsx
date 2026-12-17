@@ -21,7 +21,7 @@ export default function BrandLogo({ size = 20, showHub = false, className = "" }
         medi<span className="text-brand-purple">a</span>udience
       </span>
       {showHub && (
-        <span className="label-mono text-[11px] text-gray-500 border border-line rounded-md px-1.5 py-0.5">Hub</span>
+        <span className="label-mono text-[12px] text-gray-500 border border-line rounded-md px-1.5 py-0.5">Hub</span>
       )}
     </span>
   );

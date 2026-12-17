@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { diasEntre, fechaCorta, fechaLarga, nombreAnunciante } from "./util";
+import { diasEntre, fechaCorta, fechaLarga, nombreAnunciante, nombreMotivo } from "./util";
 import { EstadoChip, estadoCampana } from "./ListaCampanas";
 
 const Chip = ({ children }) => (
@@ -128,6 +128,16 @@ export default function CabeceraCampana({ info, servicio, onVolver, testigosMedi
         )}
         <EstadoChip estado={estadoCampana(info.fin, estadoFin)} />
       </div>
+      {info.motivos?.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 mt-1">
+          <span className="label-mono text-[11.5px] text-gray-500">{info.motivos.length === 1 ? "Motivo" : `${info.motivos.length} motivos`}</span>
+          {info.motivos.map((m) => (
+            <span key={m} title={m} className="inline-flex items-center h-7 px-2.5 rounded border border-brand-purple/35 bg-brand-purple/5 text-[13.5px] text-gray-800">
+              {nombreMotivo(m)}
+            </span>
+          ))}
+        </div>
+      )}
       {esStaff && onGuardarFechaFin && (
         <FechaFin key={info.campana} estadoFin={estadoFin} ultimoDato={estadoFin?.ultimoDato ?? info.fin} onGuardar={onGuardarFechaFin} />
       )}
