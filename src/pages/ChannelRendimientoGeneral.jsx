@@ -308,7 +308,7 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
       />
 
       <div className="pt-4">
-        {tab.kpis.length > 0 && (
+        {tab.kpis.length > 0 && !(tab.vista === "performance-resumen" && !unaCampana && infoCampanas.length > 1) && (
           <div className="flex flex-wrap gap-4 mb-6">
             {tab.kpis.map((kpi) => (
               <KPICard key={kpi.label} label={kpi.label} value={calcularKpi(kpi, filas)} />
