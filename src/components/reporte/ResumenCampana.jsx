@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { formatNumber, formatCurrency } from "../../utils/format";
 import KpiTarjeta from "./KpiTarjeta";
 import BarrasDiarias from "./BarrasDiarias";
-import { COLORES_PIEZA, analizar, cascada, diaSemana, fechaCorta, fmtPct, pct } from "./util";
+import { COLORES_PIEZA, analizar, cascada, diaSemana, fechaCorta, fmtPct, nombreMotivo, pct } from "./util";
 
 const urlHub = (h, vista) => `/api/canal/testigos-hub/${h.id}/${vista}?v=${encodeURIComponent(h.v || "")}`;
 
@@ -86,7 +86,15 @@ export default function ResumenCampana({ filas, testigos, metricas, onIrA, prefi
 
   // ---------- Testigos publicados por Raiza (Preview Testigos) o link a Drive
   const hub = testigos.flatMap((t) => t.hub ?? []);
-  const linkDrive = testigos.find((t) => t.link && /^https?:\/\//i.test(t.link))?.link;
+  // Los dos orígenes conviven (2026-12-17, pedido de Raiza/Jose): capturas
+  // del hub Y todos los links del Sheet (uno por motivo/formato), sin que
+  // uno oculte al otro.
+  const linksDrive = [];
+  for (const t of testigos) {
+    const link = String(t.link ?? "").trim();
+    if (!/^https?:\/\//i.test(link) || linksDrive.some((l) => l.link === link)) continue;
+    linksDrive.push({ link, nombre: t.motivo ? nombreMotivo(t.motivo) : t.formato || "Testigos" });
+  }
 
   // ---------- 4ª tarjeta
   let cuarta = null;
@@ -236,11 +244,18 @@ export default function ResumenCampana({ filas, testigos, metricas, onIrA, prefi
             </Bloque>
           )}
 
-          {(hub.length > 0 || linkDrive) && (
+          {(hub.length > 0 || linksDrive.length > 0) && (
             <Bloque
               i={3}
               titulo="Testigos"
-              sub={hub.length ? `${hub.length} ${hub.length === 1 ? "medio" : "medios"} con testigo` : "Capturas de la campaña al aire"}
+              sub={
+                [
+                  hub.length ? `${hub.length} ${hub.length === 1 ? "medio" : "medios"} con captura en el hub` : null,
+                  linksDrive.length ? `${linksDrive.length} ${linksDrive.length === 1 ? "carpeta" : "carpetas"} en Drive` : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")
+              }
               accion={
                 onIrA && (
                   <button type="button" onClick={() => onIrA("testigo")} className="text-[14px] text-brand-purple hover:underline whitespace-nowrap">
@@ -249,7 +264,7 @@ export default function ResumenCampana({ filas, testigos, metricas, onIrA, prefi
                 )
               }
             >
-              {hub.length > 0 ? (
+              {hub.length > 0 && (
                 <div className="grid grid-cols-2 gap-3">
                   {hub.slice(0, 4).map((h) => {
                     const vista = h.vistas.includes("lamina") ? "lamina" : h.vistas.includes("miniatura") ? "miniatura" : h.vistas[0];
@@ -266,10 +281,22 @@ export default function ResumenCampana({ filas, testigos, metricas, onIrA, prefi
                     );
                   })}
                 </div>
-              ) : (
-                <a href={linkDrive} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-md border border-line px-4 text-[14px] text-gray-900 hover:border-brand-purple">
-                  Ver testigos en Drive ↗
-                </a>
+              )}
+              {linksDrive.length > 0 && (
+                <div className={`flex flex-col gap-2 ${hub.length ? "mt-4 pt-4 border-t border-line" : ""}`}>
+                  {linksDrive.map((l) => (
+                    <a
+                      key={l.link}
+                      href={l.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 h-10 rounded-md border border-line px-4 text-[14px] text-gray-900 hover:border-brand-purple"
+                    >
+                      <span className="truncate">{linksDrive.length > 1 ? l.nombre : "Ver testigos en Drive"}</span>
+                      <span className="shrink-0 text-brand-purple">Drive ↗</span>
+                    </a>
+                  ))}
+                </div>
               )}
             </Bloque>
           )}
