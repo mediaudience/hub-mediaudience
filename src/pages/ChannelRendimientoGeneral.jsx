@@ -191,6 +191,13 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
   );
   const infoCampanas = useMemo(() => resumirCampanas(filasDiario), [filasDiario]);
   const unaCampana = infoCampanas.length === 1 ? infoCampanas[0] : null;
+  // Portada del servicio = lista de tarjetas (varias campañas, ninguna
+  // elegida). Ahí no se muestran pestañas ni Descargar: aparecen al entrar a
+  // una campaña (2026-12-17, pedido de Jose), así nunca se mezclan campañas.
+  const esPortada = !unaCampana && infoCampanas.length > 1;
+  useEffect(() => {
+    if (esPortada && tabKey !== tabsVista[0].key) setTabKey(tabsVista[0].key);
+  }, [esPortada, tabKey, tabsVista]);
   const metricasServicio = useMemo(() => metricasDisponibles(uiTabs, diarioSrc, filasDiario), [uiTabs, diarioSrc, filasDiario]);
   const testigosCampana = useMemo(
     () =>
@@ -300,15 +307,17 @@ export default function ChannelRendimientoGeneral({ data, uiTabs }) {
 
       {reportesCampana.length > 0 && <ReporteFinalCampana reportes={reportesCampana} nombre={unaCampana.nombre} />}
 
-      <Tabs
-        tabs={tabsVista.map((t) => ({ key: t.key, label: t.label }))}
-        active={tabKey}
-        onChange={setTabKey}
-        actions={<DownloadButton variant="solid" onDownload={filas.length > 0 ? handleDownload : undefined} />}
-      />
+      {!esPortada && (
+        <Tabs
+          tabs={tabsVista.map((t) => ({ key: t.key, label: t.label }))}
+          active={tabKey}
+          onChange={setTabKey}
+          actions={<DownloadButton variant="solid" onDownload={filas.length > 0 ? handleDownload : undefined} />}
+        />
+      )}
 
       <div className="pt-4">
-        {tab.kpis.length > 0 && !(tab.vista === "performance-resumen" && !unaCampana && infoCampanas.length > 1) && (
+        {tab.kpis.length > 0 && !esPortada && (
           <div className="flex flex-wrap gap-4 mb-6">
             {tab.kpis.map((kpi) => (
               <KPICard key={kpi.label} label={kpi.label} value={calcularKpi(kpi, filas)} />
