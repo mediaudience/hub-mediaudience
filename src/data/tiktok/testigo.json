@@ -299,10 +299,19 @@
   {
     "campana": "EC_GoldenBear_ExpediciónSuperior_02Diciembre2026_Vistas",
     "anunciante": "EC_GoldenBear",
-    "motivo": "Diciembre_ExpediciónSuperior_Vistas",
+    "motivo": "Diciembre_ExpediciónSuperior01_Vistas",
     "mes": "Diciembre",
     "formato": "In-Feed",
-    "link": "",
+    "link": "https://drive.google.com/drive/folders/1k9Mx9j9VLpFaJT0XSM1pO0erTYmcwg4l?usp=sharing",
+    "cliente": "EC_Paradais"
+  },
+  {
+    "campana": "EC_GoldenBear_ExpediciónSuperior_02Diciembre2026_Vistas",
+    "anunciante": "EC_GoldenBear",
+    "motivo": "Diciembre_ExpediciónSuperior02_Vistas",
+    "mes": "Diciembre",
+    "formato": "In-Feed",
+    "link": "https://drive.google.com/drive/folders/10SVttd3Fg3zjcWdLDZwr8XojlHf0CUDc?usp=sharing",
     "cliente": "EC_Paradais"
   },
   {
@@ -311,7 +320,7 @@
     "motivo": "Diciembre_TécnicoInundación_Vistas",
     "mes": "Diciembre",
     "formato": "In-Feed",
-    "link": "",
+    "link": "https://drive.google.com/drive/folders/1loGjyyPXwO1lA4Wm8tyqh_v2dl6zMgsU?usp=sharing",
     "cliente": "EC_Paradais"
   },
   {

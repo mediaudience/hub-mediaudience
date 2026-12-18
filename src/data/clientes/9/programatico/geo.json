@@ -238,5 +238,41 @@
     "clicsTotales": 12278,
     "ctr": 2.16,
     "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_LoteríaNavidad_NavidadRetargeting_15Diciembre2026",
+    "anunciante": "EC_LoteríaNacional",
+    "motivo": "Diciembre_NavidadRetargeting",
+    "mes": "Diciembre",
+    "formato": "Rich Media",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 30091,
+    "clicsTotales": 244,
+    "ctr": 0.81,
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_LoteríaNavidad_Navidad20Segundos_15Diciembre2026",
+    "anunciante": "EC_LoteríaNacional",
+    "motivo": "Diciembre_20Segundos",
+    "mes": "Diciembre",
+    "formato": "Rich Media",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 47484,
+    "clicsTotales": 363,
+    "ctr": 0.76,
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_LoteríaNavidad_NuevaImagen_13Diciembre2026",
+    "anunciante": "EC_LoteríaNacional",
+    "motivo": "Diciembre_NuevaImagen",
+    "mes": "Diciembre",
+    "formato": "Rich Media",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 22005,
+    "clicsTotales": 183,
+    "ctr": 0.83,
+    "cliente": "EC_Lotería Nacional"
   }
 ]

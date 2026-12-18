@@ -1161,6 +1161,33 @@
     "cliente": "EC_Lotería Nacional"
   },
   {
+    "campana": "EC_LoteríaNavidad_NavidadRetargeting_15Diciembre2026",
+    "anunciante": "EC_LoteríaNacional",
+    "motivo": "Diciembre_NavidadRetargeting",
+    "mes": "Diciembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_LoteríaNavidad_Navidad20Segundos_15Diciembre2026",
+    "anunciante": "EC_LoteríaNacional",
+    "motivo": "Diciembre_20Segundos",
+    "mes": "Diciembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
+    "campana": "EC_LoteríaNavidad_NuevaImagen_13Diciembre2026",
+    "anunciante": "EC_LoteríaNacional",
+    "motivo": "Diciembre_NuevaImagen",
+    "mes": "Diciembre",
+    "formato": "Rich Media",
+    "link": "",
+    "cliente": "EC_Lotería Nacional"
+  },
+  {
     "campana": "EC_JAC_VehículosComerciales_01Diciembre2026",
     "anunciante": "EC_JAC",
     "motivo": "Diciembre_VehículosComerciales",
