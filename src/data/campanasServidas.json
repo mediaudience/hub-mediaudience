@@ -870,5 +870,29 @@
   {
     "campana": "EC_Sika_GánaleAleFenómenoDeElNiño_YT_01Diciembre_CPM",
     "anunciante": "EC_Sika"
+  },
+  {
+    "campana": "EC_Ranking_Zurich_10Diciembre2026",
+    "anunciante": "EC_Ranking"
+  },
+  {
+    "campana": "EC_Ranking_OmniHospital_15Diciembre2026",
+    "anunciante": "EC_Ranking"
+  },
+  {
+    "campana": "EC_Ranking_Latam_15Diciembre2026",
+    "anunciante": "EC_Ranking"
+  },
+  {
+    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
+    "anunciante": "EC_Ranking"
+  },
+  {
+    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
+    "anunciante": "EC_Ranking"
+  },
+  {
+    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "anunciante": "EC_Ranking"
   }
 ]
