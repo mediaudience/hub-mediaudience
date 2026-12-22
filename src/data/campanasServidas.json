@@ -96,11 +96,15 @@
     "anunciante": "EC_Ferrisariato"
   },
   {
-    "campana": "EC_PanteónMetropolitano_BosqueDeLaVida_07Noviembre2026",
+    "campana": "EC_PanteónMetropolitano_BosqueDeLaVida_Noviembre2026",
     "anunciante": "EC_PanteónMetropolitano"
   },
   {
     "campana": "EC_Ferrisariato_BlackFriday_Mantenimiento_Noviembre2026",
+    "anunciante": "EC_Ferrisariato"
+  },
+  {
+    "campana": "EC_Ferrisariato_CampañaNavidad_Fase1_Diciembre2026",
     "anunciante": "EC_Ferrisariato"
   },
   {
@@ -165,6 +169,10 @@
   },
   {
     "campana": "PE_Alicorp_BolivarMissDior_Octubre2026",
+    "anunciante": "PE_Bolivar"
+  },
+  {
+    "campana": "PE_Alicorp_BolivarMissDior_Noviembre2026",
     "anunciante": "PE_Bolivar"
   },
   {
@@ -872,27 +880,7 @@
     "anunciante": "EC_Sika"
   },
   {
-    "campana": "EC_Ranking_Zurich_10Diciembre2026",
-    "anunciante": "EC_Ranking"
-  },
-  {
-    "campana": "EC_Ranking_OmniHospital_15Diciembre2026",
-    "anunciante": "EC_Ranking"
-  },
-  {
-    "campana": "EC_Ranking_Latam_15Diciembre2026",
-    "anunciante": "EC_Ranking"
-  },
-  {
-    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
-    "anunciante": "EC_Ranking"
-  },
-  {
-    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
-    "anunciante": "EC_Ranking"
-  },
-  {
-    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking"
   }
 ]

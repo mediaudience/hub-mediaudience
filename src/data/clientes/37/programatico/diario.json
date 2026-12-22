@@ -1,6 +1,6 @@
 [
   {
-    "campana": "EC_Ranking_Zurich_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Zurich",
     "fecha": "2026-12-10",
@@ -17,7 +17,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Zurich_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Zurich",
     "fecha": "2026-12-11",
@@ -34,7 +34,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Zurich_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Zurich",
     "fecha": "2026-12-12",
@@ -51,7 +51,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Zurich_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Zurich",
     "fecha": "2026-12-13",
@@ -68,7 +68,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Zurich_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Zurich",
     "fecha": "2026-12-14",
@@ -85,7 +85,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Zurich_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Zurich",
     "fecha": "2026-12-15",
@@ -102,7 +102,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Zurich_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Zurich",
     "fecha": "2026-12-16",
@@ -119,15 +119,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Zurich_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Zurich",
     "fecha": "2026-12-17",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9054,
+    "clicsTotales": 27,
+    "ctr": 0.3,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -136,15 +136,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Zurich_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Zurich",
     "fecha": "2026-12-18",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9105,
+    "clicsTotales": 26,
+    "ctr": 0.29,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -153,15 +153,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Zurich_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Zurich",
     "fecha": "2026-12-19",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9177,
+    "clicsTotales": 47,
+    "ctr": 0.51,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -170,15 +170,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Zurich_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Zurich",
     "fecha": "2026-12-20",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9020,
+    "clicsTotales": 32,
+    "ctr": 0.35,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -187,7 +187,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_OmniHospital_15Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_OmniHospital",
     "fecha": "2026-12-15",
@@ -204,7 +204,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_OmniHospital_15Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_OmniHospital",
     "fecha": "2026-12-16",
@@ -221,15 +221,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_OmniHospital_15Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_OmniHospital",
     "fecha": "2026-12-17",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 16505,
+    "clicsTotales": 44,
+    "ctr": 0.27,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -238,15 +238,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_OmniHospital_15Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_OmniHospital",
     "fecha": "2026-12-18",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 16902,
+    "clicsTotales": 60,
+    "ctr": 0.35,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -255,15 +255,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_OmniHospital_15Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_OmniHospital",
     "fecha": "2026-12-19",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 17173,
+    "clicsTotales": 60,
+    "ctr": 0.35,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -272,15 +272,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_OmniHospital_15Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_OmniHospital",
     "fecha": "2026-12-20",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 17690,
+    "clicsTotales": 45,
+    "ctr": 0.25,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -289,7 +289,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Latam_15Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Latam",
     "fecha": "2026-12-15",
@@ -306,7 +306,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Latam_15Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Latam",
     "fecha": "2026-12-16",
@@ -323,15 +323,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Latam_15Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Latam",
     "fecha": "2026-12-17",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 24745,
+    "clicsTotales": 48,
+    "ctr": 0.19,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -340,15 +340,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Latam_15Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Latam",
     "fecha": "2026-12-18",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 25991,
+    "clicsTotales": 63,
+    "ctr": 0.24,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -357,15 +357,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Latam_15Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Latam",
     "fecha": "2026-12-19",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 26020,
+    "clicsTotales": 91,
+    "ctr": 0.35,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -374,15 +374,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Latam_15Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Latam",
     "fecha": "2026-12-20",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 26531,
+    "clicsTotales": 96,
+    "ctr": 0.36,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -391,7 +391,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_FEMSA",
     "fecha": "2026-12-10",
@@ -408,7 +408,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_FEMSA",
     "fecha": "2026-12-11",
@@ -425,7 +425,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_FEMSA",
     "fecha": "2026-12-12",
@@ -442,7 +442,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_FEMSA",
     "fecha": "2026-12-13",
@@ -459,7 +459,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_FEMSA",
     "fecha": "2026-12-14",
@@ -476,7 +476,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_FEMSA",
     "fecha": "2026-12-15",
@@ -493,7 +493,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_FEMSA",
     "fecha": "2026-12-16",
@@ -510,15 +510,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_FEMSA",
     "fecha": "2026-12-17",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9056,
+    "clicsTotales": 29,
+    "ctr": 0.32,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -527,15 +527,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_FEMSA",
     "fecha": "2026-12-18",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9094,
+    "clicsTotales": 33,
+    "ctr": 0.36,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -544,15 +544,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_FEMSA",
     "fecha": "2026-12-19",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9148,
+    "clicsTotales": 53,
+    "ctr": 0.58,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -561,15 +561,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_FEMSA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_FEMSA",
     "fecha": "2026-12-20",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9940,
+    "clicsTotales": 30,
+    "ctr": 0.3,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -578,7 +578,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_ECUAPRIMA",
     "fecha": "2026-12-10",
@@ -595,7 +595,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_ECUAPRIMA",
     "fecha": "2026-12-11",
@@ -612,7 +612,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_ECUAPRIMA",
     "fecha": "2026-12-12",
@@ -629,7 +629,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_ECUAPRIMA",
     "fecha": "2026-12-13",
@@ -646,7 +646,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_ECUAPRIMA",
     "fecha": "2026-12-14",
@@ -663,7 +663,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_ECUAPRIMA",
     "fecha": "2026-12-15",
@@ -680,7 +680,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_ECUAPRIMA",
     "fecha": "2026-12-16",
@@ -697,15 +697,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_ECUAPRIMA",
     "fecha": "2026-12-17",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9053,
+    "clicsTotales": 25,
+    "ctr": 0.28,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -714,15 +714,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_ECUAPRIMA",
     "fecha": "2026-12-18",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9063,
+    "clicsTotales": 26,
+    "ctr": 0.29,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -731,15 +731,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_ECUAPRIMA",
     "fecha": "2026-12-19",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9131,
+    "clicsTotales": 38,
+    "ctr": 0.42,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -748,15 +748,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_ECUAPRIMA_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_ECUAPRIMA",
     "fecha": "2026-12-20",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9876,
+    "clicsTotales": 43,
+    "ctr": 0.44,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -765,7 +765,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Burneo",
     "fecha": "2026-12-10",
@@ -782,7 +782,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Burneo",
     "fecha": "2026-12-11",
@@ -799,7 +799,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Burneo",
     "fecha": "2026-12-12",
@@ -816,7 +816,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Burneo",
     "fecha": "2026-12-13",
@@ -833,7 +833,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Burneo",
     "fecha": "2026-12-14",
@@ -850,7 +850,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Burneo",
     "fecha": "2026-12-15",
@@ -867,7 +867,7 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Burneo",
     "fecha": "2026-12-16",
@@ -884,15 +884,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Burneo",
     "fecha": "2026-12-17",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9059,
+    "clicsTotales": 33,
+    "ctr": 0.36,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -901,15 +901,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Burneo",
     "fecha": "2026-12-18",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9106,
+    "clicsTotales": 41,
+    "ctr": 0.45,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -918,15 +918,15 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Burneo",
     "fecha": "2026-12-19",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9114,
+    "clicsTotales": 37,
+    "ctr": 0.41,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
@@ -935,15 +935,83 @@
     "cliente": "EC_Ranking"
   },
   {
-    "campana": "EC_Ranking_Burneo_10Diciembre2026",
+    "campana": "EC_Ranking_10Diciembre2026",
     "anunciante": "EC_Ranking",
     "motivo": "Diciembre_Burneo",
     "fecha": "2026-12-20",
     "mes": "Diciembre",
     "formato": "Display Programático",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 9911,
+    "clicsTotales": 35,
+    "ctr": 0.35,
+    "vistasTotales": 0,
+    "quartil25": 0,
+    "quartil50": 0,
+    "quartil75": 0,
+    "vtr": 0,
+    "cliente": "EC_Ranking"
+  },
+  {
+    "campana": "EC_Ranking_10Diciembre2026",
+    "anunciante": "EC_Ranking",
+    "motivo": "Diciembre_Netlife",
+    "fecha": "2026-12-17",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "impresionesTotales": 20748,
+    "clicsTotales": 136,
+    "ctr": 0.66,
+    "vistasTotales": 0,
+    "quartil25": 0,
+    "quartil50": 0,
+    "quartil75": 0,
+    "vtr": 0,
+    "cliente": "EC_Ranking"
+  },
+  {
+    "campana": "EC_Ranking_10Diciembre2026",
+    "anunciante": "EC_Ranking",
+    "motivo": "Diciembre_Netlife",
+    "fecha": "2026-12-18",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "impresionesTotales": 26604,
+    "clicsTotales": 95,
+    "ctr": 0.36,
+    "vistasTotales": 0,
+    "quartil25": 0,
+    "quartil50": 0,
+    "quartil75": 0,
+    "vtr": 0,
+    "cliente": "EC_Ranking"
+  },
+  {
+    "campana": "EC_Ranking_10Diciembre2026",
+    "anunciante": "EC_Ranking",
+    "motivo": "Diciembre_Netlife",
+    "fecha": "2026-12-19",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "impresionesTotales": 26611,
+    "clicsTotales": 108,
+    "ctr": 0.41,
+    "vistasTotales": 0,
+    "quartil25": 0,
+    "quartil50": 0,
+    "quartil75": 0,
+    "vtr": 0,
+    "cliente": "EC_Ranking"
+  },
+  {
+    "campana": "EC_Ranking_10Diciembre2026",
+    "anunciante": "EC_Ranking",
+    "motivo": "Diciembre_Netlife",
+    "fecha": "2026-12-20",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "impresionesTotales": 26930,
+    "clicsTotales": 83,
+    "ctr": 0.31,
     "vistasTotales": 0,
     "quartil25": 0,
     "quartil50": 0,
