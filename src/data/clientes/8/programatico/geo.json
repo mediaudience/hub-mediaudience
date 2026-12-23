@@ -874,5 +874,17 @@
     "clicsTotales": 226,
     "ctr": 0.16,
     "cliente": "EC_La Destilería"
+  },
+  {
+    "campana": "EC_Ferrisariato_CampañaNavidad_Fase1_Diciembre2026",
+    "anunciante": "EC_Ferrisariato",
+    "motivo": "Diciembre_CampañaNavidad_Fase1",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 170795,
+    "clicsTotales": 286,
+    "ctr": 0.17,
+    "cliente": "EC_La Destilería"
   }
 ]

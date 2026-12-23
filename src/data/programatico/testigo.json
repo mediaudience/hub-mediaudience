@@ -108,6 +108,15 @@
     "cliente": "EC_La Destilería"
   },
   {
+    "campana": "EC_Ferrisariato_CampañaNavidad_Fase1_Diciembre2026",
+    "anunciante": "EC_Ferrisariato",
+    "motivo": "Diciembre_CampañaNavidad_Fase1_DataExtra",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "link": "https://docs.google.com/spreadsheets/d/1zPLLflzxxC30pS5-2nFV8trYKhBEY4y98KyWk4LKUw4/edit?gid=1479943718#gid=1479943718",
+    "cliente": "EC_La Destilería"
+  },
+  {
     "campana": "EC_AlimentosReal_Congelados_03Octubre2026",
     "anunciante": "EC_AlimentosReal",
     "motivo": "Octubre_Congelados",

@@ -11818,21 +11818,59 @@
     "pais": "Ecuador"
   },
   {
-    "anunciante": "Dsiney Plus",
-    "campana": "Hechizo Noviembre",
+    "anunciante": "Disney Plus",
+    "campana": "Hechizo Pre-estreno Noviembre",
     "ejecutivo": "Diego León",
     "formato": "Rich Media",
     "tipoVenta": "CPV",
     "fechaInicio": "2026-11-20",
     "fechaFin": "2026-11-25",
     "objetivo": 32609,
-    "consumo": 8072,
-    "porcentajeConsumo": 24.75,
-    "reporte": "No enviado",
+    "consumo": 36865,
+    "porcentajeConsumo": 113.05,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "4.907",
+      "100%": "",
       "20%": "",
       "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Días Pacificard Display Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-25",
+    "fechaFin": "2026-11-26",
+    "objetivo": 276923,
+    "consumo": 277143,
+    "porcentajeConsumo": 100.08,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "-220",
+      "20%": "",
+      "diario": "138.462"
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Días Pacificard Box Cubo Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-26",
+    "fechaFin": "2026-11-26",
+    "objetivo": 25556,
+    "consumo": 25704,
+    "porcentajeConsumo": 100.58,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "-148",
+      "20%": "",
+      "diario": "12.778"
     },
     "pais": "Ecuador"
   },
@@ -11845,9 +11883,9 @@
     "fechaInicio": "2026-11-17",
     "fechaFin": "2026-11-27",
     "objetivo": 2800000,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
+    "consumo": 2923907,
+    "porcentajeConsumo": 104.43,
+    "reporte": "Enviado",
     "extras": {
       "100%": "",
       "20%": "11-WORTISE_RICHMEDIA_ECUADOR_MA_GELLIBERTEC_CYNTHIA GELLIBERTEC_19Noviembre2026.xlsx",
@@ -11864,11 +11902,49 @@
     "fechaInicio": "2026-11-17",
     "fechaFin": "2026-11-27",
     "objetivo": 10000,
-    "consumo": 3488,
-    "porcentajeConsumo": 34.88,
-    "reporte": "No enviado",
+    "consumo": 10089,
+    "porcentajeConsumo": 100.89,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "1.302",
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Moda RM",
+    "campana": "Ultra Black 2 Push Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "Push Display Premium",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-11-27",
+    "fechaFin": "2026-11-28",
+    "objetivo": 882,
+    "consumo": 928,
+    "porcentajeConsumo": 105.17,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "11-WORTISE_RICHMEDIA_ECUADOR_MA_MODA RM_ULTRA BLACK 2_27Noviembre2026.xlsx",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Moda RM",
+    "campana": "Ultra Black 2 Video Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPV",
+    "fechaInicio": "2026-11-25",
+    "fechaFin": "2026-11-29",
+    "objetivo": 38094,
+    "consumo": 38183,
+    "porcentajeConsumo": 100.23,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
       "20%": "",
       "diario": ""
     },
@@ -11883,11 +11959,11 @@
     "fechaInicio": "2026-10-29",
     "fechaFin": "2026-11-30",
     "objetivo": 1986237,
-    "consumo": 1499255,
-    "porcentajeConsumo": 75.48,
-    "reporte": "No enviado",
+    "consumo": 1987337,
+    "porcentajeConsumo": 100.06,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "60.873",
+      "100%": "",
       "20%": "",
       "diario": ""
     },
@@ -11902,11 +11978,11 @@
     "fechaInicio": "2026-10-29",
     "fechaFin": "2026-11-30",
     "objetivo": 2979353,
-    "consumo": 2254000,
-    "porcentajeConsumo": 75.65,
-    "reporte": "No enviado",
+    "consumo": 2980275,
+    "porcentajeConsumo": 100.03,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "90.669",
+      "100%": "",
       "20%": "",
       "diario": ""
     },
@@ -11921,11 +11997,11 @@
     "fechaInicio": "2026-11-01",
     "fechaFin": "2026-11-30",
     "objetivo": 339137,
-    "consumo": 279428,
-    "porcentajeConsumo": 82.39,
-    "reporte": "No enviado",
+    "consumo": 339974,
+    "porcentajeConsumo": 100.25,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "8.530",
+      "100%": "",
       "20%": "",
       "diario": ""
     },
@@ -11940,9 +12016,9 @@
     "fechaInicio": "2026-11-01",
     "fechaFin": "2026-11-30",
     "objetivo": 5196,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
+    "consumo": 5288,
+    "porcentajeConsumo": 101.77,
+    "reporte": "Enviado",
     "extras": {
       "100%": "",
       "20%": "11-WORTISE_RICHMEDIA_ECUADOR_MA_ALIMENTOS REAL_ATÚN REAL_01Noviembre2026.xlsx",
@@ -11959,11 +12035,11 @@
     "fechaInicio": "2026-11-01",
     "fechaFin": "2026-11-30",
     "objetivo": 429891,
-    "consumo": 314153,
-    "porcentajeConsumo": 73.08,
-    "reporte": "No enviado",
+    "consumo": 430929,
+    "porcentajeConsumo": 100.24,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "11.574",
+      "100%": "",
       "20%": "consume desde el 07",
       "diario": ""
     },
@@ -11971,18 +12047,18 @@
   },
   {
     "anunciante": "Banco del Pacífico",
-    "campana": "Navidad Noviembre",
+    "campana": "Institucional Navidad Noviembre",
     "ejecutivo": "Omar Rosillo",
     "formato": "Rich Media",
     "tipoVenta": "CPM",
     "fechaInicio": "2026-11-01",
     "fechaFin": "2026-11-30",
     "objetivo": 242308,
-    "consumo": 31977,
-    "porcentajeConsumo": 13.2,
-    "reporte": "No enviado",
+    "consumo": 243159,
+    "porcentajeConsumo": 100.35,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "8.077",
+      "100%": "",
       "20%": "48.462",
       "diario": "1.615"
     },
@@ -11990,18 +12066,18 @@
   },
   {
     "anunciante": "Banco del Pacífico",
-    "campana": "Diferidos Noviembre",
+    "campana": "Institucional Diferidos Noviembre",
     "ejecutivo": "Omar Rosillo",
     "formato": "Rich Media",
     "tipoVenta": "CPM",
     "fechaInicio": "2026-11-01",
     "fechaFin": "2026-11-30",
     "objetivo": 53846,
-    "consumo": 24046,
-    "porcentajeConsumo": 44.66,
-    "reporte": "No enviado",
+    "consumo": 54997,
+    "porcentajeConsumo": 102.14,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "1.795",
+      "100%": "",
       "20%": "10.769",
       "diario": "359"
     },
@@ -12009,18 +12085,18 @@
   },
   {
     "anunciante": "Banco del Pacífico",
-    "campana": "El Ahorrón Noviembre",
+    "campana": "Institucional El Ahorrón Noviembre",
     "ejecutivo": "Omar Rosillo",
     "formato": "Rich Media",
     "tipoVenta": "CPM",
     "fechaInicio": "2026-11-05",
     "fechaFin": "2026-11-30",
     "objetivo": 80769,
-    "consumo": 18754,
-    "porcentajeConsumo": 23.22,
-    "reporte": "No enviado",
+    "consumo": 81437,
+    "porcentajeConsumo": 100.83,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "3.107",
+      "100%": "",
       "20%": "16.154",
       "diario": "621"
     },
@@ -12028,18 +12104,18 @@
   },
   {
     "anunciante": "Banco del Pacífico",
-    "campana": "Lo Estamos Logrando Noviembre",
+    "campana": "Institucional Lo Estamos Logrando Noviembre",
     "ejecutivo": "Omar Rosillo",
     "formato": "Rich Media",
     "tipoVenta": "CPM",
     "fechaInicio": "2026-11-07",
     "fechaFin": "2026-11-30",
     "objetivo": 26923,
-    "consumo": 9508,
-    "porcentajeConsumo": 35.32,
-    "reporte": "No enviado",
+    "consumo": 27864,
+    "porcentajeConsumo": 103.49,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "1.122",
+      "100%": "",
       "20%": "5.385",
       "diario": "224"
     },
@@ -12047,18 +12123,18 @@
   },
   {
     "anunciante": "Banco del Pacífico",
-    "campana": "Adquisión de Tarjetas Noviembre",
+    "campana": "Institucional Adquisión de Tarjetas Noviembre",
     "ejecutivo": "Omar Rosillo",
     "formato": "Rich Media",
     "tipoVenta": "CPM",
-    "fechaInicio": "2026-11-13",
+    "fechaInicio": "2026-11-19",
     "fechaFin": "2026-11-30",
     "objetivo": 53846,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
+    "consumo": 54557,
+    "porcentajeConsumo": 101.32,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "2.244",
+      "100%": "",
       "20%": "359",
       "diario": "3.590"
     },
@@ -12066,18 +12142,18 @@
   },
   {
     "anunciante": "Banco del Pacífico",
-    "campana": "Levántate mi Pyme Noviembre",
+    "campana": "Institucional Levántate mi Pyme Noviembre",
     "ejecutivo": "Omar Rosillo",
     "formato": "Rich Media",
     "tipoVenta": "CPM",
     "fechaInicio": "2026-11-13",
     "fechaFin": "2026-11-30",
     "objetivo": 26923,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
+    "consumo": 27610,
+    "porcentajeConsumo": 102.55,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "1.496",
+      "100%": "",
       "20%": "5.385",
       "diario": "299"
     },
@@ -12085,7 +12161,7 @@
   },
   {
     "anunciante": "Bet593",
-    "campana": "Juegos Online Noviembre",
+    "campana": "Juegos Online Bet593 Rich Media Noviembre",
     "ejecutivo": "Diego León",
     "formato": "Rich Media",
     "tipoVenta": "CPM",
@@ -12094,7 +12170,7 @@
     "objetivo": 525000,
     "consumo": 346764,
     "porcentajeConsumo": 66.05,
-    "reporte": "No enviado",
+    "reporte": "Enviado",
     "extras": {
       "100%": "22.280",
       "20%": "",
@@ -12111,11 +12187,11 @@
     "fechaInicio": "2026-11-06",
     "fechaFin": "2026-11-30",
     "objetivo": 214286,
-    "consumo": 125277,
-    "porcentajeConsumo": 58.46,
-    "reporte": "No enviado",
+    "consumo": 214516,
+    "porcentajeConsumo": 100.11,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "8.901",
+      "100%": "",
       "20%": "11-ADOPS_RICHMEDIA_ECUADOR_MA_LOTERÍANACIONAL_LOTERÍA NAVIDAD 42 Y 20 SEG_05NOVIEMBRE026.xlsx",
       "diario": ""
     },
@@ -12130,69 +12206,12 @@
     "fechaInicio": "2026-11-06",
     "fechaFin": "2026-11-30",
     "objetivo": 114286,
-    "consumo": 56381,
-    "porcentajeConsumo": 49.33,
-    "reporte": "No enviado",
+    "consumo": 118256,
+    "porcentajeConsumo": 103.47,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "5.790",
+      "100%": "",
       "20%": "11-ADOPS_RICHMEDIA_ECUADOR_MA_LOTERÍANACIONAL_LOTERÍA NAVIDAD 42 Y 20 SEG_05NOVIEMBRE026.xlsx",
-      "diario": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "anunciante": "Lotería Nacional",
-    "campana": "Lotería Navidad 20\" Noviembre",
-    "ejecutivo": "Diego León",
-    "formato": "Rich Media",
-    "tipoVenta": "CPM",
-    "fechaInicio": "2026-11-11",
-    "fechaFin": "2026-11-30",
-    "objetivo": 214286,
-    "consumo": 104363,
-    "porcentajeConsumo": 48.7,
-    "reporte": "No enviado",
-    "extras": {
-      "100%": "10.992",
-      "20%": "11-ADOPS_RICHMEDIA_ECUADOR_MA_LOTERÍANACIONAL_LOTERÍA NAVIDAD_VIDEO ADS_ RETARGETING_11NOVIEMBRE026.xlsx",
-      "diario": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "anunciante": "Lotería Nacional",
-    "campana": "Lotería Navidad Retargeting Noviembre",
-    "ejecutivo": "Diego León",
-    "formato": "Rich Media",
-    "tipoVenta": "CPM",
-    "fechaInicio": "2026-11-11",
-    "fechaFin": "2026-11-30",
-    "objetivo": 71429,
-    "consumo": 31692,
-    "porcentajeConsumo": 44.37,
-    "reporte": "No enviado",
-    "extras": {
-      "100%": "3.974",
-      "20%": "11-ADOPS_RICHMEDIA_ECUADOR_MA_LOTERÍANACIONAL_LOTERÍA NAVIDAD_VIDEO ADS_ RETARGETING_11NOVIEMBRE026.xlsx",
-      "diario": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "anunciante": "Alimentos los Andes",
-    "campana": "Caldo Alcance Noviembre",
-    "ejecutivo": "Diego León",
-    "formato": "In-Feed",
-    "tipoVenta": "CPM",
-    "fechaInicio": "2026-11-06",
-    "fechaFin": "2026-11-30",
-    "objetivo": 1212120,
-    "consumo": 697006,
-    "porcentajeConsumo": 57.5,
-    "reporte": "No enviado",
-    "extras": {
-      "100%": "57.235",
-      "20%": "",
       "diario": ""
     },
     "pais": "Ecuador"
@@ -12217,6 +12236,63 @@
     "pais": "Ecuador"
   },
   {
+    "anunciante": "Lotería Nacional",
+    "campana": "Lotería Navidad 20\" Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-11",
+    "fechaFin": "2026-11-30",
+    "objetivo": 214286,
+    "consumo": 215032,
+    "porcentajeConsumo": 100.35,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "11-ADOPS_RICHMEDIA_ECUADOR_MA_LOTERÍANACIONAL_LOTERÍA NAVIDAD_VIDEO ADS_ RETARGETING_11NOVIEMBRE026.xlsx",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Lotería Nacional",
+    "campana": "Lotería Navidad Retargeting Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-11",
+    "fechaFin": "2026-11-30",
+    "objetivo": 71429,
+    "consumo": 71429,
+    "porcentajeConsumo": 100,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "11-ADOPS_RICHMEDIA_ECUADOR_MA_LOTERÍANACIONAL_LOTERÍA NAVIDAD_VIDEO ADS_ RETARGETING_11NOVIEMBRE026.xlsx",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Alimentos los Andes",
+    "campana": "Caldo Alcance Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "In-Feed",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-06",
+    "fechaFin": "2026-11-30",
+    "objetivo": 1212120,
+    "consumo": 1212676,
+    "porcentajeConsumo": 100.05,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
     "anunciante": "Panteón Metropolitano",
     "campana": "Panteón Bosque de la Vida Noviembre",
     "ejecutivo": "Diego León",
@@ -12225,13 +12301,32 @@
     "fechaInicio": "2026-11-07",
     "fechaFin": "2026-11-30",
     "objetivo": 53979,
-    "consumo": 31143,
-    "porcentajeConsumo": 57.69,
-    "reporte": "No enviado",
+    "consumo": 54703,
+    "porcentajeConsumo": 101.34,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "2.284",
+      "100%": "",
       "20%": "",
       "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Institucional Black Friday Noviembre",
+    "ejecutivo": "Omar Rosillo",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-19",
+    "fechaFin": "2026-11-30",
+    "objetivo": 53846,
+    "consumo": 54072,
+    "porcentajeConsumo": 100.42,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "5.385",
+      "diario": "299"
     },
     "pais": "Ecuador"
   },
@@ -12244,11 +12339,11 @@
     "fechaInicio": "2026-11-11",
     "fechaFin": "2026-11-30",
     "objetivo": 2353,
-    "consumo": 804,
-    "porcentajeConsumo": 34.17,
-    "reporte": "No enviado",
+    "consumo": 2380,
+    "porcentajeConsumo": 101.15,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "111",
+      "100%": "",
       "20%": "11-WORTISE_PUSH VIDEO_ECUADOR_MA_BDP_PACIFICARD_10Noviembre2026.xlsx",
       "diario": "500 por wortise"
     },
@@ -12263,30 +12358,11 @@
     "fechaInicio": "2026-11-10",
     "fechaFin": "2026-11-30",
     "objetivo": 227273,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
+    "consumo": 228792,
+    "porcentajeConsumo": 100.67,
+    "reporte": "Enviado",
     "extras": {
       "100%": "",
-      "20%": "",
-      "diario": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "anunciante": "Netlife Business",
-    "campana": "Creador Digital Noviembre",
-    "ejecutivo": "Diego León",
-    "formato": "Rich Media",
-    "tipoVenta": "CPM",
-    "fechaInicio": "2026-11-12",
-    "fechaFin": "2026-11-30",
-    "objetivo": 240000,
-    "consumo": 102990,
-    "porcentajeConsumo": 42.91,
-    "reporte": "No enviado",
-    "extras": {
-      "100%": "13.701",
       "20%": "",
       "diario": ""
     },
@@ -12301,11 +12377,11 @@
     "fechaInicio": "2026-11-19",
     "fechaFin": "2026-11-30",
     "objetivo": 200000,
-    "consumo": 44936,
-    "porcentajeConsumo": 22.47,
-    "reporte": "No enviado",
+    "consumo": 203583,
+    "porcentajeConsumo": 101.79,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "15.506",
+      "100%": "",
       "20%": "",
       "diario": ""
     },
@@ -12320,31 +12396,12 @@
     "fechaInicio": "2026-11-19",
     "fechaFin": "2026-11-30",
     "objetivo": 5100,
-    "consumo": 1716,
-    "porcentajeConsumo": 33.65,
-    "reporte": "No enviado",
+    "consumo": 6652,
+    "porcentajeConsumo": 130.43,
+    "reporte": "Enviado",
     "extras": {
-      "100%": "376",
+      "100%": "",
       "20%": "",
-      "diario": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "anunciante": "Kia",
-    "campana": "Tasman Noviembre",
-    "ejecutivo": "Diego León",
-    "formato": "Push Premium Video",
-    "tipoVenta": "CPC",
-    "fechaInicio": "2026-11-19",
-    "fechaFin": "2026-11-30",
-    "objetivo": 1333,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
-    "extras": {
-      "100%": "133,3",
-      "20%": "11-WORTISE_RICHMEDIA_ECUADOR_MA_KIA_TASMAN_19Noviembre2026.xlsx",
       "diario": ""
     },
     "pais": "Ecuador"
@@ -12358,9 +12415,9 @@
     "fechaInicio": "2026-11-20",
     "fechaFin": "2026-11-30",
     "objetivo": 295385,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
+    "consumo": 300424,
+    "porcentajeConsumo": 101.71,
+    "reporte": "Enviado",
     "extras": {
       "100%": "",
       "20%": "Salva y Mediasmart",
@@ -12369,40 +12426,21 @@
     "pais": "Ecuador"
   },
   {
-    "anunciante": "Banco del Pacífico",
-    "campana": "Black Friday Flip Up Centro Comercial Noviembre",
+    "anunciante": "Kia",
+    "campana": "Tasman Noviembre",
     "ejecutivo": "Diego León",
-    "formato": "Rich Media",
-    "tipoVenta": "CPM",
-    "fechaInicio": "2026-11-20",
+    "formato": "Push Premium Video",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-11-19",
     "fechaFin": "2026-11-30",
-    "objetivo": 50526,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
+    "objetivo": 1765,
+    "consumo": 1821,
+    "porcentajeConsumo": 103.19,
+    "reporte": "Enviado",
     "extras": {
       "100%": "",
-      "20%": "Wortise",
-      "diario": "25.263"
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "anunciante": "Banco del Pacífico",
-    "campana": "Black Friday Display Ciudad Noviembre",
-    "ejecutivo": "Diego León",
-    "formato": "Display Programático",
-    "tipoVenta": "CPM",
-    "fechaInicio": "2026-11-20",
-    "fechaFin": "2026-11-30",
-    "objetivo": 344615,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
-    "extras": {
-      "100%": "",
-      "20%": "Mediasmart",
-      "diario": "172.308"
+      "20%": "11-WORTISE_RICHMEDIA_ECUADOR_MA_KIA_TASMAN_19Noviembre2026.xlsx",
+      "diario": ""
     },
     "pais": "Ecuador"
   },
@@ -12427,20 +12465,58 @@
   },
   {
     "anunciante": "Banco del Pacífico",
+    "campana": "Black Friday Flip Up Centro Comercial Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-20",
+    "fechaFin": "2026-11-30",
+    "objetivo": 50526,
+    "consumo": 50630,
+    "porcentajeConsumo": 100.21,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "Wortise",
+      "diario": "25.263"
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Black Friday Display Ciudad Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-20",
+    "fechaFin": "2026-11-30",
+    "objetivo": 344615,
+    "consumo": 345036,
+    "porcentajeConsumo": 100.12,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "Mediasmart",
+      "diario": "172.308"
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
     "campana": "Black Friday Cubo Ciudad Noviembre",
     "ejecutivo": "Diego León",
     "formato": "Rich Media",
     "tipoVenta": "CPM",
     "fechaInicio": "2026-11-20",
     "fechaFin": "2026-11-30",
-    "objetivo": 24615,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
+    "objetivo": 35556,
+    "consumo": 36606,
+    "porcentajeConsumo": 102.95,
+    "reporte": "Enviado",
     "extras": {
       "100%": "",
       "20%": "Salva y Mediasmart",
-      "diario": "12.308"
+      "diario": "17.778"
     },
     "pais": "Ecuador"
   },
@@ -12453,13 +12529,165 @@
     "fechaInicio": "2026-11-20",
     "fechaFin": "2026-11-30",
     "objetivo": 58182,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
+    "consumo": 61652,
+    "porcentajeConsumo": 105.96,
+    "reporte": "Enviado",
     "extras": {
       "100%": "",
       "20%": "Salva y Mediasmart",
       "diario": "29.091"
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Oriental",
+    "campana": "Educar: Llegó Wokies Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "YouTube",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-23",
+    "fechaFin": "2026-11-30",
+    "objetivo": 200000,
+    "consumo": 201429,
+    "porcentajeConsumo": 100.71,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Ferrisariato",
+    "campana": "Black Fridays Mantenimiento Noviembre",
+    "ejecutivo": "Rodolfo",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-26",
+    "fechaFin": "2026-11-30",
+    "objetivo": 140351,
+    "consumo": 145249,
+    "porcentajeConsumo": 103.49,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Bet593",
+    "campana": "Juegos Online Bet593 CTV Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "CTV",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-05",
+    "fechaFin": "2026-11-30",
+    "objetivo": 160000,
+    "consumo": 222209,
+    "porcentajeConsumo": 138.88,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Netlife Business",
+    "campana": "Creador Digital Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-12",
+    "fechaFin": "2026-12-01",
+    "objetivo": 250000,
+    "consumo": 250345,
+    "porcentajeConsumo": 100.14,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Disney Plus",
+    "campana": "Hechizo Post-estreno Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-26",
+    "fechaFin": "2026-12-02",
+    "objetivo": 107143,
+    "consumo": 109143,
+    "porcentajeConsumo": 101.87,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "-286",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Lotería Nacional",
+    "campana": "Navidad 2 Noviembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-11-27",
+    "fechaFin": "2026-12-10",
+    "objetivo": 200000,
+    "consumo": 200075,
+    "porcentajeConsumo": 100.04,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Plan Días Pacificard Etapa 1 Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-10",
+    "fechaFin": "2026-12-10",
+    "objetivo": 666667,
+    "consumo": 668030,
+    "porcentajeConsumo": 100.2,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Revista Ranking",
+    "campana": "Revista Ranking Latam Meta Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Meta",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-02",
+    "fechaFin": "2026-12-20",
+    "objetivo": 85000,
+    "consumo": 469092,
+    "porcentajeConsumo": 551.87,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "-384.092",
+      "20%": "",
+      "diario": ""
     },
     "pais": "Ecuador"
   },
@@ -12470,13 +12698,469 @@
     "formato": "In-Feed",
     "tipoVenta": "CPV",
     "fechaInicio": "2026-11-06",
-    "fechaFin": "2026-12-15",
+    "fechaFin": "2026-12-16",
     "objetivo": 36723,
-    "consumo": 15136,
-    "porcentajeConsumo": 41.22,
+    "consumo": 41537,
+    "porcentajeConsumo": 113.11,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Revista Ranking",
+    "campana": "Revista Ranking Zurich Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-10",
+    "fechaFin": "2026-12-20",
+    "objetivo": 100000,
+    "consumo": 100038,
+    "porcentajeConsumo": 100.04,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Revista Ranking",
+    "campana": "Revista Ranking Burneo Diseño Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-10",
+    "fechaFin": "2026-12-20",
+    "objetivo": 100000,
+    "consumo": 100766,
+    "porcentajeConsumo": 100.77,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Revista Ranking",
+    "campana": "Revista Ranking FEMSA Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-10",
+    "fechaFin": "2026-12-20",
+    "objetivo": 100000,
+    "consumo": 100810,
+    "porcentajeConsumo": 100.81,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Revista Ranking",
+    "campana": "Revista Ranking ECUAPRIMA Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-10",
+    "fechaFin": "2026-12-20",
+    "objetivo": 100000,
+    "consumo": 100887,
+    "porcentajeConsumo": 100.89,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Revista Ranking",
+    "campana": "Revista Ranking LATAM Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-15",
+    "fechaFin": "2026-12-20",
+    "objetivo": 150000,
+    "consumo": 150780,
+    "porcentajeConsumo": 100.52,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Revista Ranking",
+    "campana": "Revista Ranking OmniHospital Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-15",
+    "fechaFin": "2026-12-20",
+    "objetivo": 100000,
+    "consumo": 100809,
+    "porcentajeConsumo": 100.81,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Revista Ranking",
+    "campana": "Revista Ranking Netlife Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-17",
+    "fechaFin": "2026-12-20",
+    "objetivo": 100000,
+    "consumo": 100893,
+    "porcentajeConsumo": 100.89,
+    "reporte": "Enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Revista Ranking",
+    "campana": "Revista Ranking Zurich Meta Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Meta",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-02",
+    "fechaFin": "2026-12-20",
+    "objetivo": 60000,
+    "consumo": 56761,
+    "porcentajeConsumo": 94.6,
     "reporte": "No enviado",
     "extras": {
-      "100%": "899",
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Lotería Nacional",
+    "campana": "Lotería Navidad Retargeting Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-15",
+    "fechaFin": "2026-12-23",
+    "objetivo": 135889,
+    "consumo": 90717,
+    "porcentajeConsumo": 66.76,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "15.057",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Lotería Nacional",
+    "campana": "Lotería Navidad 20 segundos Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-15",
+    "fechaFin": "2026-12-23",
+    "objetivo": 214286,
+    "consumo": 142744,
+    "porcentajeConsumo": 66.61,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "23.847",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Ferrisariato",
+    "campana": "Campaña Navidad Fase 1 Diciembre",
+    "ejecutivo": "Rodolfo",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-25",
+    "objetivo": 175439,
+    "consumo": 150267,
+    "porcentajeConsumo": 85.65,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "5.034",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Plan Días Pacificard Etapa 2 Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-26",
+    "objetivo": 666667,
+    "consumo": 0,
+    "porcentajeConsumo": 0,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "37.037",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Plan de Navidad Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Push Programático",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-12-10",
+    "fechaFin": "2026-12-27",
+    "objetivo": 4000,
+    "consumo": 15879,
+    "porcentajeConsumo": 396.98,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Sika",
+    "campana": "Gánale al fenómeno del niño Push Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Push Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 3000,
+    "consumo": 4410,
+    "porcentajeConsumo": 147,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "",
+      "20%": "2180",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Sika",
+    "campana": "Gánale al fenómeno del niño Open Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 150000,
+    "consumo": 121269,
+    "porcentajeConsumo": 80.85,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "2.052",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Sika",
+    "campana": "Gánale al fenómeno del niño App Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 214286,
+    "consumo": 121800,
+    "porcentajeConsumo": 56.84,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "6.606",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Sika",
+    "campana": "Gánale al fenómeno del niño YouTube Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "YouTube",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 461538,
+    "consumo": 208805,
+    "porcentajeConsumo": 45.24,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "18.052",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Sika",
+    "campana": "Gánale al fenómeno del niño TikTok Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "In-Feed",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 150000,
+    "consumo": 132524,
+    "porcentajeConsumo": 88.35,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "1.092",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "JAC",
+    "campana": "JAC Vehículos Comerciales YouTube Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "YouTube",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 320000,
+    "consumo": 171100,
+    "porcentajeConsumo": 53.47,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "10.636",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "JAC",
+    "campana": "JAC Vehículos Comerciales TikTok Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "In-Feed",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 533333,
+    "consumo": 207439,
+    "porcentajeConsumo": 38.89,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "23.278",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "JAC",
+    "campana": "JAC Vehículos Comerciales Programática Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 150376,
+    "consumo": 62859,
+    "porcentajeConsumo": 41.8,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "6.251",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "JAC",
+    "campana": "JAC Vehículos Comerciales Consideración YouTube Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "YouTube",
+    "tipoVenta": "CPV",
+    "fechaInicio": "2026-12-14",
+    "fechaFin": "2026-12-31",
+    "objetivo": 13333,
+    "consumo": 7594,
+    "porcentajeConsumo": 56.96,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "410",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "JAC",
+    "campana": "JAC Vehículos Comerciales Consideración VideoAds Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-14",
+    "fechaFin": "2026-12-31",
+    "objetivo": 106667,
+    "consumo": 18157,
+    "porcentajeConsumo": 17.02,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "6.322",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "La Ñaña",
+    "campana": "Restaurante NY Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Meta",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 208333,
+    "consumo": 11864,
+    "porcentajeConsumo": 5.69,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "12.279",
       "20%": "",
       "diario": ""
     },
@@ -12484,18 +13168,474 @@
   },
   {
     "anunciante": "Oriental",
-    "campana": "Educar: Llegó Wokies Noviembre",
+    "campana": "Educar: Llegó Wokies Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "YouTube",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 320000,
+    "consumo": 171138,
+    "porcentajeConsumo": 53.48,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "13.533",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Oriental",
+    "campana": "Impactar: Llegó Wokies Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "YouTube",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 320000,
+    "consumo": 215270,
+    "porcentajeConsumo": 67.27,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "9.521",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Golden Bear",
+    "campana": "Expedición Superior Vistas Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "In-Feed",
+    "tipoVenta": "CPV",
+    "fechaInicio": "2026-12-02",
+    "fechaFin": "2026-12-31",
+    "objetivo": 9917,
+    "consumo": 10894,
+    "porcentajeConsumo": 109.86,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Goa Botánica",
+    "campana": "Cudiado Capilar TikTok Diciembre",
     "ejecutivo": "Diego León",
     "formato": "In-Feed",
     "tipoVenta": "CPM",
-    "fechaInicio": "2026-11-23",
-    "fechaFin": "2026-11-30",
-    "objetivo": 200000,
+    "fechaInicio": "2026-12-03",
+    "fechaFin": "2026-12-31",
+    "objetivo": 1200000,
+    "consumo": 646458,
+    "porcentajeConsumo": 53.87,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "39.539",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Goa Botánica",
+    "campana": "Cudiado Capilar Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "YouTube",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-03",
+    "fechaFin": "2026-12-31",
+    "objetivo": 480000,
+    "consumo": 208878,
+    "porcentajeConsumo": 43.52,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "19.366",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Institucional Levántate mi Pyme Diciembre",
+    "ejecutivo": "Omar Rosillo",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-02",
+    "fechaFin": "2026-12-31",
+    "objetivo": 118462,
+    "consumo": 10622,
+    "porcentajeConsumo": 8.97,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "4.148",
+      "20%": "790",
+      "diario": "7.897"
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Institucional Lo Estamos Logrando Diciembre",
+    "ejecutivo": "Omar Rosillo",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-02",
+    "fechaFin": "2026-12-31",
+    "objetivo": 26923,
+    "consumo": 13987,
+    "porcentajeConsumo": 51.95,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "498",
+      "20%": "179",
+      "diario": "1.795"
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Institucional El Ahorrón Diciembre",
+    "ejecutivo": "Omar Rosillo",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-02",
+    "fechaFin": "2026-12-31",
+    "objetivo": 53846,
+    "consumo": 4940,
+    "porcentajeConsumo": 9.17,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "1.881",
+      "20%": "359",
+      "diario": "3.590"
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Institucional Navidad Pacificard Diciembre",
+    "ejecutivo": "Omar Rosillo",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-02",
+    "fechaFin": "2026-12-31",
+    "objetivo": 269231,
+    "consumo": 18706,
+    "porcentajeConsumo": 6.95,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "9.636",
+      "20%": "1.795",
+      "diario": "17.949"
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Institucional Adquisición de Tarjetas Diciembre",
+    "ejecutivo": "Omar Rosillo",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-02",
+    "fechaFin": "2026-12-31",
+    "objetivo": 0,
+    "consumo": 14288,
+    "porcentajeConsumo": 0,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "",
+      "20%": "0",
+      "diario": "0"
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Institucional Pago Manutención Diciembre",
+    "ejecutivo": "Omar Rosillo",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-02",
+    "fechaFin": "2026-12-31",
+    "objetivo": 53846,
+    "consumo": 21227,
+    "porcentajeConsumo": 39.42,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "1.255",
+      "20%": "359",
+      "diario": "3.590"
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Institucional Diferidos Diciembre",
+    "ejecutivo": "Omar Rosillo",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-02",
+    "fechaFin": "2026-12-31",
+    "objetivo": 16154,
+    "consumo": 14680,
+    "porcentajeConsumo": 90.88,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "57",
+      "20%": "108",
+      "diario": "1.077"
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Bet593",
+    "campana": "Juegos Online Rich Media Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-07",
+    "fechaFin": "2026-12-31",
+    "objetivo": 375000,
+    "consumo": 157621,
+    "porcentajeConsumo": 42.03,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "15.527",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Bet593",
+    "campana": "Juegos Online CTV Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "CTV",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-07",
+    "fechaFin": "2026-12-31",
+    "objetivo": 120000,
     "consumo": 0,
     "porcentajeConsumo": 0,
     "reporte": "No enviado",
     "extras": {
-      "100%": "25.000",
+      "100%": "4.800",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Panteón Metropolitano",
+    "campana": "Bosque de la Vida Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-07",
+    "fechaFin": "2026-12-31",
+    "objetivo": 62077,
+    "consumo": 58145,
+    "porcentajeConsumo": 93.67,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "281",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Tips",
+    "campana": "Tips Navidad",
+    "ejecutivo": "Diego León",
+    "formato": "In-Feed",
+    "tipoVenta": "CPV",
+    "fechaInicio": "2026-12-10",
+    "fechaFin": "2026-12-31",
+    "objetivo": 21648,
+    "consumo": 5736,
+    "porcentajeConsumo": 26.5,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "995",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Lotería Nacional",
+    "campana": "Nueva Imagen Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-13",
+    "fechaFin": "2026-12-31",
+    "objetivo": 133333,
+    "consumo": 29449,
+    "porcentajeConsumo": 22.09,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "7.420",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Golden Bear",
+    "campana": "Video técnico inundación Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "In-Feed",
+    "tipoVenta": "CPV",
+    "fechaInicio": "2026-12-14",
+    "fechaFin": "2026-12-31",
+    "objetivo": 4250,
+    "consumo": 4649,
+    "porcentajeConsumo": 109.39,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "-25",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Solca",
+    "campana": "Adelántate al cáncer de mamas Bonificado",
+    "ejecutivo": "Diego León",
+    "formato": "YouTube",
+    "tipoVenta": "CPV",
+    "fechaInicio": "2026-12-15",
+    "fechaFin": "2027-01-14",
+    "objetivo": 10000,
+    "consumo": 3260,
+    "porcentajeConsumo": 32.6,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "241",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Redes Meta Diciembre",
+    "ejecutivo": "Omar Rosillo",
+    "formato": "Meta",
+    "tipoVenta": "",
+    "fechaInicio": "",
+    "fechaFin": "",
+    "objetivo": 8621,
+    "consumo": 0,
+    "porcentajeConsumo": 0,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Redes TikTok Diciembre",
+    "ejecutivo": "Omar Rosillo",
+    "formato": "In-Feed",
+    "tipoVenta": "CPS",
+    "fechaInicio": "",
+    "fechaFin": "2026-12-31",
+    "objetivo": 8621,
+    "consumo": 0,
+    "porcentajeConsumo": 0,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Días Pacificard Display Mall del Sol Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "",
+    "fechaFin": "",
+    "objetivo": 178571,
+    "consumo": 0,
+    "porcentajeConsumo": 0,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Días Pacificard Rich Media Mall del Sol Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "",
+    "fechaFin": "",
+    "objetivo": 65789,
+    "consumo": 0,
+    "porcentajeConsumo": 0,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Días Pacificard Dispaly Alhambra Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-19",
+    "fechaFin": "2026-12-20",
+    "objetivo": 71429,
+    "consumo": 0,
+    "porcentajeConsumo": 0,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "",
+      "20%": "",
+      "diario": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "anunciante": "Banco del Pacífico",
+    "campana": "Días Pacificard Rich Media Alhambra Diciembre",
+    "ejecutivo": "Diego León",
+    "formato": "Rich Media",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-19",
+    "fechaFin": "2026-12-20",
+    "objetivo": 26316,
+    "consumo": 0,
+    "porcentajeConsumo": 0,
+    "reporte": "No enviado",
+    "extras": {
+      "100%": "",
       "20%": "",
       "diario": ""
     },
@@ -13707,31 +14847,31 @@
     "fechaInicio": "2026-11-13",
     "fechaFin": "2026-11-22",
     "objetivo": 3261,
-    "consumo": 975,
-    "porcentajeConsumo": 29.9,
-    "reporte": "No enviado",
+    "consumo": 3286,
+    "porcentajeConsumo": 100.77,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "327",
+      "Consumo Diario": "-4",
       "Órdenes Internas": "326"
     },
     "pais": "Perú"
   },
   {
-    "anunciante": "Ministerio de Agricultura",
-    "campana": "Perú Responsable Noviembre",
+    "anunciante": "MIDAGRI",
+    "campana": "FEN 2026 - 2027 Etapa 1 Noviembre",
     "ejecutivo": "Danny Miller",
     "formato": "Meta",
     "tipoVenta": "CPV",
     "fechaInicio": "2026-11-10",
     "fechaFin": "2026-11-23",
     "objetivo": 240000,
-    "consumo": 219391,
-    "porcentajeConsumo": 91.41,
-    "reporte": "No enviado",
+    "consumo": 263370,
+    "porcentajeConsumo": 109.74,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "6.870",
+      "Consumo Diario": "",
       "Órdenes Internas": ""
     },
     "pais": "Perú"
@@ -13745,9 +14885,9 @@
     "fechaInicio": "2026-09-07",
     "fechaFin": "2026-11-30",
     "objetivo": 5557,
-    "consumo": 4388,
-    "porcentajeConsumo": 78.96,
-    "reporte": "No enviado",
+    "consumo": 5560,
+    "porcentajeConsumo": 100.05,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
       "Consumo Diario": "",
@@ -13764,12 +14904,12 @@
     "fechaInicio": "2026-10-06",
     "fechaFin": "2026-11-30",
     "objetivo": 2000,
-    "consumo": 1505,
-    "porcentajeConsumo": 75.25,
-    "reporte": "No enviado",
+    "consumo": 2040,
+    "porcentajeConsumo": 102,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "35",
+      "Consumo Diario": "",
       "Órdenes Internas": "BONIFICADO"
     },
     "pais": "Perú"
@@ -13781,14 +14921,14 @@
     "formato": "CTV",
     "tipoVenta": "CPV",
     "fechaInicio": "2026-10-01",
-    "fechaFin": "2026-11-30",
-    "objetivo": 403843,
-    "consumo": 222148,
-    "porcentajeConsumo": 55.01,
+    "fechaFin": "2026-11-16",
+    "objetivo": 274737,
+    "consumo": 274737,
+    "porcentajeConsumo": 100,
     "reporte": "No enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "Pausado el 16",
+      "Consumo Diario": "",
       "Órdenes Internas": ""
     },
     "pais": "Perú"
@@ -13802,12 +14942,12 @@
     "fechaInicio": "2026-11-16",
     "fechaFin": "2026-11-30",
     "objetivo": 1500,
-    "consumo": 331,
-    "porcentajeConsumo": 22.07,
-    "reporte": "No enviado",
+    "consumo": 1537,
+    "porcentajeConsumo": 102.47,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "97",
+      "Consumo Diario": "-3",
       "Órdenes Internas": ""
     },
     "pais": "Perú"
@@ -13821,13 +14961,13 @@
     "fechaInicio": "2026-11-16",
     "fechaFin": "2026-11-30",
     "objetivo": 1267500,
-    "consumo": 741330,
-    "porcentajeConsumo": 58.49,
-    "reporte": "No enviado",
+    "consumo": 1355642,
+    "porcentajeConsumo": 106.95,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "65.771",
-      "Órdenes Internas": ""
+      "Consumo Diario": "",
+      "Órdenes Internas": "48500 diarios"
     },
     "pais": "Perú"
   },
@@ -13840,12 +14980,50 @@
     "fechaInicio": "2026-11-16",
     "fechaFin": "2026-11-30",
     "objetivo": 5000,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
+    "consumo": 5010,
+    "porcentajeConsumo": 100.2,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "333",
+      "Consumo Diario": "-1",
+      "Órdenes Internas": "11-PUSH WORTISE_PERU_MA_TE APUESTO_ CASINO ONLINE_NOVIEMBRE2026.xlsx"
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "KFC",
+    "campana": "Descarga la APP Noviembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Push Display Premium",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-11-17",
+    "fechaFin": "2026-11-30",
+    "objetivo": 2564,
+    "consumo": 2595,
+    "porcentajeConsumo": 101.21,
+    "reporte": "Enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "",
+      "Órdenes Internas": "11-PUSH WORTISE_PERU_MA_TE APUESTO_ CASINO ONLINE_NOVIEMBRE2026.xlsx"
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "Starbucks",
+    "campana": "Holiday Noviembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Push Display Premium",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-11-19",
+    "fechaFin": "2026-11-30",
+    "objetivo": 1923,
+    "consumo": 1929,
+    "porcentajeConsumo": 100.31,
+    "reporte": "Enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "0",
       "Órdenes Internas": "11-PUSH WORTISE_PERU_MA_TE APUESTO_ CASINO ONLINE_NOVIEMBRE2026.xlsx"
     },
     "pais": "Perú"
@@ -13859,12 +15037,12 @@
     "fechaInicio": "2026-11-07",
     "fechaFin": "2026-12-04",
     "objetivo": 3143,
-    "consumo": 1105,
-    "porcentajeConsumo": 35.15,
-    "reporte": "No enviado",
+    "consumo": 3164,
+    "porcentajeConsumo": 100.65,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "113",
+      "Consumo Diario": "-1",
       "Órdenes Internas": "784"
     },
     "pais": "Perú"
@@ -13878,51 +15056,165 @@
     "fechaInicio": "2026-11-07",
     "fechaFin": "2026-12-04",
     "objetivo": 1693,
-    "consumo": 619,
-    "porcentajeConsumo": 36.57,
-    "reporte": "No enviado",
+    "consumo": 1702,
+    "porcentajeConsumo": 100.55,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "60",
+      "Consumo Diario": "-1",
       "Órdenes Internas": "420"
     },
     "pais": "Perú"
   },
   {
-    "anunciante": "KFC",
-    "campana": "Descarga la APP Noviembre",
+    "anunciante": "Promperú",
+    "campana": "Mantenimiento de la acción táctica maraca país Noviembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Push Premium Video",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-11-25",
+    "fechaFin": "2026-12-06",
+    "objetivo": 3663,
+    "consumo": 3682,
+    "porcentajeConsumo": 100.53,
+    "reporte": "Enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "",
+      "Órdenes Internas": "420"
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "MIDAGRI",
+    "campana": "FEN 2026 - 2027 Etapa 2 Noviembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Meta",
+    "tipoVenta": "CPV",
+    "fechaInicio": "2026-11-25",
+    "fechaFin": "2026-12-08",
+    "objetivo": 320000,
+    "consumo": 320306,
+    "porcentajeConsumo": 100.1,
+    "reporte": "Enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "",
+      "Órdenes Internas": ""
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "Interbank",
+    "campana": "Campaña ADN Interbank",
     "ejecutivo": "Danny Miller",
     "formato": "Push Display Premium",
     "tipoVenta": "CPC",
-    "fechaInicio": "2026-11-17",
-    "fechaFin": "2026-11-30",
-    "objetivo": 2564,
-    "consumo": 228,
-    "porcentajeConsumo": 8.89,
+    "fechaInicio": "2026-11-26",
+    "fechaFin": "2026-12-13",
+    "objetivo": 7143,
+    "consumo": 6435,
+    "porcentajeConsumo": 90.09,
     "reporte": "No enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "195",
-      "Órdenes Internas": "11-PUSH WORTISE_PERU_MA_TE APUESTO_ CASINO ONLINE_NOVIEMBRE2026.xlsx"
+      "Consumo Diario": "177",
+      "Órdenes Internas": "11-PUSH SIPROCAL_PERU_MA_TE INTERBANK_ADN INTERBANK_26NOVIEMBRE2026.xlsx"
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "Te Apuesto",
+    "campana": "Casino Online Display Diciembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 1000000,
+    "consumo": 782679,
+    "porcentajeConsumo": 78.27,
+    "reporte": "No enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "15.523",
+      "Órdenes Internas": ""
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "Te Apuesto",
+    "campana": "Casino Online Push Display Diciembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Push Display Premium",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 8333,
+    "consumo": 3150,
+    "porcentajeConsumo": 37.8,
+    "reporte": "No enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "288",
+      "Órdenes Internas": "12-WORTISE_RICHMEDIA_PERÚ_MA_TE APUESTO_CASINO ONLINE_04Diciembre2026.xlsx"
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "Te Apuesto",
+    "campana": "Casino Online Push Programático Bonificado Diciembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Push Programático",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 2500,
+    "consumo": 1028,
+    "porcentajeConsumo": 41.12,
+    "reporte": "No enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "82",
+      "Órdenes Internas": ""
     },
     "pais": "Perú"
   },
   {
     "anunciante": "Starbucks",
-    "campana": "Holiday Noviembre",
+    "campana": "Holiday Diciembre",
     "ejecutivo": "Danny Miller",
     "formato": "Push Display Premium",
     "tipoVenta": "CPC",
-    "fechaInicio": "2026-11-19",
-    "fechaFin": "2026-11-30",
-    "objetivo": 1538,
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 3385,
+    "consumo": 1929,
+    "porcentajeConsumo": 56.99,
+    "reporte": "No enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "121",
+      "Órdenes Internas": "11-PUSH WORTISE_PERU_MA_TE APUESTO_ CASINO ONLINE_NOVIEMBRE2026.xlsx"
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "KFC",
+    "campana": "Descarga la APP Diciembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Push Display Premium",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-12-16",
+    "fechaFin": "2026-12-31",
+    "objetivo": 2353,
     "consumo": 0,
     "porcentajeConsumo": 0,
     "reporte": "No enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "128",
-      "Órdenes Internas": "11-PUSH WORTISE_PERU_MA_TE APUESTO_ CASINO ONLINE_NOVIEMBRE2026.xlsx"
+      "Consumo Diario": "147",
+      "Órdenes Internas": ""
     },
     "pais": "Perú"
   },

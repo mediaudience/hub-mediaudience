@@ -1205,31 +1205,31 @@
     "fechaInicio": "2026-11-13",
     "fechaFin": "2026-11-22",
     "objetivo": 3261,
-    "consumo": 975,
-    "porcentajeConsumo": 29.9,
-    "reporte": "No enviado",
+    "consumo": 3286,
+    "porcentajeConsumo": 100.77,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "327",
+      "Consumo Diario": "-4",
       "Órdenes Internas": "326"
     },
     "pais": "Perú"
   },
   {
-    "anunciante": "Ministerio de Agricultura",
-    "campana": "Perú Responsable Noviembre",
+    "anunciante": "MIDAGRI",
+    "campana": "FEN 2026 - 2027 Etapa 1 Noviembre",
     "ejecutivo": "Danny Miller",
     "formato": "Meta",
     "tipoVenta": "CPV",
     "fechaInicio": "2026-11-10",
     "fechaFin": "2026-11-23",
     "objetivo": 240000,
-    "consumo": 219391,
-    "porcentajeConsumo": 91.41,
-    "reporte": "No enviado",
+    "consumo": 263370,
+    "porcentajeConsumo": 109.74,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "6.870",
+      "Consumo Diario": "",
       "Órdenes Internas": ""
     },
     "pais": "Perú"
@@ -1243,9 +1243,9 @@
     "fechaInicio": "2026-09-07",
     "fechaFin": "2026-11-30",
     "objetivo": 5557,
-    "consumo": 4388,
-    "porcentajeConsumo": 78.96,
-    "reporte": "No enviado",
+    "consumo": 5560,
+    "porcentajeConsumo": 100.05,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
       "Consumo Diario": "",
@@ -1262,12 +1262,12 @@
     "fechaInicio": "2026-10-06",
     "fechaFin": "2026-11-30",
     "objetivo": 2000,
-    "consumo": 1505,
-    "porcentajeConsumo": 75.25,
-    "reporte": "No enviado",
+    "consumo": 2040,
+    "porcentajeConsumo": 102,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "35",
+      "Consumo Diario": "",
       "Órdenes Internas": "BONIFICADO"
     },
     "pais": "Perú"
@@ -1279,14 +1279,14 @@
     "formato": "CTV",
     "tipoVenta": "CPV",
     "fechaInicio": "2026-10-01",
-    "fechaFin": "2026-11-30",
-    "objetivo": 403843,
-    "consumo": 222148,
-    "porcentajeConsumo": 55.01,
+    "fechaFin": "2026-11-16",
+    "objetivo": 274737,
+    "consumo": 274737,
+    "porcentajeConsumo": 100,
     "reporte": "No enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "Pausado el 16",
+      "Consumo Diario": "",
       "Órdenes Internas": ""
     },
     "pais": "Perú"
@@ -1300,12 +1300,12 @@
     "fechaInicio": "2026-11-16",
     "fechaFin": "2026-11-30",
     "objetivo": 1500,
-    "consumo": 331,
-    "porcentajeConsumo": 22.07,
-    "reporte": "No enviado",
+    "consumo": 1537,
+    "porcentajeConsumo": 102.47,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "97",
+      "Consumo Diario": "-3",
       "Órdenes Internas": ""
     },
     "pais": "Perú"
@@ -1319,13 +1319,13 @@
     "fechaInicio": "2026-11-16",
     "fechaFin": "2026-11-30",
     "objetivo": 1267500,
-    "consumo": 741330,
-    "porcentajeConsumo": 58.49,
-    "reporte": "No enviado",
+    "consumo": 1355642,
+    "porcentajeConsumo": 106.95,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "65.771",
-      "Órdenes Internas": ""
+      "Consumo Diario": "",
+      "Órdenes Internas": "48500 diarios"
     },
     "pais": "Perú"
   },
@@ -1338,12 +1338,50 @@
     "fechaInicio": "2026-11-16",
     "fechaFin": "2026-11-30",
     "objetivo": 5000,
-    "consumo": 0,
-    "porcentajeConsumo": 0,
-    "reporte": "No enviado",
+    "consumo": 5010,
+    "porcentajeConsumo": 100.2,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "333",
+      "Consumo Diario": "-1",
+      "Órdenes Internas": "11-PUSH WORTISE_PERU_MA_TE APUESTO_ CASINO ONLINE_NOVIEMBRE2026.xlsx"
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "KFC",
+    "campana": "Descarga la APP Noviembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Push Display Premium",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-11-17",
+    "fechaFin": "2026-11-30",
+    "objetivo": 2564,
+    "consumo": 2595,
+    "porcentajeConsumo": 101.21,
+    "reporte": "Enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "",
+      "Órdenes Internas": "11-PUSH WORTISE_PERU_MA_TE APUESTO_ CASINO ONLINE_NOVIEMBRE2026.xlsx"
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "Starbucks",
+    "campana": "Holiday Noviembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Push Display Premium",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-11-19",
+    "fechaFin": "2026-11-30",
+    "objetivo": 1923,
+    "consumo": 1929,
+    "porcentajeConsumo": 100.31,
+    "reporte": "Enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "0",
       "Órdenes Internas": "11-PUSH WORTISE_PERU_MA_TE APUESTO_ CASINO ONLINE_NOVIEMBRE2026.xlsx"
     },
     "pais": "Perú"
@@ -1357,12 +1395,12 @@
     "fechaInicio": "2026-11-07",
     "fechaFin": "2026-12-04",
     "objetivo": 3143,
-    "consumo": 1105,
-    "porcentajeConsumo": 35.15,
-    "reporte": "No enviado",
+    "consumo": 3164,
+    "porcentajeConsumo": 100.65,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "113",
+      "Consumo Diario": "-1",
       "Órdenes Internas": "784"
     },
     "pais": "Perú"
@@ -1376,51 +1414,165 @@
     "fechaInicio": "2026-11-07",
     "fechaFin": "2026-12-04",
     "objetivo": 1693,
-    "consumo": 619,
-    "porcentajeConsumo": 36.57,
-    "reporte": "No enviado",
+    "consumo": 1702,
+    "porcentajeConsumo": 100.55,
+    "reporte": "Enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "60",
+      "Consumo Diario": "-1",
       "Órdenes Internas": "420"
     },
     "pais": "Perú"
   },
   {
-    "anunciante": "KFC",
-    "campana": "Descarga la APP Noviembre",
+    "anunciante": "Promperú",
+    "campana": "Mantenimiento de la acción táctica maraca país Noviembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Push Premium Video",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-11-25",
+    "fechaFin": "2026-12-06",
+    "objetivo": 3663,
+    "consumo": 3682,
+    "porcentajeConsumo": 100.53,
+    "reporte": "Enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "",
+      "Órdenes Internas": "420"
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "MIDAGRI",
+    "campana": "FEN 2026 - 2027 Etapa 2 Noviembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Meta",
+    "tipoVenta": "CPV",
+    "fechaInicio": "2026-11-25",
+    "fechaFin": "2026-12-08",
+    "objetivo": 320000,
+    "consumo": 320306,
+    "porcentajeConsumo": 100.1,
+    "reporte": "Enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "",
+      "Órdenes Internas": ""
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "Interbank",
+    "campana": "Campaña ADN Interbank",
     "ejecutivo": "Danny Miller",
     "formato": "Push Display Premium",
     "tipoVenta": "CPC",
-    "fechaInicio": "2026-11-17",
-    "fechaFin": "2026-11-30",
-    "objetivo": 2564,
-    "consumo": 228,
-    "porcentajeConsumo": 8.89,
+    "fechaInicio": "2026-11-26",
+    "fechaFin": "2026-12-13",
+    "objetivo": 7143,
+    "consumo": 6435,
+    "porcentajeConsumo": 90.09,
     "reporte": "No enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "195",
-      "Órdenes Internas": "11-PUSH WORTISE_PERU_MA_TE APUESTO_ CASINO ONLINE_NOVIEMBRE2026.xlsx"
+      "Consumo Diario": "177",
+      "Órdenes Internas": "11-PUSH SIPROCAL_PERU_MA_TE INTERBANK_ADN INTERBANK_26NOVIEMBRE2026.xlsx"
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "Te Apuesto",
+    "campana": "Casino Online Display Diciembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Display Programático",
+    "tipoVenta": "CPM",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 1000000,
+    "consumo": 782679,
+    "porcentajeConsumo": 78.27,
+    "reporte": "No enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "15.523",
+      "Órdenes Internas": ""
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "Te Apuesto",
+    "campana": "Casino Online Push Display Diciembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Push Display Premium",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 8333,
+    "consumo": 3150,
+    "porcentajeConsumo": 37.8,
+    "reporte": "No enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "288",
+      "Órdenes Internas": "12-WORTISE_RICHMEDIA_PERÚ_MA_TE APUESTO_CASINO ONLINE_04Diciembre2026.xlsx"
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "Te Apuesto",
+    "campana": "Casino Online Push Programático Bonificado Diciembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Push Programático",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 2500,
+    "consumo": 1028,
+    "porcentajeConsumo": 41.12,
+    "reporte": "No enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "82",
+      "Órdenes Internas": ""
     },
     "pais": "Perú"
   },
   {
     "anunciante": "Starbucks",
-    "campana": "Holiday Noviembre",
+    "campana": "Holiday Diciembre",
     "ejecutivo": "Danny Miller",
     "formato": "Push Display Premium",
     "tipoVenta": "CPC",
-    "fechaInicio": "2026-11-19",
-    "fechaFin": "2026-11-30",
-    "objetivo": 1538,
+    "fechaInicio": "2026-12-01",
+    "fechaFin": "2026-12-31",
+    "objetivo": 3385,
+    "consumo": 1929,
+    "porcentajeConsumo": 56.99,
+    "reporte": "No enviado",
+    "extras": {
+      "Venta Costo Interno": "",
+      "Consumo Diario": "121",
+      "Órdenes Internas": "11-PUSH WORTISE_PERU_MA_TE APUESTO_ CASINO ONLINE_NOVIEMBRE2026.xlsx"
+    },
+    "pais": "Perú"
+  },
+  {
+    "anunciante": "KFC",
+    "campana": "Descarga la APP Diciembre",
+    "ejecutivo": "Danny Miller",
+    "formato": "Push Display Premium",
+    "tipoVenta": "CPC",
+    "fechaInicio": "2026-12-16",
+    "fechaFin": "2026-12-31",
+    "objetivo": 2353,
     "consumo": 0,
     "porcentajeConsumo": 0,
     "reporte": "No enviado",
     "extras": {
       "Venta Costo Interno": "",
-      "Consumo Diario": "128",
-      "Órdenes Internas": "11-PUSH WORTISE_PERU_MA_TE APUESTO_ CASINO ONLINE_NOVIEMBRE2026.xlsx"
+      "Consumo Diario": "147",
+      "Órdenes Internas": ""
     },
     "pais": "Perú"
   }

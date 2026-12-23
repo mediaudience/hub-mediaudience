@@ -1212,7 +1212,7 @@
     "cliente": "The GYGABYTE",
     "producto": "Push programatico",
     "estadoFactura": "Facturado",
-    "ordenAgencia": "",
+    "ordenAgencia": "-",
     "pdfOrden": "",
     "pdfFactura": "https://drive.google.com/file/d/1FfgJojMwHmZpIM-XHaXomAS_Z0vW1xV8/view?usp=drive_linkk",
     "consumoNeto": 300,
@@ -1229,7 +1229,7 @@
     "cliente": "1xBET",
     "producto": "Push programatico",
     "estadoFactura": "Facturado",
-    "ordenAgencia": "",
+    "ordenAgencia": "-",
     "pdfOrden": "",
     "pdfFactura": "https://drive.google.com/file/d/16nimgdqqw2mo5-nFHPlfFjooszV0ZM8t/view?usp=drive_link",
     "consumoNeto": 300,
@@ -1821,23 +1821,6 @@
   {
     "mes": "Sept",
     "agencia": "Paradais",
-    "cliente": "Prefectura Los Rios",
-    "producto": "YouTube",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "16527",
-    "pdfOrden": "https://drive.google.com/file/d/1-5U6AstdJjg0Ar8xaI2n1Ngf3Cc0cgHE/view?usp=drive_linkk",
-    "pdfFactura": "",
-    "consumoNeto": 300,
-    "montoFacturado": 0,
-    "montoPendiente": 300,
-    "extras": {
-      "ORDEN INTERNA": "https://docs.google.com/spreadsheets/d/1vhklY-Y-HsHbwCxRZZOiCEiUoAhk5iMg/edit?usp=sharing&ouid=113687490635680422874&rtpof=true&sd=true"
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Sept",
-    "agencia": "Paradais",
     "cliente": "Cris Sal",
     "producto": "YouTube",
     "estadoFactura": "Facturado",
@@ -1849,6 +1832,23 @@
     "montoPendiente": 0,
     "extras": {
       "ORDEN INTERNA": "."
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Sept",
+    "agencia": "Paradais",
+    "cliente": "Prefectura Los Rios",
+    "producto": "YouTube",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "16527",
+    "pdfOrden": "https://drive.google.com/file/d/1BDEKobVMjQ7S6Eo16d6aUVDxCEb-QNuu/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1BT0E1_HlVRdMwQAwTtLfRN1NcMexo8KG/view?usp=drive_link",
+    "consumoNeto": 300,
+    "montoFacturado": 300,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": "https://docs.google.com/spreadsheets/d/1vhklY-Y-HsHbwCxRZZOiCEiUoAhk5iMg/edit?usp=sharing&ouid=113687490635680422874&rtpof=true&sd=true"
     },
     "pais": "Ecuador"
   },
@@ -1866,125 +1866,6 @@
     "montoPendiente": 0,
     "extras": {
       "ORDEN INTERNA": "."
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Oct",
-    "agencia": "La Destilería",
-    "cliente": "Panteón Metropolitano",
-    "producto": "Programatica",
-    "estadoFactura": "Facturado",
-    "ordenAgencia": "OC-2026-10-10",
-    "pdfOrden": "https://drive.google.com/file/d/1jXv3y6CcTLWNaM36NUReRah5kljsILXV/view?usp=drive_link",
-    "pdfFactura": "https://drive.google.com/file/d/1HFcvlp6UoTwDVPPFnQRoO_JAu70dpgSf/view?usp=drive_link",
-    "consumoNeto": 64.96,
-    "montoFacturado": 64.96,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Oct",
-    "agencia": "Mindshare",
-    "cliente": "Lotería Nacional",
-    "producto": "Programatica",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "pendiente",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 2350,
-    "montoFacturado": 0,
-    "montoPendiente": 2350,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Oct",
-    "agencia": "Paradais",
-    "cliente": "Prefectura Los Rios",
-    "producto": "YouTube",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "16900",
-    "pdfOrden": "https://drive.google.com/file/d/1pcuXgFiAjkPWzMDFEeCDWlYVGNzCn-V9/view?usp=drive_link",
-    "pdfFactura": "",
-    "consumoNeto": 300,
-    "montoFacturado": 0,
-    "montoPendiente": 300,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Oct",
-    "agencia": "Paradais",
-    "cliente": "Golden Bear",
-    "producto": "Tiktok",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "pendiente",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 1190,
-    "montoFacturado": 0,
-    "montoPendiente": 1190,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Oct",
-    "agencia": "Paradais",
-    "cliente": "Alimentos Real",
-    "producto": "Programatica",
-    "estadoFactura": "Facturado",
-    "ordenAgencia": "2846",
-    "pdfOrden": "https://drive.google.com/file/d/1Hxb8C11SXOr5ABSgKo6h5RypdaEt8pUW/view?usp=drive_link",
-    "pdfFactura": "https://drive.google.com/file/d/1_-5ax7C4G7_1ng70ykVP1_Nobne5aJn5/view?usp=drive_link",
-    "consumoNeto": 1780.47,
-    "montoFacturado": 1780.47,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Oct",
-    "agencia": "OMD",
-    "cliente": "Kia",
-    "producto": "Push Premium",
-    "estadoFactura": "Facturado",
-    "ordenAgencia": "98696",
-    "pdfOrden": "https://drive.google.com/file/d/1hBcSWch46Yt7CEzxsrt48syo7plHYUmG/view?usp=drive_link",
-    "pdfFactura": "https://drive.google.com/file/d/1lWqttNQz4XKYsC6c2QLlniUgUjp8SQZV/view?usp=drive_link",
-    "consumoNeto": 1000,
-    "montoFacturado": 1000,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Oct",
-    "agencia": "Paradais",
-    "cliente": "Prefectura Los Rios",
-    "producto": "YouTube",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "17330",
-    "pdfOrden": "https://drive.google.com/file/d/1E4TMOCJM-qMmm3tD_YklVwoAdqs_T_8a/view?usp=drive_link",
-    "pdfFactura": "",
-    "consumoNeto": 500,
-    "montoFacturado": 0,
-    "montoPendiente": 500,
-    "extras": {
-      "ORDEN INTERNA": ""
     },
     "pais": "Ecuador"
   },
@@ -2058,6 +1939,74 @@
   },
   {
     "mes": "Oct",
+    "agencia": "Paradais",
+    "cliente": "Calbaq",
+    "producto": "Tiktok",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "17296",
+    "pdfOrden": "https://drive.google.com/file/d/1lFKHNVy5ouJWzVfdlFwle-EpAETonsAG/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1lYfBIXYeBbi-KUiRzJta9d5qjcCKwGC1/view?usp=drive_link",
+    "consumoNeto": 127.5,
+    "montoFacturado": 127.5,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Oct",
+    "agencia": "OMD",
+    "cliente": "Kia",
+    "producto": "Push Premium",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "98696",
+    "pdfOrden": "https://drive.google.com/file/d/1hBcSWch46Yt7CEzxsrt48syo7plHYUmG/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1lWqttNQz4XKYsC6c2QLlniUgUjp8SQZV/view?usp=drive_link",
+    "consumoNeto": 1000,
+    "montoFacturado": 1000,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Oct",
+    "agencia": "La Destilería",
+    "cliente": "Panteón Metropolitano",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "OC-2026-10-10",
+    "pdfOrden": "https://drive.google.com/file/d/1jXv3y6CcTLWNaM36NUReRah5kljsILXV/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1HFcvlp6UoTwDVPPFnQRoO_JAu70dpgSf/view?usp=drive_link",
+    "consumoNeto": 64.96,
+    "montoFacturado": 64.96,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Oct",
+    "agencia": "Mindshare",
+    "cliente": "Lotería Nacional",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824183",
+    "pdfOrden": "https://drive.google.com/file/d/126EuXL4ytlcnbw5FyDgClYkX_4sc9T-g/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1y0UmtpEyDZUjtpIEBe_LyJOBYvtU1jT8/view?usp=drive_link",
+    "consumoNeto": 2000,
+    "montoFacturado": 2000,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Oct",
     "agencia": "OMD",
     "cliente": "GOA Botánica",
     "producto": "Tiktok",
@@ -2092,15 +2041,15 @@
   },
   {
     "mes": "Oct",
-    "agencia": "Paradais",
-    "cliente": "Calbaq",
-    "producto": "Tiktok",
+    "agencia": "Mindshare",
+    "cliente": "Lotería Nacional",
+    "producto": "Programatica",
     "estadoFactura": "Facturado",
-    "ordenAgencia": "17296",
-    "pdfOrden": "https://drive.google.com/file/d/1lFKHNVy5ouJWzVfdlFwle-EpAETonsAG/view?usp=drive_link",
-    "pdfFactura": "https://drive.google.com/file/d/1lYfBIXYeBbi-KUiRzJta9d5qjcCKwGC1/view?usp=drive_link",
-    "consumoNeto": 127.5,
-    "montoFacturado": 127.5,
+    "ordenAgencia": "824184",
+    "pdfOrden": "https://drive.google.com/file/d/1il3xkrSsy8khFN65CX2lzJikXGzMPxtr/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1whU85WUhRu0seXd3I5KNEkh4gmVhgvhB/view?usp=drive_link",
+    "consumoNeto": 4754,
+    "montoFacturado": 4754,
     "montoPendiente": 0,
     "extras": {
       "ORDEN INTERNA": ""
@@ -2109,13 +2058,149 @@
   },
   {
     "mes": "Oct",
-    "agencia": "Mindshare",
-    "cliente": "Lotería Nacional",
+    "agencia": "Paradais",
+    "cliente": "Alimentos Real",
     "producto": "Programatica",
     "estadoFactura": "Facturado",
-    "ordenAgencia": "824183",
-    "pdfOrden": "https://drive.google.com/file/d/126EuXL4ytlcnbw5FyDgClYkX_4sc9T-g/view?usp=drive_link",
-    "pdfFactura": "https://drive.google.com/file/d/1y0UmtpEyDZUjtpIEBe_LyJOBYvtU1jT8/view?usp=drive_link",
+    "ordenAgencia": "2846",
+    "pdfOrden": "https://drive.google.com/file/d/1Hxb8C11SXOr5ABSgKo6h5RypdaEt8pUW/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1_-5ax7C4G7_1ng70ykVP1_Nobne5aJn5/view?usp=drive_link",
+    "consumoNeto": 1780.47,
+    "montoFacturado": 1780.47,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Oct",
+    "agencia": "Paradais",
+    "cliente": "Calbaq",
+    "producto": "Tiktok",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "17477",
+    "pdfOrden": "https://drive.google.com/file/d/1X1x1FttRQikHSHkTP9sp9o5PoL-AxdS2/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/18URhn1vlrqSxu4SqoUDBBl5bNDpTaOmb/view?usp=drive_link",
+    "consumoNeto": 212.5,
+    "montoFacturado": 212.5,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Oct",
+    "agencia": "Paradais",
+    "cliente": "Alimentos Real",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "2870",
+    "pdfOrden": "https://drive.google.com/file/d/1aPTwvcNbjZAmsn_c-IrXoGRmdaKXd4II/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/18myzou_B6ShqerExWys36QAIwlw46fxz/view?usp=drive_link",
+    "consumoNeto": 1203.7,
+    "montoFacturado": 1203.7,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Oct",
+    "agencia": "Paradais",
+    "cliente": "Golden Bear",
+    "producto": "Tiktok",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "3036",
+    "pdfOrden": "https://drive.google.com/file/d/16DUZBq_LDOzPnUY9k4gAZAa3xCCvnNUG/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1DAIA-qi-q_4n_vkwdOgvHk4ljhNsQyKd/view?usp=drive_link",
+    "consumoNeto": 1190,
+    "montoFacturado": 1190,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Oct",
+    "agencia": "Paradais",
+    "cliente": "Prefectura Los Rios",
+    "producto": "YouTube",
+    "estadoFactura": "Pendiente",
+    "ordenAgencia": "16900",
+    "pdfOrden": "https://drive.google.com/file/d/1pcuXgFiAjkPWzMDFEeCDWlYVGNzCn-V9/view?usp=drive_link",
+    "pdfFactura": "",
+    "consumoNeto": 300,
+    "montoFacturado": 0,
+    "montoPendiente": 300,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Oct",
+    "agencia": "Paradais",
+    "cliente": "Prefectura Los Rios",
+    "producto": "YouTube",
+    "estadoFactura": "Pendiente",
+    "ordenAgencia": "17330",
+    "pdfOrden": "https://drive.google.com/file/d/1E4TMOCJM-qMmm3tD_YklVwoAdqs_T_8a/view?usp=drive_link",
+    "pdfFactura": "",
+    "consumoNeto": 500,
+    "montoFacturado": 0,
+    "montoPendiente": 500,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Mindshare",
+    "cliente": "BET593 (Lotería)",
+    "producto": "Gaming",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824344",
+    "pdfOrden": "https://drive.google.com/file/d/1ALQiHIGfa3P-pZf7ho7TU9jzREjEg-wW/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1VGdC8_z1wqM9DpKl_B8va2Qhq42T621u/view?usp=drive_link",
+    "consumoNeto": 4200,
+    "montoFacturado": 4200,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Mindshare",
+    "cliente": "BET593 (Lotería)",
+    "producto": "CTV",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824346",
+    "pdfOrden": "https://drive.google.com/file/d/1kRtCy6rAQxQdR9frAdBGxbYcNZ2hQVGi/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/118H5IU2C-DTIjczmLR_lweUIYeG-hmaS/view?usp=drive_link",
+    "consumoNeto": 4000,
+    "montoFacturado": 4000,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Mindshare",
+    "cliente": "Loteria Nacional",
+    "producto": "Leads",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824235",
+    "pdfOrden": "https://drive.google.com/file/d/1ByoOlVB61dRmBIMn1-QYWWGeKFR9LJDj/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1pcbISPUdOhXkolgXcy8gJDLH3OPramBR/view?usp=drive_link",
     "consumoNeto": 2000,
     "montoFacturado": 2000,
     "montoPendiente": 0,
@@ -2125,17 +2210,136 @@
     "pais": "Ecuador"
   },
   {
-    "mes": "Oct",
-    "agencia": "Mindshare",
-    "cliente": "VICEMINISTERIO",
+    "mes": "Nov",
+    "agencia": "Norlop",
+    "cliente": "Disney",
     "producto": "Programatica",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "pendiente",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 14896.77,
-    "montoFacturado": 0,
-    "montoPendiente": 14896.77,
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "904644",
+    "pdfOrden": "https://drive.google.com/file/d/11KQx1q1r9otj0ygALSijb2r8sReLViX8/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1VDCX5FUCCPkhAiRQn47VLCpi9tBnjzBE/view?usp=drive_link",
+    "consumoNeto": 750,
+    "montoFacturado": 750,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Norlop",
+    "cliente": "Disney",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "904902",
+    "pdfOrden": "https://drive.google.com/file/d/1TRU0dcNIu8UvqMNBbNZKEaZie3oCZIuc/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1nQtDEWJcNnzo2u2u9_dFr6dTCYHpU5Tk/view?usp=drive_link",
+    "consumoNeto": 750,
+    "montoFacturado": 750,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Mindshare",
+    "cliente": "Loteria Nacional",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824395",
+    "pdfOrden": "https://drive.google.com/file/d/1stBshhHmNzAuoWHEHokQQo1Pa6NXAaPx/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/19eneZamndfMGC0tRgaUdkwjkl6VWQNSu/view?usp=drive_link",
+    "consumoNeto": 1500,
+    "montoFacturado": 1500,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Mindshare",
+    "cliente": "Loteria Nacional",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824396",
+    "pdfOrden": "https://drive.google.com/file/d/1NNXDztb41g-eEw2h01Kx4mOV1KvAB76s/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1JDqS045ck1mz1Wz5z7da8uQwtwLFYDrY/view?usp=drive_link",
+    "consumoNeto": 800,
+    "montoFacturado": 800,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Mindshare",
+    "cliente": "Loteria Nacional",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824398",
+    "pdfOrden": "https://drive.google.com/file/d/1bYXGA_dM5ByIbdObTP3C1mfDrEY34O1f/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1vysnqq2ZQB8YqZKqRPvuvYD29oXOJcgi/view?usp=drive_link",
+    "consumoNeto": 1500,
+    "montoFacturado": 1500,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Mindshare",
+    "cliente": "Loteria Nacional",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824399",
+    "pdfOrden": "https://drive.google.com/file/d/1nBv7f-7e6Q0lg-Uso0tzRI0blwcivGBm/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1FkhBCaKAUoFtiLTs9EWBr92sCPddOG0s/view?usp=drive_link",
+    "consumoNeto": 500,
+    "montoFacturado": 500,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "La Destilería",
+    "cliente": "Panteón Metropolitano",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "OC-2026-11-006",
+    "pdfOrden": "https://drive.google.com/file/d/1ugXEPNhquZfsyREmALeRxFaKNgq7oQwY/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1PX3k92gQkIA_pcbtX1bZIDh1V_SXNDyj/view?usp=drive_link",
+    "consumoNeto": 153.84,
+    "montoFacturado": 153.84,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "La Destilería",
+    "cliente": "Ferrisariato",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "OC-2026-11-012",
+    "pdfOrden": "https://drive.google.com/file/d/1JrmlsKCIPUh9ECTJudu0E3DUcfcoh9Pp/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1xpnonCSQl2S1ekSOfK4EU2S2AK1E4myG/view?usp=drive_link",
+    "consumoNeto": 500,
+    "montoFacturado": 500,
+    "montoPendiente": 0,
     "extras": {
       "ORDEN INTERNA": ""
     },
@@ -2146,13 +2350,13 @@
     "agencia": "Paradais",
     "cliente": "Banco Pacifico",
     "producto": "Programatica",
-    "estadoFactura": "Pendiente",
+    "estadoFactura": "Facturado",
     "ordenAgencia": "17486",
     "pdfOrden": "https://drive.google.com/file/d/15Q3GPEfzLl5o9Tm4hVMN1X8EozILHj03/view?usp=drive_link",
-    "pdfFactura": "",
+    "pdfFactura": "https://drive.google.com/file/d/1LLK8QAK2VKX9SzvrrK7gZLrEoHZXkmLa/view?usp=drive_link",
     "consumoNeto": 7000,
-    "montoFacturado": 0,
-    "montoPendiente": 7000,
+    "montoFacturado": 7000,
+    "montoPendiente": 0,
     "extras": {
       "ORDEN INTERNA": ""
     },
@@ -2163,13 +2367,13 @@
     "agencia": "Paradais",
     "cliente": "Banco Pacifico",
     "producto": "Push programatico",
-    "estadoFactura": "Pendiente",
+    "estadoFactura": "Facturado",
     "ordenAgencia": "17543",
     "pdfOrden": "https://drive.google.com/file/d/1Etrn6p5TEvtkH_cLX4_PoLpOHDdFsWOV/view?usp=drive_link",
-    "pdfFactura": "",
+    "pdfFactura": "https://drive.google.com/file/d/1fsKJmKeROxCXYOOm2NawGH2Qem_ajZCT/view?usp=drive_link",
     "consumoNeto": 2000,
-    "montoFacturado": 0,
-    "montoPendiente": 2000,
+    "montoFacturado": 2000,
+    "montoPendiente": 0,
     "extras": {
       "ORDEN INTERNA": ""
     },
@@ -2180,13 +2384,13 @@
     "agencia": "Paradais",
     "cliente": "Banco Pacifico",
     "producto": "Meta",
-    "estadoFactura": "Pendiente",
+    "estadoFactura": "Facturado",
     "ordenAgencia": "17940",
     "pdfOrden": "https://drive.google.com/file/d/1_SeZtY69LAj4iLeTZrovqJhFlCT_7eY6/view?usp=drive_link",
-    "pdfFactura": "",
+    "pdfFactura": "https://drive.google.com/file/d/1bofeFyAhDg9S_nO2MdaJUKyfkVAf4CVd/view?usp=drive_link",
     "consumoNeto": 14000,
-    "montoFacturado": 0,
-    "montoPendiente": 14000,
+    "montoFacturado": 14000,
+    "montoPendiente": 0,
     "extras": {
       "ORDEN INTERNA": ""
     },
@@ -2197,13 +2401,13 @@
     "agencia": "Paradais",
     "cliente": "Banco Pacifico",
     "producto": "Tiktok",
-    "estadoFactura": "Pendiente",
+    "estadoFactura": "Facturado",
     "ordenAgencia": "18058",
     "pdfOrden": "https://drive.google.com/file/d/1Cx8FRpqt3N2n26JrGP-viW2RZaqw1lGk/view?usp=drive_link",
-    "pdfFactura": "",
+    "pdfFactura": "https://drive.google.com/file/d/16VB3QhQ90XjQI_TGrmNcFJrvUyiwmIDr/view?usp=drive_link",
     "consumoNeto": 16000,
-    "montoFacturado": 0,
-    "montoPendiente": 16000,
+    "montoFacturado": 16000,
+    "montoPendiente": 0,
     "extras": {
       "ORDEN INTERNA": ""
     },
@@ -2214,13 +2418,30 @@
     "agencia": "Paradais",
     "cliente": "Banco Pacifico",
     "producto": "Programatica",
-    "estadoFactura": "Pendiente",
+    "estadoFactura": "Facturado",
     "ordenAgencia": "18044",
     "pdfOrden": "https://drive.google.com/file/d/1t42pFHfZYlKdFhANdHY6x9P7y5echnIz/view?usp=drive_link",
-    "pdfFactura": "",
+    "pdfFactura": "https://drive.google.com/file/d/13iIsZiwzMocRzYKAKRd8EdVV4OGOtpHB/view?usp=drive_link",
     "consumoNeto": 4800,
-    "montoFacturado": 0,
-    "montoPendiente": 4800,
+    "montoFacturado": 4800,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Paradais",
+    "cliente": "Banco Pacifico",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "18045",
+    "pdfOrden": "https://drive.google.com/file/d/12uat_nTHdpZGzS1EsZrQwcxYg0Eeidn8/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1K6efg1dZVXwuZbnhwLyhGOhwz6ehvHD0/view?usp=drive_link",
+    "consumoNeto": 3200,
+    "montoFacturado": 3200,
+    "montoPendiente": 0,
     "extras": {
       "ORDEN INTERNA": ""
     },
@@ -2232,12 +2453,369 @@
     "cliente": "Banco Pacifico",
     "producto": "Programatica",
     "estadoFactura": "Pendiente",
-    "ordenAgencia": "18045",
-    "pdfOrden": "https://drive.google.com/file/d/12uat_nTHdpZGzS1EsZrQwcxYg0Eeidn8/view?usp=drive_link",
-    "pdfFactura": "",
-    "consumoNeto": 3200,
+    "ordenAgencia": "18116",
+    "pdfOrden": "https://drive.google.com/file/d/1akZnSY-bEmgH8J0jJCWZzWFcSU3xWZed/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1zPsDO-bcx4lQlgR_yIFAwZbGM_-8N6V1/view?usp=drive_link",
+    "consumoNeto": 2000,
     "montoFacturado": 0,
-    "montoPendiente": 3200,
+    "montoPendiente": 2000,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Norlop",
+    "cliente": "Netlife Hogar",
+    "producto": "Gaming",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "962813",
+    "pdfOrden": "https://drive.google.com/file/d/16rN0RHPdTFaUF6ZDm2N9lrihG8UTxG4q/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1QryUSoKXWOMBEA2qIA2pAm2sbh5_d8H3/view?usp=drive_link",
+    "consumoNeto": 2500,
+    "montoFacturado": 2500,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Norlop",
+    "cliente": "Moda RM",
+    "producto": "Push Premium",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "964493",
+    "pdfOrden": "https://drive.google.com/file/d/1jjUNYlbjZf42-IYZrjs24qY_AMmvkJWx/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1GzccJtaEONHMkLVEoC0ItajfELm5duvT/view?usp=drive_link",
+    "consumoNeto": 700,
+    "montoFacturado": 700,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Norlop",
+    "cliente": "Moda RM",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "964505",
+    "pdfOrden": "https://drive.google.com/file/d/1EsL-YidJTx2xEERurTad4tJTE0Ft22lg/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1Tk2qe6db_8yfm2uWCiJzFJCluwL8YcCp/view?usp=drive_link",
+    "consumoNeto": 530,
+    "montoFacturado": 530,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Norlop",
+    "cliente": "Moda RM",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "964598",
+    "pdfOrden": "https://drive.google.com/file/d/18Sp41Vt9jzg_MpMej0u9Xq-qUXvO4PUI/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1r--Eq3QRYzmo2zUEySylufXkZN8N20rO/view?usp=drive_link",
+    "consumoNeto": 550,
+    "montoFacturado": 550,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Norlop",
+    "cliente": "Moda RM",
+    "producto": "Push Premium",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "964588",
+    "pdfOrden": "https://drive.google.com/file/d/1W8pbOIevl5Y7JVNOmVGIx-1KrKcDuiP3/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1_Yhy64a_zfBfQbt80kbFhOK1s_6bbkyn/view?usp=drive_link",
+    "consumoNeto": 750,
+    "montoFacturado": 750,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Paradais",
+    "cliente": "Bambú (Calbaq)",
+    "producto": "Tiktok",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "18064",
+    "pdfOrden": "https://drive.google.com/file/d/1Om37z43pGcchjPIOd2sYZE8UQPMBsQwS/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1YuBph-LCAAZYadWZC_LbGxWs0dF9Bllq/view?usp=drive_link",
+    "consumoNeto": 306,
+    "montoFacturado": 306,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "La Destilería",
+    "cliente": "Ferrisariato",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "OC-2026-11-026",
+    "pdfOrden": "https://drive.google.com/file/d/1ugXEPNhquZfsyREmALeRxFaKNgq7oQwY/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1FGyWhlWOzakM2CfAoyh5d3R9eEOvt1jA/view?usp=drive_link",
+    "consumoNeto": 400,
+    "montoFacturado": 400,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Norlop",
+    "cliente": "Netlife Business",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "964127",
+    "pdfOrden": "https://drive.google.com/file/d/1SjztdAhT0kNNgjokGQ0fnQ3Xn_5rAr-e/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1nIvm-YcrCzPPHd-8naA3-WWwMQj27AFv/view?usp=drive_link",
+    "consumoNeto": 1800,
+    "montoFacturado": 1800,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Mindshare",
+    "cliente": "Loteria Nacional",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824393",
+    "pdfOrden": "https://drive.google.com/file/d/1DDBeSE2dVRu2P7wiHbnJGX9i__gbEdjG/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1WUj9ILyzR5aBDdWcy9n4kjlCEq991z1g/view?usp=drive_link",
+    "consumoNeto": 1500,
+    "montoFacturado": 1500,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Redmedia",
+    "cliente": "Asiauto",
+    "producto": "Meta",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "MR-REDM-488",
+    "pdfOrden": "https://drive.google.com/file/d/1F6GnSfCgQciaV1ikgt_1Csivuy44gTjp/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1Kt4oLjFeZvj17F0Nb0YBoBEq8lDZyXSq/view?usp=drive_link",
+    "consumoNeto": 525,
+    "montoFacturado": 525,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Redmedia",
+    "cliente": "Asiauto",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "MR-REDM-496",
+    "pdfOrden": "https://drive.google.com/file/d/1eC6rvKHejPG9CoXzBIHrQTzdbRv020_5/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1mGXTSOLfWBphjwiDLecVlODb4JnJZmmk/view?usp=drive_link",
+    "consumoNeto": 279.83,
+    "montoFacturado": 279.83,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Paradais",
+    "cliente": "Alimentos Real",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "3077",
+    "pdfOrden": "https://drive.google.com/file/d/1L9QTw-_Q564tTs6IUYUg_H9aEcikIBHZ/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1pEaYS-J7mA8JH3vDdYkF7pOnBYDLaR6q/view?usp=drive_link",
+    "consumoNeto": 1504.62,
+    "montoFacturado": 1504.62,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Paradais",
+    "cliente": "Alimentos Real",
+    "producto": "Push Premium",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "3077",
+    "pdfOrden": "https://drive.google.com/file/d/1L9QTw-_Q564tTs6IUYUg_H9aEcikIBHZ/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1pEaYS-J7mA8JH3vDdYkF7pOnBYDLaR6q/view?usp=drive_link",
+    "consumoNeto": 4416.67,
+    "montoFacturado": 4416.67,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Paradais",
+    "cliente": "Alimentos Real",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "3101",
+    "pdfOrden": "https://drive.google.com/file/d/1E8M7xUQocH6sO9DR3OYTX1E6EMiwmnUj/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1B-sowaHkh2H_bL3VoYvdZaru7TjmcCku/view?usp=drive_link",
+    "consumoNeto": 1186.98,
+    "montoFacturado": 1186.98,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Norlop",
+    "cliente": "Eta Fashion",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "962934",
+    "pdfOrden": "https://drive.google.com/file/d/1p0b0nuR0wkc_QzmF39EG3_7Q_KHjFL9z/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1cmmc1cPKzuYyWNf-MJCzBVns-UhPu0Ze/view?usp=drive_link",
+    "consumoNeto": 1189.79,
+    "montoFacturado": 1189.79,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Norlop",
+    "cliente": "Oriental",
+    "producto": "YouTube",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "905645",
+    "pdfOrden": "https://drive.google.com/file/d/12nj93MSpK21_BB5RCiq1xBXEEVdj5yiZ/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1PUmtBarg4omCe1ZdRMhbiXcdHTHFS07O/view?usp=drive_link",
+    "consumoNeto": 500,
+    "montoFacturado": 500,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Norlop",
+    "cliente": "Oriental",
+    "producto": "YouTube",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "905645",
+    "pdfOrden": "https://drive.google.com/file/d/12nj93MSpK21_BB5RCiq1xBXEEVdj5yiZ/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1PUmtBarg4omCe1ZdRMhbiXcdHTHFS07O/view?usp=drive_link",
+    "consumoNeto": 500,
+    "montoFacturado": 500,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Paradais",
+    "cliente": "Los Andes Caldos (Alimentos Ecuatorianos Los Andes)",
+    "producto": "Tiktok",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "17737",
+    "pdfOrden": "https://drive.google.com/file/d/174cUyNT6sBVWod0-FSR71ISjkEPRH3d8/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1Eb0KPYh-5LpqpbCSzhEBTdKO_SJlRqc_/view?usp=drive_link",
+    "consumoNeto": 1818.18,
+    "montoFacturado": 1818.18,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Paradais",
+    "cliente": "Supermercados Del Portal",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "2796",
+    "pdfOrden": "https://drive.google.com/file/d/1IonAyPBKfXjP2uc1Bjmhoe3wHmXuU0PI/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/15iHNJ8FrJtd5MfGi7WkjKxnEbGGg6k93/view?usp=drive_link",
+    "consumoNeto": 595,
+    "montoFacturado": 595,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "Norlop",
+    "cliente": "VICEMINISTERIO",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "964000",
+    "pdfOrden": "https://drive.google.com/file/d/1dh778KFFCIayAfgpH4T4Wf86nbtaUxAt/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1wEy7th1cfsngv-062WcM8qe2pbnJ3gGR/view?usp=drive_link",
+    "consumoNeto": 14896.77,
+    "montoFacturado": 14896.77,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Nov",
+    "agencia": "OMD",
+    "cliente": "KIA TASMAN",
+    "producto": "Push Premium",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "4702339027",
+    "pdfOrden": "https://drive.google.com/file/d/1D87xQAGi1x7utiI5S27uZLi861qTHxb9/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1DGvuwQLm_FFFniI1FaVvDUw2l5aHvPfB/view?usp=drive_link",
+    "consumoNeto": 1500,
+    "montoFacturado": 1500,
+    "montoPendiente": 0,
     "extras": {
       "ORDEN INTERNA": ""
     },
@@ -2261,10 +2839,231 @@
     "pais": "Ecuador"
   },
   {
-    "mes": "Nov",
+    "mes": "Dic",
+    "agencia": "DIRECTO",
+    "cliente": "Sika",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "PC36631",
+    "pdfOrden": "https://drive.google.com/file/d/1ULTci0ori5rr_1EU-avGDR_AnEmJq84Y/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1CnpE-7_BUBFiAXdiJOD7ijJRKl8Y57f-/view?usp=drive_link",
+    "consumoNeto": 1500,
+    "montoFacturado": 1500,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
+    "agencia": "OMD",
+    "cliente": "GOA Botánica",
+    "producto": "Tiktok / YouTube",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "100504",
+    "pdfOrden": "https://drive.google.com/file/d/1bBT57Jyh834iCUv0dbB5tKGpUvWbNSNc/view?usp=drive_link",
+    "pdfFactura": "https://drive.google.com/file/d/1Q0i0tuzIxcni2zFjqHtithf_ogF1JtPP/view?usp=drive_link",
+    "consumoNeto": 3000,
+    "montoFacturado": 3000,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
+    "agencia": "DIRECTO",
+    "cliente": "Ceviches de la Ñaña (Redfishco Inc)",
+    "producto": "Meta",
+    "estadoFactura": "Pendiente",
+    "ordenAgencia": "",
+    "pdfOrden": "",
+    "pdfFactura": "https://drive.google.com/file/d/15e0ZFjrKeJIyOQivO6EYBVf3RGX6hQ-N/view?usp=drive_link",
+    "consumoNeto": 2500,
+    "montoFacturado": 0,
+    "montoPendiente": 2500,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
+    "agencia": "Mindshare",
+    "cliente": "BET593 (Lotería)",
+    "producto": "Gaming",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824587",
+    "pdfOrden": "https://drive.google.com/file/d/1aWdksyEls5Gc1lu4Zp51cqtaQuzoKr7a/view?usp=drive_link",
+    "pdfFactura": "",
+    "consumoNeto": 3000,
+    "montoFacturado": 3000,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
     "agencia": "Mindshare",
     "cliente": "BET593 (Lotería)",
     "producto": "CTV",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824588",
+    "pdfOrden": "https://drive.google.com/file/d/1uXZA3z7ePjrJ9n2nKcEU_ApjQtKHZBxI/view?usp=drive_link",
+    "pdfFactura": "",
+    "consumoNeto": 3000,
+    "montoFacturado": 3000,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
+    "agencia": "Mindshare",
+    "cliente": "Loteria Nacional",
+    "producto": "Leads",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824590",
+    "pdfOrden": "https://drive.google.com/file/d/1YGvlFqA4tBcj2nZfdhXCTH5Kw2RXldF4/view?usp=drive_link",
+    "pdfFactura": "",
+    "consumoNeto": 2300,
+    "montoFacturado": 2300,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
+    "agencia": "Norlop",
+    "cliente": "Oriental",
+    "producto": "YouTube",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "906060",
+    "pdfOrden": "https://drive.google.com/file/d/1bAfwvZaldRabE11zyvp94E48DWQXAPi6/view?usp=drive_link",
+    "pdfFactura": "",
+    "consumoNeto": 800,
+    "montoFacturado": 800,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
+    "agencia": "Norlop",
+    "cliente": "Oriental",
+    "producto": "YouTube",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "906060",
+    "pdfOrden": "https://drive.google.com/file/d/1bAfwvZaldRabE11zyvp94E48DWQXAPi6/view?usp=drive_link",
+    "pdfFactura": "",
+    "consumoNeto": 800,
+    "montoFacturado": 800,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
+    "agencia": "Norlop",
+    "cliente": "Oriental",
+    "producto": "YouTube",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "906060",
+    "pdfOrden": "https://drive.google.com/file/d/1bAfwvZaldRabE11zyvp94E48DWQXAPi6/view?usp=drive_link",
+    "pdfFactura": "",
+    "consumoNeto": 800,
+    "montoFacturado": 800,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
+    "agencia": "Mindshare",
+    "cliente": "Loteria Nacional",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824659",
+    "pdfOrden": "https://drive.google.com/file/d/1gZj_7Q3t9EVNQd_4-_THQld9maescBSb/view?usp=drive_link",
+    "pdfFactura": "",
+    "consumoNeto": 1000,
+    "montoFacturado": 1000,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
+    "agencia": "Mindshare",
+    "cliente": "Loteria Nacional",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824602",
+    "pdfOrden": "https://drive.google.com/file/d/1jWkjG8J-zofML2SuRLDaR_Qpbbd-IKgI/view?usp=drive_link",
+    "pdfFactura": "",
+    "consumoNeto": 1500,
+    "montoFacturado": 1500,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
+    "agencia": "Mindshare",
+    "cliente": "Loteria Nacional",
+    "producto": "Programatica",
+    "estadoFactura": "Facturado",
+    "ordenAgencia": "824603",
+    "pdfOrden": "https://drive.google.com/file/d/1GR3X7XiaamDMYF2cov6gOOZnSYen3Tvn/view?usp=drive_link",
+    "pdfFactura": "",
+    "consumoNeto": 951.22,
+    "montoFacturado": 951.22,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
+    "agencia": "Paradais",
+    "cliente": "Banco Pacifico",
+    "producto": "Programatica",
+    "estadoFactura": "",
+    "ordenAgencia": "18122",
+    "pdfOrden": "",
+    "pdfFactura": "",
+    "consumoNeto": 7000,
+    "montoFacturado": 0,
+    "montoPendiente": 0,
+    "extras": {
+      "ORDEN INTERNA": ""
+    },
+    "pais": "Ecuador"
+  },
+  {
+    "mes": "Dic",
+    "agencia": "Alma Latam",
+    "cliente": "JAC",
+    "producto": "Programatica",
     "estadoFactura": "Pendiente",
     "ordenAgencia": "",
     "pdfOrden": "",
@@ -2278,112 +3077,10 @@
     "pais": "Ecuador"
   },
   {
-    "mes": "Nov",
-    "agencia": "Mindshare",
-    "cliente": "BET593 (Lotería)",
-    "producto": "Gaming",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 4200,
-    "montoFacturado": 0,
-    "montoPendiente": 4200,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Nov",
-    "agencia": "Mindshare",
-    "cliente": "Loteria Nacional",
-    "producto": "Programatica",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 1500,
-    "montoFacturado": 0,
-    "montoPendiente": 1500,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Nov",
-    "agencia": "Mindshare",
-    "cliente": "Loteria Nacional",
-    "producto": "Programatica",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 800,
-    "montoFacturado": 0,
-    "montoPendiente": 800,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Nov",
-    "agencia": "Mindshare",
-    "cliente": "Loteria Nacional",
-    "producto": "Leads",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 2000,
-    "montoFacturado": 0,
-    "montoPendiente": 2000,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Nov",
+    "mes": "Dic",
     "agencia": "Paradais",
-    "cliente": "Alimentos Real",
-    "producto": "Programatica",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 2427.12,
-    "montoFacturado": 0,
-    "montoPendiente": 2427.12,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Nov",
-    "agencia": "Paradais",
-    "cliente": "Alimentos Real",
-    "producto": "Push Premium",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 4416.67,
-    "montoFacturado": 0,
-    "montoPendiente": 4416.67,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Nov",
-    "agencia": "Paradais",
-    "cliente": "Supermercados Del Portal",
-    "producto": "Programatica",
+    "cliente": "Golden Bear",
+    "producto": "Tiktok",
     "estadoFactura": "Pendiente",
     "ordenAgencia": "",
     "pdfOrden": "",
@@ -2397,7 +3094,7 @@
     "pais": "Ecuador"
   },
   {
-    "mes": "Nov",
+    "mes": "Dic",
     "agencia": "La Destilería",
     "cliente": "Panteón Metropolitano",
     "producto": "Programatica",
@@ -2414,12 +3111,12 @@
     "pais": "Ecuador"
   },
   {
-    "mes": "Nov",
-    "agencia": "Mindshare",
-    "cliente": "Eta Fashion",
+    "mes": "Dic",
+    "agencia": "Paradais",
+    "cliente": "Banco Pacifico",
     "producto": "Programatica",
     "estadoFactura": "Pendiente",
-    "ordenAgencia": "",
+    "ordenAgencia": "18663",
     "pdfOrden": "",
     "pdfFactura": "",
     "consumoNeto": 2000,
@@ -2431,43 +3128,9 @@
     "pais": "Ecuador"
   },
   {
-    "mes": "Nov",
-    "agencia": "Mindshare",
-    "cliente": "Netlife Hogar",
-    "producto": "Gaming",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "962813",
-    "pdfOrden": "https://drive.google.com/file/d/16rN0RHPdTFaUF6ZDm2N9lrihG8UTxG4q/view?usp=drive_link",
-    "pdfFactura": "",
-    "consumoNeto": 2500,
-    "montoFacturado": 0,
-    "montoPendiente": 2500,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Nov",
-    "agencia": "Mindshare",
-    "cliente": "Loteria Nacional",
-    "producto": "Programatica",
-    "estadoFactura": "Pendiente",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 1500,
-    "montoFacturado": 0,
-    "montoPendiente": 1500,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "Nov",
-    "agencia": "Mindshare",
-    "cliente": "Loteria Nacional",
+    "mes": "Dic",
+    "agencia": "La Destilería",
+    "cliente": "Ferrisariato",
     "producto": "Programatica",
     "estadoFactura": "Pendiente",
     "ordenAgencia": "",
@@ -2482,391 +3145,119 @@
     "pais": "Ecuador"
   },
   {
-    "mes": "Nov",
-    "agencia": "Redmedia",
-    "cliente": "Asiauto",
-    "producto": "Programatica",
-    "estadoFactura": "",
+    "mes": "Dic",
+    "agencia": "Paradais",
+    "cliente": "Golden Bear",
+    "producto": "Tiktok",
+    "estadoFactura": "Pendiente",
     "ordenAgencia": "",
     "pdfOrden": "",
     "pdfFactura": "",
-    "consumoNeto": 525,
+    "consumoNeto": 255,
     "montoFacturado": 0,
-    "montoPendiente": 0,
+    "montoPendiente": 255,
     "extras": {
       "ORDEN INTERNA": ""
     },
     "pais": "Ecuador"
   },
   {
-    "mes": "Nov",
-    "agencia": "Redmedia",
-    "cliente": "Asiauto",
-    "producto": "Programatica",
-    "estadoFactura": "",
-    "ordenAgencia": "",
+    "mes": "Dic",
+    "agencia": "Paradais",
+    "cliente": "Tips (Calbaq)",
+    "producto": "Tiktok",
+    "estadoFactura": "Pendiente",
+    "ordenAgencia": "18611",
     "pdfOrden": "",
     "pdfFactura": "",
-    "consumoNeto": 279.83,
+    "consumoNeto": 1298.9,
     "montoFacturado": 0,
-    "montoPendiente": 0,
+    "montoPendiente": 1298.9,
     "extras": {
       "ORDEN INTERNA": ""
     },
     "pais": "Ecuador"
   },
   {
-    "mes": "Nov",
-    "agencia": "OMD",
-    "cliente": "KIA TASMAN",
-    "producto": "Push Premium",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 1500,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "Ferrisariato",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 0,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "Congelados",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 0,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "Los Andes",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 0,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "Netlife Business",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 0,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "TOTAL NOVIEMBRE",
-    "cliente": "",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 78100.82,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "DIAS PACIFICARD",
+    "mes": "Dic",
+    "agencia": "Paradais",
     "cliente": "Banco Pacifico",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
+    "producto": "Meta",
+    "estadoFactura": "Pendiente",
+    "ordenAgencia": "18779",
     "pdfOrden": "",
     "pdfFactura": "",
-    "consumoNeto": 5000,
+    "consumoNeto": 10000,
     "montoFacturado": 0,
-    "montoPendiente": 0,
+    "montoPendiente": 10000,
     "extras": {
       "ORDEN INTERNA": ""
     },
     "pais": "Ecuador"
   },
   {
-    "mes": "",
-    "agencia": "",
-    "cliente": "JAC",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
+    "mes": "Dic",
+    "agencia": "Paradais",
+    "cliente": "Banco Pacifico",
+    "producto": "Tiktok",
+    "estadoFactura": "Pendiente",
+    "ordenAgencia": "18778",
     "pdfOrden": "",
     "pdfFactura": "",
-    "consumoNeto": 5000,
+    "consumoNeto": 10000,
     "montoFacturado": 0,
-    "montoPendiente": 0,
+    "montoPendiente": 10000,
     "extras": {
       "ORDEN INTERNA": ""
     },
     "pais": "Ecuador"
   },
   {
-    "mes": "",
-    "agencia": "",
-    "cliente": "Kiosko",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 3000,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "Manglero",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 2500,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "Ceviche De la ñaña",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 2500,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "GOA",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 3000,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "Sika",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 1500,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "Loteria online",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 2000,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "Wokies Oriental",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
+    "mes": "Dic",
+    "agencia": "Paradais",
+    "cliente": "Banco Pacifico",
+    "producto": "Programatica",
+    "estadoFactura": "Pendiente",
+    "ordenAgencia": "18661",
     "pdfOrden": "",
     "pdfFactura": "",
     "consumoNeto": 1000,
     "montoFacturado": 0,
-    "montoPendiente": 0,
+    "montoPendiente": 1000,
     "extras": {
       "ORDEN INTERNA": ""
     },
     "pais": "Ecuador"
   },
   {
-    "mes": "",
-    "agencia": "",
-    "cliente": "Disney",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
+    "mes": "Dic",
+    "agencia": "Paradais",
+    "cliente": "Banco Pacifico",
+    "producto": "Programatica",
+    "estadoFactura": "Pendiente",
+    "ordenAgencia": "18662",
     "pdfOrden": "",
     "pdfFactura": "",
-    "consumoNeto": 750,
+    "consumoNeto": 2500,
     "montoFacturado": 0,
-    "montoPendiente": 0,
+    "montoPendiente": 2500,
     "extras": {
       "ORDEN INTERNA": ""
     },
     "pais": "Ecuador"
   },
   {
-    "mes": "",
-    "agencia": "",
-    "cliente": "Moda RM",
-    "producto": "",
-    "estadoFactura": "",
+    "mes": "Ene",
+    "agencia": "Norlop",
+    "cliente": "Oriental",
+    "producto": "YouTube",
+    "estadoFactura": "Pendiente",
     "ordenAgencia": "",
     "pdfOrden": "",
     "pdfFactura": "",
-    "consumoNeto": 700,
+    "consumoNeto": 500,
     "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "RM VIDEO",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 605,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "BAMBÚ",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 306,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "POR CONFIRMAR",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 27861,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
-    "extras": {
-      "ORDEN INTERNA": ""
-    },
-    "pais": "Ecuador"
-  },
-  {
-    "mes": "",
-    "agencia": "",
-    "cliente": "PÒSIBLE TOTAL  NOVIEMBRE",
-    "producto": "",
-    "estadoFactura": "",
-    "ordenAgencia": "",
-    "pdfOrden": "",
-    "pdfFactura": "",
-    "consumoNeto": 105961.82,
-    "montoFacturado": 0,
-    "montoPendiente": 0,
+    "montoPendiente": 500,
     "extras": {
       "ORDEN INTERNA": ""
     },

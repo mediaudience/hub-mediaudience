@@ -876,6 +876,18 @@
     "cliente": "EC_La Destilería"
   },
   {
+    "campana": "EC_Ferrisariato_CampañaNavidad_Fase1_Diciembre2026",
+    "anunciante": "EC_Ferrisariato",
+    "motivo": "Diciembre_CampañaNavidad_Fase1",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 170795,
+    "clicsTotales": 286,
+    "ctr": 0.17,
+    "cliente": "EC_La Destilería"
+  },
+  {
     "campana": "EC_AlimentosReal_Congelados_03Octubre2026",
     "anunciante": "EC_AlimentosReal",
     "motivo": "Octubre_Congelados",
@@ -2490,9 +2502,9 @@
     "mes": "Diciembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 90717,
-    "clicsTotales": 740,
-    "ctr": 0.82,
+    "impresionesTotales": 105793,
+    "clicsTotales": 859,
+    "ctr": 0.81,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -2502,8 +2514,8 @@
     "mes": "Diciembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 142744,
-    "clicsTotales": 1103,
+    "impresionesTotales": 166511,
+    "clicsTotales": 1286,
     "ctr": 0.77,
     "cliente": "EC_Lotería Nacional"
   },
@@ -2514,8 +2526,8 @@
     "mes": "Diciembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 51954,
-    "clicsTotales": 429,
+    "impresionesTotales": 59384,
+    "clicsTotales": 493,
     "ctr": 0.83,
     "cliente": "EC_Lotería Nacional"
   },
