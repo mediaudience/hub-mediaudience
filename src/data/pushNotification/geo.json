@@ -2045,10 +2045,34 @@
     "motivo": "Diciembre_PlanNavidad",
     "mes": "Diciembre",
     "formato": "Push Programático",
-    "ubicacion": "Ecuador",
-    "impresionesTotales": 24479,
-    "clicsTotales": 2367,
-    "ctr": 9.67,
+    "ubicacion": "Guayaquil",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_PlanNavidad_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_PlanNavidad",
+    "mes": "Diciembre",
+    "formato": "Push Programático",
+    "ubicacion": "Samborondón",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_PlanNavidad_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_PlanNavidad",
+    "mes": "Diciembre",
+    "formato": "Push Programático",
+    "ubicacion": "Quito",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
     "cliente": "EC_Banco del Pacífico"
   },
   {
@@ -2670,8 +2694,8 @@
     "mes": "Diciembre",
     "formato": "Push Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 206539,
-    "clicsTotales": 2180,
+    "impresionesTotales": 296703,
+    "clicsTotales": 3142,
     "ctr": 1.06,
     "cliente": "EC_Sika"
   }

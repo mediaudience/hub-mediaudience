@@ -6,9 +6,21 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 40053,
-    "clicsTotales": 234,
-    "ctr": 0.58,
+    "impresionesTotales": 97100,
+    "clicsTotales": 525,
+    "ctr": 0.54,
+    "cliente": "EC_JAC"
+  },
+  {
+    "campana": "EC_JAC_VehículosComerciales_14Diciembre2026",
+    "anunciante": "EC_JAC",
+    "motivo": "Diciembre_VehículosComerciales_Consideración",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 50444,
+    "clicsTotales": 384,
+    "ctr": 0.76,
     "cliente": "EC_JAC"
   }
 ]

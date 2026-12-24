@@ -495,6 +495,15 @@
     "cliente": "EC_Banco del Pacífico"
   },
   {
+    "campana": "EC_BancoDelPacífico_PlanNavidad_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_PlanNavidad",
+    "mes": "Diciembre",
+    "formato": "Push Programático",
+    "link": "https://drive.google.com/file/d/196VipbgkYZh4hzAVLB92-BE1I0IVlgls/view?usp=sharing",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
     "campana": "PE_TeApuesto_CasinoOnline_Bonificado_16Noviembre2026",
     "anunciante": "PE_TeApuesto",
     "motivo": "Noviembre_CasinoOnline_Bonificado",
@@ -617,7 +626,7 @@
     "motivo": "Dicembre_GánaleAleFenómenoDeElNiño",
     "mes": "Diciembre",
     "formato": "Push Programático",
-    "link": "",
+    "link": "https://drive.google.com/file/d/1YA_ptc-nu2Ig4Bu0Y9BVE6sqGRc2YUF2/view?usp=sharing",
     "cliente": "EC_Sika"
   }
 ]

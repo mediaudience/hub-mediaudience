@@ -646,5 +646,41 @@
     "formato": "Display Programático",
     "link": "",
     "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_MallDelSol_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_MallDelSol_DisplayProgramático",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_MallDelSol_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_MallDelSol_RichMedia",
+    "mes": "Diciembre",
+    "formato": "Rich Media",
+    "link": "https://drive.google.com/file/d/1lNptf_YO4EZiXdAsBNhTkl-nyfigXN95/view?usp=sharing",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_Alhambra_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_Alhambra_DisplayProgramático",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "link": "",
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_Alhambra_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_Alhambra_RichMedia",
+    "mes": "Diciembre",
+    "formato": "Rich Media",
+    "link": "https://drive.google.com/file/d/1piFHlfnaMsfjUjF3vki0IAnxHDbram1O/view?usp=sharing",
+    "cliente": "EC_Banco del Pacífico"
   }
 ]

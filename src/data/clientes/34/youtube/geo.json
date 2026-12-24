@@ -2,13 +2,25 @@
   {
     "campana": "EC_JAC_VehículosComerciales_01Diciembre2026",
     "anunciante": "EC_JAC",
-    "motivo": "Diciembre_VehículosComerciales",
+    "motivo": "Diciembre_VehículosComerciales_CPM",
     "mes": "Diciembre",
     "formato": "YouTube",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 115511,
-    "clicsTotales": 262,
-    "vistasTotales": 15485,
+    "impresionesTotales": 229304,
+    "clicsTotales": 411,
+    "vistasTotales": 25257,
+    "cliente": "EC_JAC"
+  },
+  {
+    "campana": "EC_JAC_VehículosComerciales_14Diciembre2026",
+    "anunciante": "EC_JAC",
+    "motivo": "Diciembre_VehículosComerciales_Consideración_CPV",
+    "mes": "Diciembre",
+    "formato": "YouTube",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 27126,
+    "clicsTotales": 82,
+    "vistasTotales": 10271,
     "cliente": "EC_JAC"
   }
 ]

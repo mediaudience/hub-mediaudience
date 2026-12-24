@@ -636,6 +636,14 @@
     "anunciante": "EC_BancoDelPacífico"
   },
   {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_MallDelSol_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_Alhambra_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico"
+  },
+  {
     "campana": "EC_BancoDelPacífico_TestimonioPYME_Junio2026",
     "anunciante": "EC_BancoDelPacífico"
   },
@@ -865,6 +873,10 @@
   },
   {
     "campana": "EC_JAC_VehículosComerciales_01Diciembre2026",
+    "anunciante": "EC_JAC"
+  },
+  {
+    "campana": "EC_JAC_VehículosComerciales_14Diciembre2026",
     "anunciante": "EC_JAC"
   },
   {

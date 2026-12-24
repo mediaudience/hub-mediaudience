@@ -882,8 +882,8 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 170795,
-    "clicsTotales": 286,
+    "impresionesTotales": 171217,
+    "clicsTotales": 290,
     "ctr": 0.17,
     "cliente": "EC_La Destilería"
   },
@@ -1920,6 +1920,126 @@
     "cliente": "EC_Banco del Pacífico"
   },
   {
+    "campana": "EC_BancoDelPacífico_PlanDíasPacificard_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_PlanDíasPacificard_Etapa2",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Guayaquil",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_PlanDíasPacificard_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_PlanDíasPacificard_Etapa2",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Quito",
+    "impresionesTotales": 0,
+    "clicsTotales": 0,
+    "ctr": 0,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_MallDelSol_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_MallDelSol_DisplayProgramático",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Guayaquil",
+    "impresionesTotales": 107523,
+    "clicsTotales": 497,
+    "ctr": 0.46,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_MallDelSol_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_MallDelSol_DisplayProgramático",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Samborondón",
+    "impresionesTotales": 71267,
+    "clicsTotales": 175,
+    "ctr": 0.25,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_MallDelSol_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_MallDelSol_RichMedia",
+    "mes": "Diciembre",
+    "formato": "Rich Media",
+    "ubicacion": "Guayaquil",
+    "impresionesTotales": 69267,
+    "clicsTotales": 3184,
+    "ctr": 4.6,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_MallDelSol_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_MallDelSol_RichMedia",
+    "mes": "Diciembre",
+    "formato": "Rich Media",
+    "ubicacion": "Samborondón",
+    "impresionesTotales": 21653,
+    "clicsTotales": 1114,
+    "ctr": 5.14,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_Alhambra_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_Alhambra_DisplayProgramático",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Guayaquil",
+    "impresionesTotales": 38402,
+    "clicsTotales": 149,
+    "ctr": 0.39,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_Alhambra_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_Alhambra_DisplayProgramático",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Samborondón",
+    "impresionesTotales": 33216,
+    "clicsTotales": 102,
+    "ctr": 0.31,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_Alhambra_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_Alhambra_RichMedia",
+    "mes": "Diciembre",
+    "formato": "Rich Media",
+    "ubicacion": "Guayaquil",
+    "impresionesTotales": 19691,
+    "clicsTotales": 892,
+    "ctr": 4.53,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
+    "campana": "EC_BancoDelPacífico_DíasPacificard_Alhambra_Diciembre2026",
+    "anunciante": "EC_BancoDelPacífico",
+    "motivo": "Diciembre_Alhambra_RichMedia",
+    "mes": "Diciembre",
+    "formato": "Rich Media",
+    "ubicacion": "Samborondón",
+    "impresionesTotales": 11549,
+    "clicsTotales": 436,
+    "ctr": 3.78,
+    "cliente": "EC_Banco del Pacífico"
+  },
+  {
     "campana": "PE_TeApuesto_CasinoOnline_16Noviembre2026",
     "anunciante": "PE_TeApuesto",
     "motivo": "Noviembre_CasinoOnline",
@@ -2502,9 +2622,9 @@
     "mes": "Diciembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 105793,
+    "impresionesTotales": 120814,
     "clicsTotales": 859,
-    "ctr": 0.81,
+    "ctr": 0.71,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -2514,9 +2634,9 @@
     "mes": "Diciembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 166511,
+    "impresionesTotales": 190303,
     "clicsTotales": 1286,
-    "ctr": 0.77,
+    "ctr": 0.68,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -2526,9 +2646,9 @@
     "mes": "Diciembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 59384,
+    "impresionesTotales": 66774,
     "clicsTotales": 493,
-    "ctr": 0.83,
+    "ctr": 0.74,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -2538,9 +2658,21 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 40053,
-    "clicsTotales": 234,
-    "ctr": 0.58,
+    "impresionesTotales": 97100,
+    "clicsTotales": 525,
+    "ctr": 0.54,
+    "cliente": "EC_JAC"
+  },
+  {
+    "campana": "EC_JAC_VehículosComerciales_14Diciembre2026",
+    "anunciante": "EC_JAC",
+    "motivo": "Diciembre_VehículosComerciales_Consideración",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 50444,
+    "clicsTotales": 384,
+    "ctr": 0.76,
     "cliente": "EC_JAC"
   },
   {
@@ -2550,9 +2682,9 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 113659,
-    "clicsTotales": 1564,
-    "ctr": 1.38,
+    "impresionesTotales": 130718,
+    "clicsTotales": 1725,
+    "ctr": 1.32,
     "cliente": "EC_Sika"
   },
   {
@@ -2562,9 +2694,9 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 115896,
-    "clicsTotales": 1634,
-    "ctr": 1.41,
+    "impresionesTotales": 130762,
+    "clicsTotales": 1820,
+    "ctr": 1.39,
     "cliente": "EC_Sika"
   }
 ]

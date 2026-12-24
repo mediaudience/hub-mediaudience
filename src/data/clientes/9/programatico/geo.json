@@ -246,9 +246,9 @@
     "mes": "Diciembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 105793,
+    "impresionesTotales": 120814,
     "clicsTotales": 859,
-    "ctr": 0.81,
+    "ctr": 0.71,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -258,9 +258,9 @@
     "mes": "Diciembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 166511,
+    "impresionesTotales": 190303,
     "clicsTotales": 1286,
-    "ctr": 0.77,
+    "ctr": 0.68,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -270,9 +270,9 @@
     "mes": "Diciembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 59384,
+    "impresionesTotales": 66774,
     "clicsTotales": 493,
-    "ctr": 0.83,
+    "ctr": 0.74,
     "cliente": "EC_Lotería Nacional"
   }
 ]
