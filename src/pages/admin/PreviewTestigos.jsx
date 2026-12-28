@@ -249,11 +249,12 @@ function Lista() {
       {datos && datos.testigos.length > 0 && (
         <Card className="overflow-hidden" hover={false}>
           <div className="overflow-x-auto">
+            {/* La última columna queda fija: Borrar se ve aunque la tabla no entre. */}
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-line text-left">
                   {["Campaña", "Medio", "Pieza", "Captura", "Hub del cliente", "Actualizado", "Por", ""].map((h) => (
-                    <th key={h} className="label-mono !text-[11.5px] text-gray-400 font-normal px-4 py-3 whitespace-nowrap">
+                    <th key={h} className={`label-mono !text-[11.5px] text-gray-400 font-normal px-3 py-3 whitespace-nowrap ${h ? "" : "sticky right-0 bg-surface"}`}>
                       {h}
                     </th>
                   ))}
@@ -262,7 +263,7 @@ function Lista() {
               <tbody>
                 {visibles.map((t) => (
                   <tr key={t.id} className="border-b border-line last:border-0 hover:bg-gray-50">
-                    <td className="px-4 py-3 min-w-[260px]">
+                    <td className="px-3 py-3 min-w-[220px]">
                       <Link
                         to={`/admin/preview-testigos/${t.id}`}
                         className="text-gray-900 hover:text-brand-magenta font-medium [overflow-wrap:anywhere]"
@@ -273,23 +274,23 @@ function Lista() {
                         {[t.cliente_nombre || "Sin cliente", t.canal_nombre].filter(Boolean).join(" · ")}
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{t.tipo === "video_reward" ? `Video Reward · ${t.app_nombre}` : hostDe(t.url)}</td>
-                    <td className="px-4 py-3 text-gray-600 tabular-nums whitespace-nowrap">
+                    <td className="px-3 py-3 text-gray-600 whitespace-nowrap">{t.tipo === "video_reward" ? `Video Reward · ${t.app_nombre}` : hostDe(t.url)}</td>
+                    <td className="px-3 py-3 text-gray-600 tabular-nums whitespace-nowrap">
                       {t.tipo === "video_reward"
                         ? "—"
                         : t.unico
                           ? [t.tamano_pieza || "Falta", t.dispositivo === "mobile" ? "celular" : "computadora"].join(" · ")
-                          : `${t.n_creativos} ${t.n_creativos === 1 ? "creatividad" : "creatividades"}`}
+                          : `${t.n_creativos} ${t.n_creativos === 1 ? "pieza" : "piezas"}`}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3">
                       <EstadoChip estado={t.estado} />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3">
                       <HubChip t={t} />
                     </td>
-                    <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{formatoFecha(t.updated_at)}</td>
-                    <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{t.creado_por_nombre || "—"}</td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap">
+                    <td className="px-3 py-3 text-gray-600 whitespace-nowrap">{formatoFecha(t.updated_at)}</td>
+                    <td className="px-3 py-3 text-gray-600 whitespace-nowrap">{t.creado_por_nombre || "—"}</td>
+                    <td className="sticky right-0 bg-surface px-3 py-3 text-right whitespace-nowrap">
                       {borrando === t.id ? (
                         <span className="inline-flex gap-2 items-center">
                           <span className="text-xs text-gray-500">¿Borrar?</span>
