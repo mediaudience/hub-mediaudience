@@ -882,8 +882,8 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 171217,
-    "clicsTotales": 290,
+    "impresionesTotales": 200937,
+    "clicsTotales": 335,
     "ctr": 0.17,
     "cliente": "EC_La Destilería"
   },
@@ -2622,9 +2622,9 @@
     "mes": "Diciembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 120814,
-    "clicsTotales": 859,
-    "ctr": 0.71,
+    "impresionesTotales": 136785,
+    "clicsTotales": 1109,
+    "ctr": 0.81,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -2634,9 +2634,9 @@
     "mes": "Diciembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 190303,
-    "clicsTotales": 1286,
-    "ctr": 0.68,
+    "impresionesTotales": 214291,
+    "clicsTotales": 1662,
+    "ctr": 0.78,
     "cliente": "EC_Lotería Nacional"
   },
   {
@@ -2646,9 +2646,9 @@
     "mes": "Diciembre",
     "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 66774,
-    "clicsTotales": 493,
-    "ctr": 0.74,
+    "impresionesTotales": 96685,
+    "clicsTotales": 795,
+    "ctr": 0.82,
     "cliente": "EC_Lotería Nacional"
   },
   {

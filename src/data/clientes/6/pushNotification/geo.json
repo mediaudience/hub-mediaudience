@@ -18,9 +18,9 @@
     "mes": "Diciembre",
     "formato": "Push Programático",
     "ubicacion": "Guayaquil",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 198009,
+    "clicsTotales": 2126,
+    "ctr": 1.07,
     "cliente": "EC_Banco del Pacífico"
   },
   {
@@ -30,9 +30,9 @@
     "mes": "Diciembre",
     "formato": "Push Programático",
     "ubicacion": "Samborondón",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 87581,
+    "clicsTotales": 963,
+    "ctr": 1.1,
     "cliente": "EC_Banco del Pacífico"
   },
   {
@@ -42,9 +42,9 @@
     "mes": "Diciembre",
     "formato": "Push Programático",
     "ubicacion": "Quito",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 95196,
+    "clicsTotales": 923,
+    "ctr": 0.97,
     "cliente": "EC_Banco del Pacífico"
   }
 ]
