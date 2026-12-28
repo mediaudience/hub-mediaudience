@@ -109,7 +109,7 @@ export default function GestionSheets() {
 
   return (
     <div>
-      <GradientHeader title="Administración: Sheets de Gestión" showDownload={false} />
+      <GradientHeader title="Operaciones: Sheets de Gestión" showDownload={false} />
 
       {error && (
         <div role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">

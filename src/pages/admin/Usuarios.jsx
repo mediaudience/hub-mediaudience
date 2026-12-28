@@ -827,7 +827,7 @@ export default function AdminUsuarios() {
                 <label htmlFor="puedeReportesFinales" className="text-sm text-gray-700">
                   <span className="font-medium">Puede aprobar y publicar reportes de campaña</span>
                   <p className="mt-0.5 text-xs text-slate-label">
-                    Ve Administración &gt; Reportes de Campaña: arma reportes parciales y finales, revisa el borrador y lo
+                    Ve Operaciones &gt; Reportes de Campaña: arma reportes parciales y finales, revisa el borrador y lo
                     publica en la campaña del cliente. Todo Admin lo tiene activado por defecto; los Super Admin siempre
                     pueden, y los Ejecutivos Comerciales también (solo de los clientes de su país).
                   </p>

@@ -23,7 +23,7 @@ function EstadoBadge({ estado }) {
 }
 
 // Testigos que Raiza publica desde Admin > Preview Testigos (2026-12-14):
-// llegan en `r.hub` ([{id, medio, url, vistas, v}], ver server/dataAccess.js).
+// llegan en `r.hub` ([{id, medio, tamano, url, vistas, v}], ver server/dataAccess.js).
 const urlHub = (h, vista, descargar = false) =>
   `/api/canal/testigos-hub/${h.id}/${vista}?v=${encodeURIComponent(h.v || "")}${descargar ? "&descargar=1" : ""}`;
 
@@ -43,6 +43,7 @@ function Miniatura({ h, onAbrir }) {
         {vista && <img src={urlHub(h, vista)} alt="" loading="lazy" className="h-full w-full object-cover" />}
       </span>
       <span className="mt-0.5 block truncate text-[12px] text-gray-500 group-hover:text-brand-magenta">{h.medio}</span>
+      {h.tamano && <span className="block font-mono text-[11px] text-gray-400">{h.tamano}</span>}
     </button>
   );
 }
@@ -82,8 +83,8 @@ function Visor({ fila, inicio, onCerrar }) {
           <div className="min-w-0">
             <p className="text-sm font-medium text-gray-900 truncate">{fila.campana}</p>
             <p className="label-mono text-[11px] text-gray-500 truncate">
-              {h.medio}
-              {total > 1 && ` · ${i + 1} de ${total} medios`}
+              {[h.medio, h.tamano].filter(Boolean).join(" · ")}
+              {total > 1 && ` · ${i + 1} de ${total}`}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -128,7 +129,7 @@ function Visor({ fila, inicio, onCerrar }) {
               <button
                 type="button"
                 onClick={() => mover(-1)}
-                aria-label="Medio anterior"
+                aria-label="Testigo anterior"
                 className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-white hover:bg-black/70"
               >
                 ‹
@@ -136,7 +137,7 @@ function Visor({ fila, inicio, onCerrar }) {
               <button
                 type="button"
                 onClick={() => mover(1)}
-                aria-label="Medio siguiente"
+                aria-label="Testigo siguiente"
                 className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-white hover:bg-black/70"
               >
                 ›

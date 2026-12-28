@@ -1,4 +1,4 @@
-import { ADMIN_NAV_GROUP, GESTION_NAV_GROUP } from "../navConfig";
+import { ADMIN_NAV_GROUP, GESTION_NAV_GROUP, OPERACIONES_NAV_GROUP } from "../navConfig";
 import { useAuth } from "../context/AuthContext";
 import { useClienteActivo } from "../context/ClienteActivoContext";
 import { perfilPuedeVer } from "../../shared/perfilesInterno";
@@ -24,22 +24,20 @@ export default function useNavGroups() {
           .map((c) => ({ label: c.nombre, path: `/${c.slug}/rendimiento-general` }));
   const campanasGroup = { id: "campanas", label: "Campañas", items: campanasItems };
 
-  const adminGroup = {
-    ...ADMIN_NAV_GROUP,
-    items: esStaff
-      ? ADMIN_NAV_GROUP.items.filter(
-          (i) => (!i.superAdminOnly || user?.rol === "super_admin") && (!i.reportesFinales || user?.puedeReportesFinales)
-        )
-      : esInterno
-      ? ADMIN_NAV_GROUP.items.filter(
-          (i) =>
-            i.internoVisible &&
-            (!i.seccionInterno || perfilPuedeVer(user.perfil, i.seccionInterno)) &&
-            // Reportes de campaña: solo el Ejecutivo Comercial (user.puedeReportesFinales).
-            (!i.reportesFinales || user?.puedeReportesFinales)
-        )
-      : [],
-  };
+  // Operaciones y Administración comparten las reglas de quién ve cada item.
+  const deStaff = (grupo) => ({
+    ...grupo,
+    items: grupo.items.filter(
+      (i) =>
+        // Reportes de campaña: Super Admin, Admin con permiso y Ejecutivo Comercial.
+        (!i.reportesFinales || user?.puedeReportesFinales) &&
+        (esStaff
+          ? !i.superAdminOnly || user.rol === "super_admin"
+          : esInterno && i.internoVisible && (!i.seccionInterno || perfilPuedeVer(user.perfil, i.seccionInterno)))
+    ),
+  });
+  const operacionesGroup = deStaff(OPERACIONES_NAV_GROUP);
+  const adminGroup = deStaff(ADMIN_NAV_GROUP);
 
   const gestionItems = esStaff
     ? GESTION_NAV_GROUP.items
@@ -51,8 +49,9 @@ export default function useNavGroups() {
   const groups = [
     ...(campanasItems.length > 0 ? [campanasGroup] : []),
     ...(gestionItems.length > 0 ? [gestionGroup] : []),
+    ...(operacionesGroup.items.length > 0 ? [operacionesGroup] : []),
     ...(adminGroup.items.length > 0 ? [adminGroup] : []),
   ];
 
-  return { groups, campanasGroup, gestionGroup, adminGroup, esStaff, canalesContratados };
+  return { groups, campanasGroup, gestionGroup, operacionesGroup, adminGroup, esStaff, canalesContratados };
 }

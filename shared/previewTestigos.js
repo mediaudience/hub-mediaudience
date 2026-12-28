@@ -19,13 +19,51 @@ export const VIEWPORT_TESTIGO = {
 
 export const TESTIGO_MAX_MB = 5;
 
-// Tamaño estándar de una creatividad: exacto o al doble (@2x, retina).
+// Tamaño estándar de una imagen, por su proporción: exacto, al doble (@2x) o
+// más grande. Cada formato tiene una proporción distinta, así que no hay dudas.
+// null = no calza con ninguno sin deformarse o es más chica que el formato.
 export function formatoDeCreatividad(ancho, alto) {
   for (const f of FORMATOS_TESTIGO) {
-    if (f.ancho === ancho && f.alto === alto) return { ...f, retina: false };
-    if (f.ancho * 2 === ancho && f.alto * 2 === alto) return { ...f, retina: true };
+    const r = ancho / alto / (f.ancho / f.alto);
+    if (Math.abs(r - 1) <= 0.02 && ancho >= f.ancho * 0.98) return { ...f, retina: ancho > f.ancho };
   }
   return null;
+}
+
+// --- Un banner por testigo (pedido de Jose 2026-12-28) ------------------------
+
+// Dispositivo que se propone para un tamaño, y si entra en esa pantalla.
+export const cabeEn = (dev, ancho) => ancho <= VIEWPORT_TESTIGO[dev].ancho;
+export const dispositivoPara = (ancho, alto) => (ancho === 320 && alto === 100 ? "mobile" : "desktop");
+
+// Separación en px entre dos rectángulos; null si son el mismo espacio (uno
+// dentro del otro, como pasa con el div y el iframe del anuncio).
+function separacion(a, b) {
+  const dx = Math.max(a.x, b.x) - Math.min(a.x + a.w, b.x + b.w);
+  const dy = Math.max(a.y, b.y) - Math.min(a.y + a.h, b.y + b.h);
+  if (dx < 0 && dy < 0) return (dx * dy) / Math.min(a.w * a.h, b.w * b.h) > 0.5 ? null : 0;
+  return Math.hypot(Math.max(dx, 0), Math.max(dy, 0));
+}
+
+// Espacios del sitio donde entra un banner de w×h, del mejor al peor: primero
+// los que no tienen otro anuncio cerca y, entre esos, el que está más arriba.
+export function lugaresPara(meta, w, h) {
+  const espacios = meta?.espacios || [];
+  const vecinos = [...espacios.filter((e) => e.origen === "detectado"), ...(meta?.anuncios || [])];
+  const unicos = [];
+  for (const e of espacios) {
+    if (e.origen !== "detectado" || e.w !== w || e.h !== h) continue;
+    if (unicos.some((u) => separacion(u, e) === null)) continue;
+    const cerca = Math.min(Infinity, ...vecinos.map((v) => separacion(e, v)).filter((d) => d !== null));
+    unicos.push({ ...e, nivel: cerca >= 250 ? 0 : cerca >= 60 ? 1 : 2 });
+  }
+  return unicos.sort((a, b) => a.nivel - b.nivel || a.y - b.y);
+}
+
+// Desplazamiento que deja el espacio al centro de la pantalla.
+export function scrollPara(dev, meta, e) {
+  const { alto } = VIEWPORT_TESTIGO[dev];
+  return Math.round(Math.min(Math.max(e.y - (alto - e.h) / 2, 0), Math.max(0, meta.alto - alto)));
 }
 
 // --- Creatividades en tag (script, iframe) ----------------------------------

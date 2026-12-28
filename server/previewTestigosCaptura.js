@@ -162,6 +162,19 @@ function detectarEspacios(formatos) {
   return out;
 }
 
+// Otros anuncios del sitio, de cualquier tamaño: sirven para no proponer un
+// lugar pegado a uno de ellos.
+function detectarAnuncios() {
+  const out = [];
+  const sel = 'iframe[id^="google_ads_iframe"],ins.adsbygoogle,[id^="div-gpt-ad"],[data-google-query-id],iframe[src*="doubleclick"],iframe[src*="googlesyndication"]';
+  for (const el of document.querySelectorAll(sel)) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 100 || r.height < 40 || out.length >= 80) continue;
+    out.push({ x: Math.round(r.left + scrollX), y: Math.round(r.top + scrollY), w: Math.round(r.width), h: Math.round(r.height) });
+  }
+  return out;
+}
+
 async function capturarDispositivo(browser, url, dev, destino) {
   const vp = VIEWPORT_TESTIGO[dev];
   const page = await browser.newPage();
@@ -203,7 +216,6 @@ async function capturarDispositivo(browser, url, dev, destino) {
     await page.evaluate(() => scrollTo(0, 0));
     await page.evaluate(bloquearFlotantes);
     await new Promise((r) => setTimeout(r, 600));
-    const espacios = await page.evaluate(detectarEspacios, FORMATOS_TESTIGO);
     const alto = await page.evaluate(
       (max) => Math.min(Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, innerHeight), max),
       ALTO_MAXIMO
@@ -211,6 +223,10 @@ async function capturarDispositivo(browser, url, dev, destino) {
     // Los zócalos y avisos que aparecen tarde los agarra el intervalo.
     await new Promise((r) => setTimeout(r, 900));
     const titulo = await page.title().catch(() => '');
+    // Los espacios se miden pegados a la foto: si se miden antes, un anuncio
+    // que carga tarde mueve la página y el banner queda corrido.
+    const antes = await page.evaluate(detectarEspacios, FORMATOS_TESTIGO);
+    const anuncios = await page.evaluate(detectarAnuncios);
     const buf = await page.screenshot({
       type: 'jpeg',
       quality: 85,
@@ -218,11 +234,15 @@ async function capturarDispositivo(browser, url, dev, destino) {
       clip: { x: 0, y: 0, width: vp.ancho, height: alto },
     });
     await writeFile(destino, buf);
+    const despues = await page.evaluate(detectarEspacios, FORMATOS_TESTIGO).catch(() => []);
+    const quietos = antes.filter((a) => despues.some((d) => d.w === a.w && d.h === a.h && Math.abs(d.x - a.x) <= 4 && Math.abs(d.y - a.y) <= 4));
+    const espacios = quietos.length ? quietos : antes;
     return {
       meta: {
         ancho: vp.ancho,
         alto,
         escala: vp.escala,
+        anuncios,
         espacios: espacios.filter((e) => e.y + e.h <= alto).map((e, i) => ({ id: `${dev[0]}${i + 1}`, ...e, origen: 'detectado' })),
       },
       titulo,

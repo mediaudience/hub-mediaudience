@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import Card from "../../components/common/Card";
 import Spinner from "../../components/common/Spinner";
 import EmptyState from "../../components/common/EmptyState";
@@ -9,12 +9,15 @@ import {
 } from "./testigos/comunes";
 import EditorReward from "./testigos/EditorReward";
 import CreativosTag from "./testigos/CreativosTag";
-import { FORMATOS_TESTIGO, TESTIGO_MAX_MB, VIEWPORT_TESTIGO } from "../../../shared/previewTestigos";
+import PanelUnico, { OtraPieza, SelectorDispositivo } from "./testigos/PanelUnico";
+import PiezaCampos, { PIEZA_VACIA, piezaLista, subirPieza, tamanoDePieza } from "./testigos/Pieza";
+import { FORMATOS_TESTIGO, TESTIGO_MAX_MB, VIEWPORT_TESTIGO, cabeEn, dispositivoPara, scrollPara } from "../../../shared/previewTestigos";
 import { cargarFuentes, fechaLima, hostDe, renderDispositivo, renderLamina } from "../../utils/testigoRender";
 
-// Admin > Preview Testigos: Raiza pone la URL del medio, sube las
-// creatividades y descarga el testigo (desktop, mobile y lámina 16:9) para el
-// reporte, sin Photoshop. Backend en server/previewTestigosRoutes.js.
+// Operaciones > Preview Testigos: Raiza sube una pieza (imagen o tag), elige el
+// sitio y descarga el testigo (desktop, mobile y lámina 16:9) para el
+// reporte, sin Photoshop. Va un banner por testigo; los anteriores al
+// 2026-12-28 conservan el editor con todos sus espacios. Backend en server/previewTestigosRoutes.js.
 
 function subirCreativo(id, file) {
   return fetch(`${API}/${id}/creativos`, {
@@ -46,6 +49,8 @@ function Lista() {
   const [datos, setDatos] = useState(null);
   const [error, setError] = useState("");
   const [form, setForm] = useState({ nombre: "", cliente_id: "", canal: "", campana: "", url: "", tipo: "web" });
+  const [pieza, setPieza] = useState(PIEZA_VACIA);
+  const [devElegido, setDevElegido] = useState("");
   const [soloSinCampana, setSoloSinCampana] = useState(false);
   const [creando, setCreando] = useState(false);
   const [borrando, setBorrando] = useState(null);
@@ -70,6 +75,10 @@ function Lista() {
     return () => clearInterval(t);
   }, [hayCapturando, cargar]);
 
+  const tamano = tamanoDePieza(pieza);
+  const [anchoPieza, altoPieza] = tamano ? tamano.split("x").map(Number) : [0, 0];
+  const dispositivo = devElegido && cabeEn(devElegido, anchoPieza) ? devElegido : dispositivoPara(anchoPieza, altoPieza);
+
   async function crear(e) {
     e.preventDefault();
     setCreando(true);
@@ -77,8 +86,13 @@ function Lista() {
     try {
       const otro = form.campana === OTRO_NOMBRE;
       const body = { ...form, campana: otro ? "" : form.campana, nombre: otro ? form.nombre : "" };
+      if (form.tipo === "web") body.dispositivo = dispositivo;
       const r = await apiFetch(API, { method: "POST", body: JSON.stringify(body) });
-      navigate(`/admin/preview-testigos/${r.testigo.id}`);
+      // La pieza viaja mientras el sitio se captura. Si falla, el testigo queda
+      // creado y el editor la vuelve a pedir.
+      let aviso = "";
+      if (form.tipo === "web") await subirPieza(r.testigo.id, pieza).catch((err) => (aviso = `No se pudo cargar la pieza: ${err.message}`));
+      navigate(`/admin/preview-testigos/${r.testigo.id}`, { state: { error: aviso } });
     } catch (err) {
       setError(err.message);
       setCreando(false);
@@ -103,7 +117,7 @@ function Lista() {
       <div className="mb-6">
         <h1 className="font-display font-medium text-gray-900 text-[28px] md:text-[34px] leading-tight tracking-tight">Preview Testigos</h1>
         <p className="mt-1 text-sm text-slate-label max-w-2xl">
-          Elige la campaña y arma el testigo con la captura del medio o con el recorrido de un Video Reward. Queda guardado en esa campaña y, cuando lo
+          Sube la pieza, elige el sitio y sale el preview con un solo banner, o arma el recorrido de un Video Reward. Queda guardado en esa campaña y, cuando lo
           publicas, el cliente lo ve en la pestaña Testigo de su servicio.
         </p>
       </div>
@@ -119,7 +133,7 @@ function Lista() {
         <form onSubmit={crear} className="grid gap-3">
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Tipo de testigo">
             {[
-              ["web", "Sitio web", "Banners en un medio"],
+              ["web", "Sitio web", "Un banner en un medio"],
               ["video_reward", "Video Reward", "Video en una app"],
             ].map(([v, titulo, detalle]) => (
               <label
@@ -141,6 +155,7 @@ function Lista() {
               </label>
             ))}
           </div>
+          {form.tipo === "web" && <Paso n={1}>Campaña</Paso>}
           <div className="grid gap-3 md:grid-cols-[1fr_0.8fr_1.8fr] items-end">
             <DestinoSelector
               idBase="pt-nuevo"
@@ -150,47 +165,64 @@ function Lista() {
               onChange={(v) => setForm((f) => ({ ...f, ...v }))}
             />
           </div>
-          <div className={`grid gap-3 items-end ${form.tipo !== "web" ? (form.campana === OTRO_NOMBRE ? "md:grid-cols-[minmax(0,420px)_auto] justify-start" : "justify-items-start") : form.campana === OTRO_NOMBRE ? "md:grid-cols-[1fr_1.6fr_auto]" : "md:grid-cols-[1fr_auto]"}`}>
-            {form.campana === OTRO_NOMBRE && (
-              <div>
-                <label htmlFor="pt-nombre" className="block text-xs text-gray-500 mb-1">
-                  Nombre provisorio
-                </label>
-                <input
-                  id="pt-nombre"
-                  className={inputClass}
-                  required
-                  maxLength={160}
-                  placeholder="Ej. CuidadoCapilar diciembre"
-                  value={form.nombre}
-                  onChange={(e) => setForm((f) => ({ ...f, nombre: e.target.value }))}
-                />
+          {form.campana === OTRO_NOMBRE && (
+            <div className="max-w-[420px]">
+              <label htmlFor="pt-nombre" className="block text-xs text-gray-500 mb-1">
+                Nombre provisorio
+              </label>
+              <input
+                id="pt-nombre"
+                className={inputClass}
+                required
+                maxLength={160}
+                placeholder="Ej. CuidadoCapilar diciembre"
+                value={form.nombre}
+                onChange={(e) => setForm((f) => ({ ...f, nombre: e.target.value }))}
+              />
+            </div>
+          )}
+          {form.tipo === "web" && (
+            <div className="mt-2 grid gap-6 md:grid-cols-2">
+              <div className="grid content-start gap-3">
+                <Paso n={2}>Pieza</Paso>
+                <PiezaCampos idBase="pt-nueva" valor={pieza} onChange={setPieza} />
               </div>
-            )}
-            {form.tipo === "web" && (
-              <div>
-                <label htmlFor="pt-url" className="block text-xs text-gray-500 mb-1">
-                  URL donde corre el anuncio
-                </label>
-                <input
-                  id="pt-url"
-                  type="url"
-                  className={inputClass}
-                  required
-                  placeholder="https://www.medio.com/nota"
-                  value={form.url}
-                  onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))}
-                />
+              <div className="grid content-start gap-3">
+                <Paso n={3}>Sitio</Paso>
+                <div>
+                  <label htmlFor="pt-url" className="block text-xs text-gray-500 mb-1">
+                    URL donde corre el anuncio
+                  </label>
+                  <input
+                    id="pt-url"
+                    type="url"
+                    className={inputClass}
+                    required
+                    placeholder="https://www.medio.com/nota"
+                    value={form.url}
+                    onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))}
+                  />
+                </div>
+                <div>
+                  <span className="block text-xs text-gray-500 mb-1">Dispositivo</span>
+                  <SelectorDispositivo valor={dispositivo} onChange={setDevElegido} ancho={anchoPieza} />
+                </div>
               </div>
-            )}
-            <button type="submit" className={btnPrimario} disabled={creando || !form.cliente_id || !form.canal || !form.campana}>
-              {creando ? "Creando…" : form.tipo === "web" ? "Capturar" : "Crear"}
+            </div>
+          )}
+          <div className="mt-1">
+            <button
+              type="submit"
+              className={btnPrimario}
+              disabled={creando || !form.cliente_id || !form.canal || !form.campana || (form.tipo === "web" && !piezaLista(pieza))}
+            >
+              {creando ? "Creando…" : form.tipo === "web" ? "Sacar el preview" : "Crear"}
             </button>
           </div>
         </form>
         <p className="mt-3 text-xs text-gray-500">
           {form.tipo === "web"
-            ? "La captura tarda entre 30 y 60 segundos: se abre el medio como computadora y como celular, y se buscan solos los espacios de publicidad."
+            ? "Va un banner por testigo. El hub abre el sitio, elige el mejor espacio de ese tamaño y arma el preview. Tarda entre 30 y 60 segundos."
             : "Luego eliges la app, subes el video y sale el recorrido completo en 5 pantallas de celular."}
         </p>
       </Card>
@@ -201,7 +233,7 @@ function Lista() {
         </div>
       )}
       {datos && datos.testigos.length === 0 && (
-        <EmptyState message="Todavía no hay testigos. Crea el primero con la URL de un medio donde esté corriendo la campaña." />
+        <EmptyState message="Todavía no hay testigos. Crea el primero con una pieza y la URL de un medio donde esté corriendo la campaña." />
       )}
       {datos && sinCampana > 0 && (
         <div className="mb-3 flex flex-wrap items-center gap-3 rounded-lg border border-semaphore-orange/40 bg-semaphore-orange/5 px-4 py-2.5 text-sm text-gray-700">
@@ -220,7 +252,7 @@ function Lista() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-line text-left">
-                  {["Campaña", "Medio", "Creatividades", "Captura", "Hub del cliente", "Actualizado", "Por", ""].map((h) => (
+                  {["Campaña", "Medio", "Pieza", "Captura", "Hub del cliente", "Actualizado", "Por", ""].map((h) => (
                     <th key={h} className="label-mono !text-[11.5px] text-gray-400 font-normal px-4 py-3 whitespace-nowrap">
                       {h}
                     </th>
@@ -242,7 +274,13 @@ function Lista() {
                       </div>
                     </td>
                     <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{t.tipo === "video_reward" ? `Video Reward · ${t.app_nombre}` : hostDe(t.url)}</td>
-                    <td className="px-4 py-3 text-gray-600 tabular-nums">{t.tipo === "video_reward" ? "—" : t.n_creativos}</td>
+                    <td className="px-4 py-3 text-gray-600 tabular-nums whitespace-nowrap">
+                      {t.tipo === "video_reward"
+                        ? "—"
+                        : t.unico
+                          ? [t.tamano_pieza || "Falta", t.dispositivo === "mobile" ? "celular" : "computadora"].join(" · ")
+                          : `${t.n_creativos} ${t.n_creativos === 1 ? "creatividad" : "creatividades"}`}
+                    </td>
                     <td className="px-4 py-3">
                       <EstadoChip estado={t.estado} />
                     </td>
@@ -279,19 +317,31 @@ function Lista() {
   );
 }
 
+function Paso({ n, children }) {
+  return (
+    <h3 className="flex items-center gap-2 text-sm font-medium text-gray-900">
+      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-brand-magenta/50 text-xs text-brand-magenta tabular-nums">{n}</span>
+      {children}
+    </h3>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Editor
 // ---------------------------------------------------------------------------
 
 const nombreArchivo = (t, sufijo) =>
-  `Testigo_${t.cliente_nombre ? `${t.cliente_nombre}_` : ""}${t.nombre}_${hostDe(t.url)}_${sufijo}.png`.replace(/[^\w.\-áéíóúñÁÉÍÓÚÑ]+/g, "_");
+  `Testigo_${t.cliente_nombre ? `${t.cliente_nombre}_` : ""}${t.nombre}_${hostDe(t.url)}_${t.unico && t.tamano_pieza ? `${t.tamano_pieza.replace("×", "x")}_` : ""}${sufijo}.png`.replace(/[^\w.\-áéíóúñÁÉÍÓÚÑ]+/g, "_");
 
 function Editor({ id }) {
   const navigate = useNavigate();
+  const llegada = useLocation().state;
   const [t, setT] = useState(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(llegada?.error || "");
+  const [otraPieza, setOtraPieza] = useState(false);
+  const [enviando, setEnviando] = useState(false);
   const [aviso, setAviso] = useState("");
-  const [vista, setVista] = useState("desktop");
+  const [vistaElegida, setVista] = useState("desktop");
   const [sel, setSel] = useState(null);
   const [capturas, setCapturas] = useState({});
   const [imgsCreativos, setImgsCreativos] = useState(new Map());
@@ -312,6 +362,11 @@ function Editor({ id }) {
   const pendiente = useRef({});
   const arrastre = useRef(null);
   const fileRef = useRef(null);
+
+  // Un solo banner: se ve el dispositivo elegido o su lámina.
+  const unico = !!t?.unico;
+  const devUnico = t?.dispositivo || "desktop";
+  const vista = unico && vistaElegida !== "lamina" ? devUnico : vistaElegida;
 
   const cargar = useCallback(async () => {
     try {
@@ -428,8 +483,9 @@ function Editor({ id }) {
       url: t.url,
       titulo: t.titulo_pagina,
       fecha: fechaLima(t.capturado_at),
-      mostrarVacios: seleccion !== undefined,
-      seleccion,
+      // Con un solo banner se ve limpio, tal como se descarga.
+      mostrarVacios: seleccion !== undefined && !t.unico,
+      seleccion: t.unico ? undefined : seleccion,
     }),
     [t, capturas, opciones, creativosMap]
   );
@@ -440,8 +496,9 @@ function Editor({ id }) {
     if (!cv || !t || t.estado !== "listo" || !capturas.desktop) return;
     let r;
     if (vista === "lamina") {
-      const d = t.desktop ? renderDispositivo("desktop", datosDev("desktop")).canvas : null;
-      const m = t.mobile && capturas.mobile ? renderDispositivo("mobile", datosDev("mobile")).canvas : null;
+      const va = (dev) => !t.unico || t.dispositivo === dev;
+      const d = t.desktop && va("desktop") ? renderDispositivo("desktop", datosDev("desktop")).canvas : null;
+      const m = t.mobile && capturas.mobile && va("mobile") ? renderDispositivo("mobile", datosDev("mobile")).canvas : null;
       r = { canvas: renderLamina({ desktop: d, mobile: m, campana: t.campana || t.nombre, cliente: t.cliente_nombre, url: t.url, fecha: fechaLima(t.capturado_at) }) };
     } else {
       if (!t[vista] || !capturas[vista]) return;
@@ -467,6 +524,7 @@ function Editor({ id }) {
     const lista = t[vista]?.espacios || [];
     for (let i = lista.length - 1; i >= 0; i--) {
       const e = lista[i];
+      if (unico && !t.asignaciones[e.id]) continue;
       if (p.x >= e.x && p.x <= e.x + e.w && p.y >= e.y && p.y <= e.y + e.h) return e;
     }
     return null;
@@ -492,6 +550,12 @@ function Editor({ id }) {
     if (!a.movio && Math.hypot(p.x - a.inicio.x, p.y - a.inicio.y) < 4) return;
     a.movio = true;
     const meta = t[vista];
+    if (unico) {
+      const esp = meta.espacios.find((s) => s.id === a.id);
+      if (esp) ponerAMano(vista, esp, p.x - a.dx, p.y - a.dy);
+      a.id = idAMano(vista);
+      return;
+    }
     const espacios = meta.espacios.map((s) =>
       s.id === a.id
         ? {
@@ -508,6 +572,10 @@ function Editor({ id }) {
     const a = arrastre.current;
     arrastre.current = null;
     if (!a) return;
+    if (unico) {
+      if (a.movio) guardar({ [`${vista}_espacios`]: t[vista].espacios, asignaciones: t.asignaciones });
+      return;
+    }
     if (a.movio) {
       guardar({ [`${vista}_espacios`]: t[vista].espacios });
       return;
@@ -539,6 +607,91 @@ function Editor({ id }) {
     cv.addEventListener("wheel", onWheel, { passive: false });
     return () => cv.removeEventListener("wheel", onWheel);
   }); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // --- Un solo banner ---------------------------------------------------------
+  // Al arrastrarlo se guarda un lugar propio ("a mano"): los espacios del sitio
+  // quedan donde estaban para poder volver a ellos.
+  const idAMano = (dev) => `${dev[0]}u`;
+
+  function ponerAMano(dev, { w, h }, x, y) {
+    const c = t.creativos.at(-1);
+    const meta = t[dev];
+    const lugar = {
+      id: idAMano(dev),
+      w,
+      h,
+      x: Math.round(Math.min(Math.max(x, 0), meta.ancho - w)),
+      y: Math.round(Math.min(Math.max(y, 0), meta.alto - h)),
+      origen: "manual",
+    };
+    const espacios = [...meta.espacios.filter((e) => e.id !== lugar.id), lugar];
+    const asignaciones = { [lugar.id]: c.id };
+    setT((prev) => ({ ...prev, asignaciones, [dev]: { ...prev[dev], espacios } }));
+    return { espacios, asignaciones };
+  }
+
+  function ubicarAMano() {
+    const c = t.creativos.at(-1);
+    const vp = VIEWPORT_TESTIGO[devUnico];
+    const r = ponerAMano(
+      devUnico,
+      { w: c.ancho, h: c.alto },
+      (vp.ancho - c.ancho) / 2,
+      Math.min(opciones.scroll[devUnico] || 0, Math.max(0, t[devUnico].alto - vp.alto)) + (vp.alto - c.alto) / 2
+    );
+    guardar({ [`${devUnico}_espacios`]: r.espacios, asignaciones: r.asignaciones });
+    setVista(devUnico);
+    setAviso("Arrastra el banner hasta donde va.");
+  }
+
+  function irALugar(lugar) {
+    const asignaciones = { [lugar.id]: t.creativos.at(-1).id };
+    setT((prev) => ({ ...prev, asignaciones }));
+    guardar({ asignaciones });
+    cambiarOpciones({ scroll: { [devUnico]: scrollPara(devUnico, t[devUnico], lugar) } });
+    setVista(devUnico);
+  }
+
+  async function cambiarDispositivo(dispositivo) {
+    await guardarYa();
+    try {
+      setT((await apiFetch(`${API}/${id}`, { method: "PATCH", body: JSON.stringify({ dispositivo }) })).testigo);
+      setSucio(true);
+      setVista(dispositivo);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  async function cambiarPieza(pieza) {
+    setEnviando(true);
+    setError("");
+    try {
+      await guardarYa();
+      setT((await subirPieza(id, pieza)).testigo);
+      setSucio(true);
+      return true;
+    } catch (err) {
+      setError(err.message);
+      return false;
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  async function crearOtraPieza(pieza, dispositivo) {
+    setEnviando(true);
+    setError("");
+    try {
+      const r = await apiFetch(`${API}/${id}/otra-pieza`, { method: "POST", body: JSON.stringify({ dispositivo }) });
+      let falla = "";
+      await subirPieza(r.testigo.id, pieza).catch((err) => (falla = `No se pudo cargar la pieza: ${err.message}`));
+      navigate(`/admin/preview-testigos/${r.testigo.id}`, { state: { error: falla } });
+    } catch (err) {
+      setError(err.message);
+      setEnviando(false);
+    }
+  }
 
   function irAEspacio(dev, esp) {
     setVista(dev);
@@ -647,8 +800,9 @@ function Editor({ id }) {
   function canvasesDelTestigo() {
     const dev = (d) => renderDispositivo(d, datosDev(d)).canvas;
     const out = {};
-    if (t.desktop && capturas.desktop) out.desktop = dev("desktop");
-    if (t.mobile && capturas.mobile) out.mobile = dev("mobile");
+    const va = (d) => t[d] && capturas[d] && (!t.unico || t.dispositivo === d);
+    if (va("desktop")) out.desktop = dev("desktop");
+    if (va("mobile")) out.mobile = dev("mobile");
     out.lamina = renderLamina({
       desktop: out.desktop || null,
       mobile: out.mobile || null,
@@ -712,22 +866,11 @@ function Editor({ id }) {
   async function descargar(cual) {
     await cargarFuentes();
     const hechos = [];
-    const dev = (d) => renderDispositivo(d, datosDev(d)).canvas;
-    for (const v of cual === "todo" ? ["desktop", "mobile", "lamina"] : [cual]) {
-      if (v !== "lamina" && (!t[v] || !capturas[v])) continue;
-      const canvas =
-        v === "lamina"
-          ? renderLamina({
-              desktop: t.desktop && capturas.desktop ? dev("desktop") : null,
-              mobile: t.mobile && capturas.mobile ? dev("mobile") : null,
-              campana: t.campana || t.nombre,
-              cliente: t.cliente_nombre,
-              url: t.url,
-              fecha: fechaLima(t.capturado_at),
-            })
-          : dev(v);
+    const { miniatura: _, ...canvases } = canvasesDelTestigo();
+    for (const [v, canvas] of Object.entries(canvases)) {
+      if (cual !== "todo" && v !== cual) continue;
       await descargarCanvas(canvas, nombreArchivo(t, v));
-      hechos.push(v);
+      hechos.push(v === "lamina" ? "lámina" : v);
     }
     setAviso(`Descargado: ${hechos.join(", ")}.`);
   }
@@ -768,6 +911,7 @@ function Editor({ id }) {
     (n, d) => n + (t[d]?.espacios || []).filter((e) => t.creativos.some((c) => c.id === t.asignaciones[e.id])).length,
     0
   );
+  const colocado = !unico || nConCreativo > 0;
 
   return (
     <div className="max-w-[1500px]">
@@ -776,7 +920,7 @@ function Editor({ id }) {
       </Link>
       <div className="mt-2 mb-5 flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <div className="label-mono text-gray-400">{[t.cliente_nombre, hostDe(t.url)].filter(Boolean).join(" · ")}</div>
+          <div className="label-mono text-gray-400">{[t.cliente_nombre, hostDe(t.url), unico && t.tamano_pieza].filter(Boolean).join(" · ")}</div>
           <h1 className="font-display font-medium text-gray-900 text-[26px] md:text-[30px] leading-tight tracking-tight break-words">{t.nombre}</h1>
           <a href={t.url} target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-brand-magenta break-all">
             {t.url}
@@ -787,8 +931,13 @@ function Editor({ id }) {
             Volver a capturar
           </button>
           <button type="button" className={btnClass} onClick={() => setMostrarOtra((v) => !v)}>
-            Usar en otra URL
+            {unico ? "Mismo banner en otro sitio" : "Usar en otra URL"}
           </button>
+          {unico && (
+            <button type="button" className={btnClass} disabled={t.estado !== "listo"} onClick={() => setOtraPieza((v) => !v)}>
+              Otra pieza en este sitio
+            </button>
+          )}
         </div>
       </div>
 
@@ -797,7 +946,8 @@ function Editor({ id }) {
         clientes={clientes}
         sucio={sucio}
         publicando={publicando}
-        listo={t.estado === "listo" && !!capturas.desktop}
+        listo={t.estado === "listo" && !!capturas.desktop && colocado}
+        motivo={colocado ? undefined : "Falta colocar el banner en el sitio"}
         onPublicar={publicar}
         onQuitar={quitarDelHub}
         onDestino={cambiarDestino}
@@ -808,7 +958,7 @@ function Editor({ id }) {
           <form onSubmit={duplicar} className="flex flex-wrap items-end gap-3">
             <div className="flex-1 min-w-[240px]">
               <label htmlFor="pt-otra" className="block text-xs text-gray-500 mb-1">
-                Mismas creatividades, otro medio
+                {unico ? "El mismo banner, en otro sitio" : "Mismas creatividades, otro medio"}
               </label>
               <input
                 id="pt-otra"
@@ -827,6 +977,12 @@ function Editor({ id }) {
         </Card>
       )}
 
+      {unico && otraPieza && (
+        <Card className="p-4 mb-4 max-w-2xl" hover={false}>
+          <OtraPieza t={t} enviando={enviando} onCrear={crearOtraPieza} onCerrar={() => setOtraPieza(false)} />
+        </Card>
+      )}
+
       {error && (
         <div role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600 flex justify-between gap-3">
           <span>{error}</span>
@@ -839,6 +995,26 @@ function Editor({ id }) {
       <div className="grid gap-4 xl:grid-cols-[340px_minmax(0,1fr)] items-start">
         {/* Panel izquierdo */}
         <Card className="divide-y divide-line" hover={false}>
+          {unico ? (
+            <PanelUnico
+              t={t}
+              dev={devUnico}
+              enviando={enviando}
+              antes={guardarYa}
+              onPieza={cambiarPieza}
+              onTestigo={(nuevo) => {
+                // Lo que se esté moviendo en este momento no se pisa.
+                if (arrastre.current || Object.keys(pendiente.current).length) return;
+                setT(nuevo);
+                setSucio(!!nuevo.cambios_sin_publicar || !nuevo.publicado_at);
+              }}
+              onError={setError}
+              onLugar={irALugar}
+              onDispositivo={cambiarDispositivo}
+              onAMano={ubicarAMano}
+            />
+          ) : (
+            <>
           <section className="p-4">
             <div className="flex items-baseline justify-between mb-3">
               <h2 className="font-display text-sm font-semibold text-gray-900">Creatividades</h2>
@@ -1016,6 +1192,8 @@ function Editor({ id }) {
               </div>
             )}
           </section>
+            </>
+          )}
         </Card>
 
         {/* Lienzo */}
@@ -1026,7 +1204,7 @@ function Editor({ id }) {
                 ["desktop", "Desktop"],
                 ["mobile", "Mobile"],
                 ["lamina", "Lámina 16:9"],
-              ].map(([v, l]) => (
+              ].filter(([v]) => !unico || v === "lamina" || v === devUnico).map(([v, l]) => (
                 <button
                   key={v}
                   type="button"
@@ -1065,7 +1243,7 @@ function Editor({ id }) {
                   {t.posicion_cola > 0
                     ? `Hay ${t.posicion_cola} captura${t.posicion_cola > 1 ? "s" : ""} antes. `
                     : ""}
-                  Tarda entre 30 y 60 segundos. Mientras tanto puedes ir subiendo las creatividades.
+                  Tarda entre 30 y 60 segundos. {unico ? "El banner se coloca solo cuando termina." : "Mientras tanto puedes ir subiendo las creatividades."}
                 </p>
               </div>
             )}
@@ -1112,15 +1290,19 @@ function Editor({ id }) {
           <div className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-3">
             <span className="basis-full lg:basis-0 lg:flex-1 text-xs text-gray-500 min-w-0" aria-live="polite">
               {aviso ||
-                (vista === "lamina"
+                (unico
+                  ? vista === "lamina"
+                    ? "Lista para la PPT. El lugar del banner se ajusta en la otra pestaña."
+                    : "Arrastra el banner para moverlo. Rueda del mouse para desplazar."
+                  : vista === "lamina"
                   ? "Desktop y mobile juntos, listos para la PPT. Ajusta cada uno en su pestaña."
                   : "Clic en un espacio para cambiar la creatividad. Arrástralo para moverlo. Rueda del mouse para desplazar.")}
             </span>
-            <button type="button" className={btnClass} disabled={t.estado !== "listo"} onClick={() => descargar(vista)}>
+            <button type="button" className={btnClass} disabled={t.estado !== "listo" || !colocado} onClick={() => descargar(vista)}>
               Descargar PNG
             </button>
-            <button type="button" className={btnPrimario} disabled={t.estado !== "listo"} onClick={() => descargar("todo")}>
-              Descargar los 3
+            <button type="button" className={btnPrimario} disabled={t.estado !== "listo" || !colocado} onClick={() => descargar("todo")}>
+              {unico ? "Descargar los 2" : "Descargar los 3"}
             </button>
           </div>
         </Card>

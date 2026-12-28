@@ -8,7 +8,7 @@ import { capturarMedio, validarUrlMedio } from './previewTestigosCaptura.js';
 import { fotografiarTag } from './previewTestigosTags.js';
 import {
   formatoDeCreatividad, FORMATOS_TESTIGO, TESTIGO_MAX_MB, TAG_MAX_CARACTERES, tamanoDeTag,
-  PASOS_REWARD, APPS_DEMO, RECOMPENSAS, configRewardDefecto,
+  PASOS_REWARD, APPS_DEMO, RECOMPENSAS, configRewardDefecto, VIEWPORT_TESTIGO, cabeEn, lugaresPara, scrollPara,
 } from '../shared/previewTestigos.js';
 import db from './db.js';
 import { getCampanasClienteCanal } from './dataAccess.js';
@@ -45,14 +45,23 @@ function parse(json, porDefecto) {
 
 const SELECT = `
   SELECT t.*, c.nombre AS cliente_nombre, u.nombre AS creado_por_nombre, k2.nombre AS canal_nombre,
-         (SELECT COUNT(*) FROM preview_testigo_creativos k WHERE k.testigo_id = t.id) AS n_creativos
+         (SELECT COUNT(*) FROM preview_testigo_creativos k WHERE k.testigo_id = t.id) AS n_creativos,
+         (SELECT k.ancho || '×' || k.alto FROM preview_testigo_creativos k WHERE k.testigo_id = t.id ORDER BY k.id DESC LIMIT 1) AS tamano_pieza
   FROM preview_testigos t
   LEFT JOIN clientes c ON c.id = t.cliente_id
   LEFT JOIN users u ON u.id = t.creado_por
   LEFT JOIN canales k2 ON k2.slug = t.canal`;
 
+// Testigos de un solo banner (desde 2026-12-28): opciones.unico + dispositivo.
+// Los anteriores siguen con todos sus espacios.
+const esUnico = (t) => parse(t?.opciones_json, {}).unico === true;
+
 function ficha(t, conDetalle = false) {
+  const op = parse(t.opciones_json, {});
   const base = {
+    unico: op.unico === true,
+    dispositivo: op.unico ? op.dispositivo : null,
+    tamano_pieza: t.tamano_pieza,
     id: t.id,
     tipo: t.tipo,
     nombre: t.nombre,
@@ -122,11 +131,48 @@ const buscar = (id) => db.prepare(`${SELECT} WHERE t.id = ?`).get(Number(id));
 const cola = [];
 let trabajando = false;
 
+// Testigo de un solo banner: lo pone en el mejor lugar del sitio y centra la
+// vista ahí. Si ya estaba en un lugar de ese tamaño, lo respeta (salvo `mover`).
+function colocarUnico(testigoId, t, creativos, mover) {
+  const op = parse(t.opciones_json, {});
+  const c = creativos.at(-1);
+  if (!c) return;
+  const dev = cabeEn(op.dispositivo, c.ancho) ? op.dispositivo : 'desktop';
+  const meta = parse(t[`${dev}_json`], null);
+  const previas = parse(t.asignaciones_json, {});
+  const mismo = !mover && meta?.espacios.find((e) => previas[e.id] && e.w === c.ancho && e.h === c.alto);
+  const lugar = mismo || lugaresPara(meta, c.ancho, c.alto)[0];
+  const scroll = { ...op.scroll, ...(lugar && !mismo ? { [dev]: scrollPara(dev, meta, lugar) } : {}) };
+  db.prepare('UPDATE preview_testigos SET asignaciones_json = ?, opciones_json = ? WHERE id = ?').run(
+    JSON.stringify(lugar ? { [lugar.id]: c.id } : {}),
+    JSON.stringify({ ...op, dispositivo: dev, scroll }),
+    testigoId
+  );
+}
+
+// Un testigo de un solo banner guarda una sola pieza: la nueva reemplaza a la
+// anterior.
+async function dejarSoloPieza(testigoId, creativoId) {
+  const otras = db.prepare('SELECT id, archivo FROM preview_testigo_creativos WHERE testigo_id = ? AND id != ?').all(testigoId, creativoId);
+  for (const c of otras) {
+    db.prepare('UPDATE preview_testigo_tags SET creativo_id = NULL, cuadro = NULL WHERE creativo_id = ?').run(c.id);
+    db.prepare('DELETE FROM preview_testigo_creativos WHERE id = ?').run(c.id);
+    await rm(path.join(carpeta(testigoId), c.archivo), { force: true }).catch(() => {});
+  }
+}
+
+async function quitarTags(testigoId) {
+  const tags = db.prepare('SELECT * FROM preview_testigo_tags WHERE testigo_id = ?').all(testigoId);
+  db.prepare('DELETE FROM preview_testigo_tags WHERE testigo_id = ?').run(testigoId);
+  for (const g of tags) await borrarCuadros(g);
+}
+
 // Asigna a cada espacio sin creatividad la primera del mismo tamaño.
-function autoAsignar(testigoId) {
-  const t = db.prepare('SELECT desktop_json, mobile_json, asignaciones_json FROM preview_testigos WHERE id = ?').get(testigoId);
+function autoAsignar(testigoId, mover = false) {
+  const t = db.prepare('SELECT desktop_json, mobile_json, asignaciones_json, opciones_json FROM preview_testigos WHERE id = ?').get(testigoId);
   if (!t) return;
   const creativos = db.prepare('SELECT id, ancho, alto FROM preview_testigo_creativos WHERE testigo_id = ? ORDER BY id').all(testigoId);
+  if (esUnico(t)) return colocarUnico(testigoId, t, creativos, mover);
   const asig = parse(t.asignaciones_json, {});
   for (const meta of [parse(t.desktop_json, null), parse(t.mobile_json, null)]) {
     for (const e of meta?.espacios || []) {
@@ -163,7 +209,7 @@ async function procesarCola() {
           `UPDATE preview_testigos SET estado = 'listo', error = NULL, desktop_json = ?, mobile_json = ?, titulo_pagina = ?,
              capturado_at = datetime('now'), updated_at = datetime('now') WHERE id = ?`
         ).run(JSON.stringify(r.desktop), JSON.stringify(r.mobile), r.titulo || null, id);
-        autoAsignar(id);
+        autoAsignar(id, true);
       } catch (err) {
         console.error(`[preview-testigos] captura ${id} falló:`, err.message);
         const msg = /ERR_NAME_NOT_RESOLVED|ERR_CONNECTION|ERR_ADDRESS/i.test(err.message)
@@ -257,7 +303,7 @@ async function despublicar(id) {
   ).catch(() => {});
 }
 
-async function crear(req, { nombre, clienteId, url, destino = {}, reward = null }) {
+async function crear(req, { nombre, clienteId, url, destino = {}, reward = null, unico = null }) {
   const { lastInsertRowid: id } = db
     .prepare(
       `INSERT INTO preview_testigos (nombre, cliente_id, canal, campana, anunciante, url, estado, creado_por, opciones_json, tipo, reward_json)
@@ -273,7 +319,12 @@ async function crear(req, { nombre, clienteId, url, destino = {}, reward = null 
       // Video Reward no captura nada: el navegador arma las pantallas.
       reward ? 'listo' : 'capturando',
       req.user.id,
-      JSON.stringify({ marco: true, sello: true, scroll: { desktop: 0, mobile: 0 } }),
+      JSON.stringify({
+        ...(unico ? { unico: true, dispositivo: unico === 'mobile' ? 'mobile' : 'desktop' } : {}),
+        marco: true,
+        sello: true,
+        scroll: { desktop: 0, mobile: 0 },
+      }),
       reward ? 'video_reward' : 'web',
       reward ? JSON.stringify(reward) : null
     );
@@ -303,7 +354,7 @@ router.post('/', async (req, res, next) => {
     const url = await validarUrlMedio(req.body?.url).catch((e) => {
       throw Object.assign(e, { status: 400 });
     });
-    const id = await crear(req, { nombre, clienteId, url, destino });
+    const id = await crear(req, { nombre, clienteId, url, destino, unico: req.body?.dispositivo });
     registrarActividad(req, { actor: req.user, accion: 'preview_testigo_crear', detalle: `${nombre} · ${url}` });
     encolar(id);
     res.status(201).json({ testigo: ficha(buscar(id), true) });
@@ -452,6 +503,37 @@ router.post('/:id/duplicar', async (req, res, next) => {
   }
 });
 
+// Otra pieza en el mismo sitio: testigo nuevo que reutiliza la captura, así no
+// hay que esperar otra vez. La pieza se sube después, igual que siempre.
+router.post('/:id/otra-pieza', async (req, res, next) => {
+  const origen = buscar(req.params.id);
+  if (!origen || !esUnico(origen)) return res.status(404).json({ error: 'Testigo no encontrado' });
+  if (origen.estado !== 'listo') return res.status(400).json({ error: 'Espera a que termine la captura' });
+  const id = await crear(req, {
+    nombre: origen.nombre,
+    clienteId: origen.cliente_id,
+    url: origen.url,
+    destino: { canal: origen.canal, campana: origen.campana, anunciante: origen.anunciante },
+    unico: req.body?.dispositivo || parse(origen.opciones_json, {}).dispositivo,
+  });
+  try {
+    for (const dev of ['desktop', 'mobile']) await copyFile(path.join(carpeta(origen.id), `${dev}.jpg`), path.join(carpeta(id), `${dev}.jpg`));
+    const metas = ['desktop', 'mobile'].map((dev) => {
+      const m = parse(origen[`${dev}_json`], null);
+      return m && JSON.stringify({ ...m, espacios: m.espacios.filter((e) => e.origen === 'detectado') });
+    });
+    db.prepare("UPDATE preview_testigos SET estado = 'listo', desktop_json = ?, mobile_json = ?, titulo_pagina = ?, capturado_at = ? WHERE id = ?").run(
+      ...metas, origen.titulo_pagina, origen.capturado_at, id
+    );
+    registrarActividad(req, { actor: req.user, accion: 'preview_testigo_crear', detalle: `${origen.nombre} · ${origen.url} (misma captura que #${origen.id})` });
+    res.status(201).json({ testigo: ficha(buscar(id), true) });
+  } catch (err) {
+    db.prepare('DELETE FROM preview_testigos WHERE id = ?').run(id);
+    await rm(carpeta(id), { recursive: true, force: true }).catch(() => {});
+    next(err);
+  }
+});
+
 router.post('/:id/capturar', (req, res) => {
   const t = buscar(req.params.id);
   if (!t || t.tipo !== 'web') return res.status(404).json({ error: 'Testigo no encontrado' });
@@ -525,12 +607,18 @@ router.patch('/:id', async (req, res, next) => {
       if (v === null) asig[k] = null;
       else if (validos.has(Number(v))) asig[k] = Number(v);
     }
+    if (esUnico(t)) {
+      const puestos = Object.keys(asig).filter((k) => asig[k]);
+      for (const k of Object.keys(asig)) if (k !== puestos.at(-1)) delete asig[k];
+    }
     cambios.asignaciones_json = JSON.stringify(asig);
   }
   if (b.opciones && typeof b.opciones === 'object') {
     const o = b.opciones;
     const pos = (v) => Math.min(Math.max(Math.round(Number(v) || 0), 0), 20000);
+    const previas = parse(t.opciones_json, {});
     cambios.opciones_json = JSON.stringify({
+      ...(previas.unico ? { unico: true, dispositivo: previas.dispositivo } : {}),
       marco: o.marco !== false,
       sello: o.sello !== false,
       scroll: { desktop: pos(o.scroll?.desktop), mobile: pos(o.scroll?.mobile) },
@@ -539,6 +627,10 @@ router.patch('/:id', async (req, res, next) => {
   if (t.tipo === 'video_reward' && b.reward && typeof b.reward === 'object') {
     cambios.reward_json = JSON.stringify(configReward({ ...parse(t.reward_json, {}), ...b.reward }));
   }
+  const cambiaDispositivo = esUnico(t) && VIEWPORT_TESTIGO[b.dispositivo] && b.dispositivo !== parse(t.opciones_json, {}).dispositivo;
+  if (cambiaDispositivo) {
+    cambios.opciones_json = JSON.stringify({ ...parse(cambios.opciones_json || t.opciones_json, {}), dispositivo: b.dispositivo });
+  }
   const cols = Object.keys(cambios);
   if (cols.length) {
     db.prepare(`UPDATE preview_testigos SET ${cols.map((c) => `${c} = ?`).join(', ')}, updated_at = datetime('now') WHERE id = ?`).run(
@@ -546,6 +638,7 @@ router.patch('/:id', async (req, res, next) => {
       t.id
     );
   }
+  if (cambiaDispositivo) autoAsignar(t.id, true);
   if (sacarDelHub) {
     await despublicar(t.id);
     registrarActividad(req, { actor: req.user, accion: 'preview_testigo_despublicar', detalle: `${t.nombre} · ${t.url} (cambió de campaña)` });
@@ -592,6 +685,9 @@ router.post('/:id/publicar', async (req, res, next) => {
   if (!pedidas.length) return res.status(400).json({ error: 'No hay imágenes para publicar' });
   if (t.tipo === 'video_reward' && !rewardCompleto(t.id)) {
     return res.status(400).json({ error: 'Falta el video: súbelo antes de publicar' });
+  }
+  if (esUnico(t) && !Object.values(parse(t.asignaciones_json, {})).some(Boolean)) {
+    return res.status(400).json({ error: 'Falta colocar el banner en el sitio antes de publicar' });
   }
   try {
     for (const v of pedidas) {
@@ -740,7 +836,7 @@ router.post('/:id/creativos', async (req, res, next) => {
     const f = formatoDeCreatividad(d.ancho, d.alto);
     if (!f) {
       const lista = FORMATOS_TESTIGO.map((x) => `${x.ancho}×${x.alto}`).join(', ');
-      return res.status(400).json({ error: `${nombre} mide ${d.ancho}×${d.alto}. Los tamaños aceptados son ${lista} (o al doble).` });
+      return res.status(400).json({ error: `${nombre} mide ${d.ancho}×${d.alto}. Los tamaños aceptados son ${lista}, o más grandes con la misma proporción.` });
     }
     const archivo = crypto.randomUUID() + d.ext;
     await mkdir(carpeta(t.id), { recursive: true });
@@ -751,6 +847,10 @@ router.post('/:id/creativos', async (req, res, next) => {
       )
       .run(t.id, nombre, f.ancho, f.alto, d.ancho, d.alto, archivo, d.mime);
     db.prepare("UPDATE preview_testigos SET updated_at = datetime('now') WHERE id = ?").run(t.id);
+    if (esUnico(t)) {
+      await quitarTags(t.id);
+      await dejarSoloPieza(t.id, Number(lastInsertRowid));
+    }
     autoAsignar(t.id);
     res.status(201).json({ creativo_id: Number(lastInsertRowid), testigo: ficha(buscar(t.id), true) });
   } catch (err) {
@@ -798,6 +898,10 @@ async function cargarTag(tagId) {
   if (!g) return;
   try {
     const r = await enTurno(() => fotografiarTag({ tag: g.tag, ancho: g.ancho, alto: g.alto, dir: carpeta(g.testigo_id), prefijo: `tag-${g.id}` }));
+    // Lo quitaron o reemplazaron mientras cargaba.
+    if (!db.prepare('SELECT 1 FROM preview_testigo_tags WHERE id = ?').get(g.id)) {
+      return void (await borrarCuadros({ ...g, cuadros_json: JSON.stringify(r.cuadros) }));
+    }
     if (r.vacio) {
       await borrarCuadros({ ...g, cuadros_json: JSON.stringify(r.cuadros) });
       throw Object.assign(new Error('vacio'), { vacio: true });
@@ -806,6 +910,9 @@ async function cargarTag(tagId) {
       JSON.stringify(r.cuadros),
       g.id
     );
+    // Un solo banner: queda puesto el último momento con anuncio; Raiza lo puede
+    // cambiar.
+    if (esUnico(buscar(g.testigo_id))) await elegirCuadro(g, r.cuadros.filter((c) => !c.vacio).at(-1).n);
   } catch (err) {
     if (!err.vacio) console.error(`[preview-testigos] tag ${tagId} falló:`, err.message);
     db.prepare("UPDATE preview_testigo_tags SET estado = 'error', error = ?, cuadros_json = NULL WHERE id = ?").run(
@@ -817,7 +924,7 @@ async function cargarTag(tagId) {
   }
 }
 
-router.post('/:id/tags', (req, res) => {
+router.post('/:id/tags', async (req, res) => {
   const t = buscar(req.params.id);
   if (!t || t.tipo !== 'web') return res.status(404).json({ error: 'Testigo no encontrado' });
   const tag = String(req.body?.tag ?? '').trim();
@@ -830,6 +937,7 @@ router.post('/:id/tags', (req, res) => {
     ? FORMATOS_TESTIGO.find((x) => x.ancho === Number(req.body.ancho) && x.alto === Number(req.body.alto))
     : tamanoDeTag(tag);
   if (!f) return res.status(400).json({ error: 'Elige el tamaño del tag' });
+  if (esUnico(t)) await quitarTags(t.id);
   const nombre = limpiar(req.body?.nombre, 120) || `Tag ${f.ancho}×${f.alto}`;
   const { lastInsertRowid } = db
     .prepare('INSERT INTO preview_testigo_tags (testigo_id, nombre, ancho, alto, tag) VALUES (?, ?, ?, ?, ?)')
@@ -859,32 +967,38 @@ router.get('/:id/tags/:tid/cuadros/:n', (req, res) => {
 // La foto elegida pasa a ser la creatividad del tag; desde ahí todo sigue igual
 // que con una imagen subida. Si ya había elegido otra, la reemplaza en los
 // mismos espacios.
+async function elegirCuadro(g, n) {
+  const archivo = `${crypto.randomUUID()}.png`;
+  await copyFile(archivoCuadro(g, n), path.join(carpeta(g.testigo_id), archivo));
+  const anterior = g.creativo_id ? db.prepare('SELECT * FROM preview_testigo_creativos WHERE id = ?').get(g.creativo_id) : null;
+  const nuevo = db.transaction(() => {
+    const { lastInsertRowid } = db
+      .prepare(
+        "INSERT INTO preview_testigo_creativos (testigo_id, nombre, ancho, alto, ancho_px, alto_px, archivo, mime) VALUES (?, ?, ?, ?, ?, ?, ?, 'image/png')"
+      )
+      .run(g.testigo_id, g.nombre, g.ancho, g.alto, g.ancho * 2, g.alto * 2, archivo);
+    const nuevo = Number(lastInsertRowid);
+    if (anterior) {
+      const { asignaciones_json: a } = db.prepare('SELECT asignaciones_json FROM preview_testigos WHERE id = ?').get(g.testigo_id);
+      const asig = Object.fromEntries(Object.entries(parse(a, {})).map(([k, v]) => [k, v === anterior.id ? nuevo : v]));
+      db.prepare('UPDATE preview_testigos SET asignaciones_json = ? WHERE id = ?').run(JSON.stringify(asig), g.testigo_id);
+      db.prepare('DELETE FROM preview_testigo_creativos WHERE id = ?').run(anterior.id);
+    }
+    db.prepare('UPDATE preview_testigo_tags SET creativo_id = ?, cuadro = ? WHERE id = ?').run(nuevo, n, g.id);
+    db.prepare("UPDATE preview_testigos SET updated_at = datetime('now') WHERE id = ?").run(g.testigo_id);
+    return nuevo;
+  })();
+  if (anterior) await rm(path.join(carpeta(g.testigo_id), anterior.archivo), { force: true }).catch(() => {});
+  if (esUnico(buscar(g.testigo_id))) await dejarSoloPieza(g.testigo_id, nuevo);
+  autoAsignar(g.testigo_id);
+}
+
 router.post('/:id/tags/:tid/elegir', async (req, res, next) => {
   const g = buscarTag(req);
   const n = Number(req.body?.cuadro);
   if (!g || !parse(g.cuadros_json, []).some((c) => c.n === n)) return res.status(404).json({ error: 'Foto no encontrada' });
   try {
-    const archivo = `${crypto.randomUUID()}.png`;
-    await copyFile(archivoCuadro(g, n), path.join(carpeta(g.testigo_id), archivo));
-    const anterior = g.creativo_id ? db.prepare('SELECT * FROM preview_testigo_creativos WHERE id = ?').get(g.creativo_id) : null;
-    db.transaction(() => {
-      const { lastInsertRowid } = db
-        .prepare(
-          "INSERT INTO preview_testigo_creativos (testigo_id, nombre, ancho, alto, ancho_px, alto_px, archivo, mime) VALUES (?, ?, ?, ?, ?, ?, ?, 'image/png')"
-        )
-        .run(g.testigo_id, g.nombre, g.ancho, g.alto, g.ancho * 2, g.alto * 2, archivo);
-      const nuevo = Number(lastInsertRowid);
-      if (anterior) {
-        const { asignaciones_json: a } = db.prepare('SELECT asignaciones_json FROM preview_testigos WHERE id = ?').get(g.testigo_id);
-        const asig = Object.fromEntries(Object.entries(parse(a, {})).map(([k, v]) => [k, v === anterior.id ? nuevo : v]));
-        db.prepare('UPDATE preview_testigos SET asignaciones_json = ? WHERE id = ?').run(JSON.stringify(asig), g.testigo_id);
-        db.prepare('DELETE FROM preview_testigo_creativos WHERE id = ?').run(anterior.id);
-      }
-      db.prepare('UPDATE preview_testigo_tags SET creativo_id = ?, cuadro = ? WHERE id = ?').run(nuevo, n, g.id);
-      db.prepare("UPDATE preview_testigos SET updated_at = datetime('now') WHERE id = ?").run(g.testigo_id);
-    })();
-    if (anterior) await rm(path.join(carpeta(g.testigo_id), anterior.archivo), { force: true }).catch(() => {});
-    autoAsignar(g.testigo_id);
+    await elegirCuadro(g, n);
     res.json({ testigo: ficha(buscar(g.testigo_id), true) });
   } catch (err) {
     next(err);

@@ -6,7 +6,7 @@ import EmptyState from "../components/common/EmptyState";
 
 // Descripción corta por grupo para la guía de "qué vas a encontrar" -- se
 // muestra solo para los grupos que useNavGroups ya filtró según el rol
-// (Gestión/Administración), Campañas tiene su propia sección de accesos
+// (Gestión/Operaciones/Administración), Campañas tiene su propia sección de accesos
 // rápidos más arriba y no se repite acá.
 const ROL_LABEL = {
   super_admin: "Super Admin",
@@ -17,6 +17,7 @@ const ROL_LABEL = {
 
 const GROUP_DESCRIPTIONS = {
   gestion: "Herramientas comerciales del equipo.",
+  operaciones: "Trabajo diario de las campañas: Sheets, testigos y reportes.",
   admin: "Gestión de clientes, usuarios y configuración general del panel.",
 };
 

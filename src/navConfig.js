@@ -18,12 +18,22 @@ export const ADMIN_NAV_GROUP = {
     { label: "Países", path: "/admin/paises", superAdminOnly: true },
     { label: "Etapas de Prospección", path: "/admin/etapas-prospeccion", superAdminOnly: true },
     { label: "Actividad", path: "/admin/actividad", superAdminOnly: true },
+    { label: "Firmas", path: "/admin/firmas", internoVisible: true },
+    { label: "Material Comercial", path: "/admin/material-comercial", internoVisible: true, seccionInterno: "materialComercial" },
+  ],
+};
+
+// Trabajo diario de las campañas (pedido de Jose 2026-12-28: separarlo de
+// Administración). Las rutas siguen bajo /admin para no romper enlaces ya
+// guardados o enviados por correo, y los permisos son los mismos de antes.
+export const OPERACIONES_NAV_GROUP = {
+  id: "operaciones",
+  label: "Operaciones",
+  items: [
     { label: "Sheets de Gestión", path: "/admin/gestion-sheets" },
     { label: "Preview Testigos", path: "/admin/preview-testigos" },
     // Solo Super Admin y los Admin con el permiso (ver useNavGroups.js).
     { label: "Reportes de Campaña", path: "/admin/reportes-finales", reportesFinales: true, internoVisible: true },
-    { label: "Firmas", path: "/admin/firmas", internoVisible: true },
-    { label: "Material Comercial", path: "/admin/material-comercial", internoVisible: true, seccionInterno: "materialComercial" },
   ],
 };
 

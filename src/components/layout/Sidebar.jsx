@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { ADMIN_NAV_GROUP, GESTION_NAV_GROUP } from "../../navConfig";
+import { ADMIN_NAV_GROUP, GESTION_NAV_GROUP, OPERACIONES_NAV_GROUP } from "../../navConfig";
 import useNavGroups from "../../hooks/useNavGroups";
 
 function GroupArrow({ open }) {
@@ -64,10 +64,11 @@ export default function Sidebar({ open, onNavigate }) {
             const isAdminGroup = group.id === ADMIN_NAV_GROUP.id;
             const isCampanasGroup = group.id === "campanas";
             const isGestionGroup = group.id === GESTION_NAV_GROUP.id;
+            const isOperacionesGroup = group.id === OPERACIONES_NAV_GROUP.id;
             return (
               <div
                 key={group.id}
-                className={isAdminGroup || isGestionGroup ? "mb-1 mt-3 pt-3 border-t border-line" : "mb-1"}
+                className={!isCampanasGroup ? "mb-1 mt-3 pt-3 border-t border-line" : "mb-1"}
               >
                 <button
                   type="button"
@@ -102,6 +103,14 @@ export default function Sidebar({ open, onNavigate }) {
                         <rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" strokeWidth="2" />
                         <path d="M9 4V3a1 1 0 011-1h4a1 1 0 011 1v1" stroke="currentColor" strokeWidth="2" />
                         <path d="M9 12.5l2 2 4-4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    )}
+                    {isOperacionesGroup && (
+                      // Controles deslizantes -- el trabajo diario de las campañas.
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 7h9M19 7h1M4 17h1M11 17h9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                        <circle cx="16" cy="7" r="2.5" stroke="currentColor" strokeWidth="2" />
+                        <circle cx="8" cy="17" r="2.5" stroke="currentColor" strokeWidth="2" />
                       </svg>
                     )}
                     {group.label}

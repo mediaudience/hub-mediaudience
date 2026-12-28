@@ -240,6 +240,9 @@ function nombreAppReward(json) {
 
 function publicadosDelCanal(slug, { clienteId, anunciantes } = {}) {
   let sql = `SELECT t.id, t.cliente_id, c.nombre AS cliente_nombre, t.campana, t.anunciante, t.url, t.tipo, t.reward_json,
+                    CASE WHEN json_extract(t.opciones_json, '$.unico') THEN
+                      (SELECT k.ancho || '×' || k.alto FROM preview_testigo_creativos k WHERE k.testigo_id = t.id ORDER BY k.id DESC LIMIT 1)
+                    END AS tamano,
                     t.publicado_at, t.publicado_vistas
              FROM preview_testigos t JOIN clientes c ON c.id = t.cliente_id
              WHERE t.publicado_at IS NOT NULL AND t.canal = ? AND t.campana IS NOT NULL`;
@@ -290,6 +293,7 @@ function adjuntarTestigosHub(testigoRows, diarioRows, publicados) {
     (fila.hub ??= []).push({
       id: t.id,
       medio: esReward ? `Video Reward · ${nombreAppReward(t.reward_json)}` : hostDe(t.url),
+      tamano: t.tamano || null,
       url: esReward ? null : t.url,
       vistas: parseLista(t.publicado_vistas),
       v: t.publicado_at,

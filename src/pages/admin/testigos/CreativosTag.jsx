@@ -5,7 +5,7 @@ import { API, apiFetch, btnClass, btnPrimario, inputClass } from "./comunes";
 // Creatividades que llegan como tag (script o iframe): se pega el código, el
 // servidor lo abre y le saca fotos en varios segundos, y Raiza elige cuál
 // queda como creatividad. Desde ahí funciona igual que una imagen subida.
-export default function CreativosTag({ testigo, antes, onCambio, onTags, onError }) {
+export default function CreativosTag({ testigo, antes, onCambio, onTags, onError, soloLista = false }) {
   const [abierto, setAbierto] = useState(false);
   const [tag, setTag] = useState("");
   const [nombre, setNombre] = useState("");
@@ -23,7 +23,7 @@ export default function CreativosTag({ testigo, antes, onCambio, onTags, onError
       try {
         // Solo se traen los tags: el resto puede estar editándose ahora mismo.
         const r = await apiFetch(`${API}/${testigo.id}`);
-        if (vivo) onTags(r.testigo.tags);
+        if (vivo) onTags(r.testigo.tags, r.testigo);
       } catch {
         // Se reintenta en la próxima vuelta.
       }
@@ -74,7 +74,7 @@ export default function CreativosTag({ testigo, antes, onCambio, onTags, onError
 
   return (
     <div className="mt-2">
-      {!abierto && (
+      {!soloLista && !abierto && (
         <button type="button" className={`${btnClass} w-full`} onClick={() => setAbierto(true)}>
           Pegar un tag
         </button>
@@ -196,9 +196,11 @@ export default function CreativosTag({ testigo, antes, onCambio, onTags, onError
                   >
                     Volver a cargar
                   </button>
-                  <button type="button" className="text-gray-500 hover:text-red-600" onClick={() => pedir(`/${g.id}`, { method: "DELETE" })}>
-                    Quitar tag
-                  </button>
+                  {!soloLista && (
+                    <button type="button" className="text-gray-500 hover:text-red-600" onClick={() => pedir(`/${g.id}`, { method: "DELETE" })}>
+                      Quitar tag
+                    </button>
+                  )}
                 </div>
               )}
             </li>
