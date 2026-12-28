@@ -18,16 +18,16 @@ import { FORMATOS_TESTIGO, VIEWPORT_TESTIGO } from '../shared/previewTestigos.js
 // permisos de root en el server del hub.
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const WRAPPER = path.join(__dirname, 'captura', 'chromium-captura.sh');
+export const WRAPPER = path.join(__dirname, 'captura', 'chromium-captura.sh');
 const ALTO_MAXIMO = 6000; // px CSS; más que eso es una página infinita
-const UID_NOBODY = 65534;
+export const UID_NOBODY = 65534;
 
 const UA_MOBILE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 
 // --- Bloqueo de direcciones internas (SSRF) ---------------------------------
 
-function ipPrivada(ip) {
+export function ipPrivada(ip) {
   if (net.isIPv4(ip)) {
     const [a, b] = ip.split('.').map(Number);
     return (
@@ -40,7 +40,7 @@ function ipPrivada(ip) {
   return v === '::' || v === '::1' || v.startsWith('fc') || v.startsWith('fd') || v.startsWith('fe80');
 }
 
-function hostProhibido(host) {
+export function hostProhibido(host) {
   const h = host.replace(/^\[|\]$/g, '').toLowerCase();
   if (h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.internal') || h.endsWith('.local')) return true;
   return net.isIP(h) ? ipPrivada(h) : false;

@@ -145,9 +145,13 @@ function Visor({ fila, inicio, onCerrar }) {
           )}
         </div>
         <div className="px-4 py-2 border-t border-line text-xs text-gray-500 truncate">
-          <a href={h.url} target="_blank" rel="noopener noreferrer" className="hover:text-brand-magenta">
-            {h.url}
-          </a>
+          {h.url ? (
+            <a href={h.url} target="_blank" rel="noopener noreferrer" className="hover:text-brand-magenta">
+              {h.url}
+            </a>
+          ) : (
+            "Formato para aplicaciones: el usuario elige ver el video y recibe una recompensa."
+          )}
         </div>
       </div>
     </div>

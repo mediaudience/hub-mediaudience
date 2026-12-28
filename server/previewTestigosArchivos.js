@@ -15,3 +15,6 @@ export const VISTAS_PUBLICABLES = ['desktop', 'mobile', 'lamina', 'miniatura'];
 
 export const archivoPublicado = (id, vista) => path.join(carpetaTestigo(id), `publicado-${vista}.png`);
 export const archivoPendiente = (id, vista) => path.join(carpetaTestigo(id), `pendiente-${vista}.png`);
+
+// Pantallas de apps reales que sube Raiza (galería compartida de Video Reward).
+export const CARPETA_APPS = path.join(PREVIEW_TESTIGOS_DIR, 'apps');

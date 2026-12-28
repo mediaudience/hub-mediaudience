@@ -545,6 +545,53 @@ db.exec('CREATE INDEX IF NOT EXISTS idx_preview_testigo_creativos_testigo ON pre
 }
 db.exec('CREATE INDEX IF NOT EXISTS idx_preview_testigos_campana ON preview_testigos (cliente_id, canal, campana)')
 
+// 2026-12-28 (ideas de Raiza): creatividades en tag y testigos de Video Reward.
+// tipo = 'web' (captura de un medio) | 'video_reward' (recorrido en una app,
+// sin URL). reward_json = app, recompensa, saldo, duración, segundos elegidos.
+{
+  const cols = db.prepare('PRAGMA table_info(preview_testigos)').all().map((c) => c.name)
+  if (!cols.includes('tipo')) db.exec("ALTER TABLE preview_testigos ADD COLUMN tipo TEXT NOT NULL DEFAULT 'web'")
+  if (!cols.includes('reward_json')) db.exec('ALTER TABLE preview_testigos ADD COLUMN reward_json TEXT')
+}
+db.exec(`
+  CREATE TABLE IF NOT EXISTS preview_testigo_tags (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    testigo_id INTEGER NOT NULL REFERENCES preview_testigos(id),
+    nombre TEXT NOT NULL,
+    ancho INTEGER NOT NULL,
+    alto INTEGER NOT NULL,
+    tag TEXT NOT NULL,
+    estado TEXT NOT NULL DEFAULT 'cargando',
+    error TEXT,
+    cuadros_json TEXT,
+    creativo_id INTEGER,
+    cuadro INTEGER,
+    cargado_at TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX IF NOT EXISTS idx_preview_testigo_tags_testigo ON preview_testigo_tags (testigo_id);
+  CREATE TABLE IF NOT EXISTS preview_testigo_piezas (
+    testigo_id INTEGER NOT NULL REFERENCES preview_testigos(id),
+    clave TEXT NOT NULL,
+    archivo TEXT NOT NULL,
+    mime TEXT NOT NULL,
+    ancho INTEGER NOT NULL,
+    alto INTEGER NOT NULL,
+    PRIMARY KEY (testigo_id, clave)
+  );
+  CREATE TABLE IF NOT EXISTS preview_apps (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    archivo TEXT NOT NULL,
+    mime TEXT NOT NULL,
+    ancho INTEGER NOT NULL,
+    alto INTEGER NOT NULL,
+    activo INTEGER NOT NULL DEFAULT 1,
+    creado_por INTEGER REFERENCES users(id),
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+`)
+
 // Reportes finales de campaña (2026-12-14): Entrega final que carga el equipo,
 // análisis escrito (IA o editado) y estado del borrador / versión publicada.
 // Archivos en /var/lib/mediaudience/reportes-finales/<id>/{borrador,publicado}.

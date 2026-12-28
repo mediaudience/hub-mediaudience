@@ -227,8 +227,19 @@ const hostDe = (url) => {
   }
 };
 
+function nombreAppReward(json) {
+  let app = '';
+  try {
+    app = String(JSON.parse(json || '{}').app || '');
+  } catch {
+    // sin configuración guardada
+  }
+  if (app.startsWith('app:')) return db.prepare('SELECT nombre FROM preview_apps WHERE id = ?').get(Number(app.slice(4)))?.nombre || 'App';
+  return 'simulación';
+}
+
 function publicadosDelCanal(slug, { clienteId, anunciantes } = {}) {
-  let sql = `SELECT t.id, t.cliente_id, c.nombre AS cliente_nombre, t.campana, t.anunciante, t.url,
+  let sql = `SELECT t.id, t.cliente_id, c.nombre AS cliente_nombre, t.campana, t.anunciante, t.url, t.tipo, t.reward_json,
                     t.publicado_at, t.publicado_vistas
              FROM preview_testigos t JOIN clientes c ON c.id = t.cliente_id
              WHERE t.publicado_at IS NOT NULL AND t.canal = ? AND t.campana IS NOT NULL`;
@@ -258,7 +269,10 @@ function adjuntarTestigosHub(testigoRows, diarioRows, publicados) {
   }
   for (const t of publicados) {
     const k = clave(t.cliente_nombre, t.campana);
-    let fila = porClave.get(k);
+    const esReward = t.tipo === 'video_reward';
+    // Video Reward va a su propia fila de formato, si el Sheet la tiene.
+    let fila =
+      (esReward && filas.find((r) => clave(r.cliente, r.campana) === k && /reward/i.test(r.formato || ''))) || porClave.get(k);
     if (!fila) {
       const base = diarioRows.find((r) => r.cliente === t.cliente_nombre && r.campana === t.campana);
       fila = {
@@ -275,8 +289,8 @@ function adjuntarTestigosHub(testigoRows, diarioRows, publicados) {
     }
     (fila.hub ??= []).push({
       id: t.id,
-      medio: hostDe(t.url),
-      url: t.url,
+      medio: esReward ? `Video Reward · ${nombreAppReward(t.reward_json)}` : hostDe(t.url),
+      url: esReward ? null : t.url,
       vistas: parseLista(t.publicado_vistas),
       v: t.publicado_at,
     });
