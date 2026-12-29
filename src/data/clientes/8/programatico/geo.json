@@ -886,5 +886,17 @@
     "clicsTotales": 335,
     "ctr": 0.17,
     "cliente": "EC_La Destilería"
+  },
+  {
+    "campana": "EC_PanteónMetropolitano_BosqueDeLaVida_Diciembre2026",
+    "anunciante": "EC_PanteónMetropolitano",
+    "motivo": "Diciembre_BosqueDeLaVida",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "ubicacion": "Ecuador",
+    "impresionesTotales": 59711,
+    "clicsTotales": 79,
+    "ctr": 0.13,
+    "cliente": "EC_La Destilería"
   }
 ]

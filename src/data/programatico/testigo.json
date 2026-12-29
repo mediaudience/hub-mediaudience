@@ -117,6 +117,15 @@
     "cliente": "EC_La Destilería"
   },
   {
+    "campana": "EC_PanteónMetropolitano_BosqueDeLaVida_Diciembre2026",
+    "anunciante": "EC_PanteónMetropolitano",
+    "motivo": "Diciembre_BosqueDeLaVida",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "link": "",
+    "cliente": "EC_La Destilería"
+  },
+  {
     "campana": "EC_AlimentosReal_Congelados_03Octubre2026",
     "anunciante": "EC_AlimentosReal",
     "motivo": "Octubre_Congelados",

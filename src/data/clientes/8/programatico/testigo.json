@@ -115,5 +115,14 @@
     "formato": "Display Programático",
     "link": "https://docs.google.com/spreadsheets/d/1zPLLflzxxC30pS5-2nFV8trYKhBEY4y98KyWk4LKUw4/edit?gid=1102432386#gid=1102432386",
     "cliente": "EC_La Destilería"
+  },
+  {
+    "campana": "EC_PanteónMetropolitano_BosqueDeLaVida_Diciembre2026",
+    "anunciante": "EC_PanteónMetropolitano",
+    "motivo": "Diciembre_BosqueDeLaVida",
+    "mes": "Diciembre",
+    "formato": "Display Programático",
+    "link": "",
+    "cliente": "EC_La Destilería"
   }
 ]
