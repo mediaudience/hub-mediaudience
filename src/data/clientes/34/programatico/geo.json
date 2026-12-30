@@ -6,9 +6,9 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 97100,
-    "clicsTotales": 525,
-    "ctr": 0.54,
+    "impresionesTotales": 133343,
+    "clicsTotales": 662,
+    "ctr": 0.5,
     "cliente": "EC_JAC"
   },
   {
@@ -16,11 +16,11 @@
     "anunciante": "EC_JAC",
     "motivo": "Diciembre_VehículosComerciales_Consideración",
     "mes": "Diciembre",
-    "formato": "Display Programático",
+    "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 50444,
-    "clicsTotales": 384,
-    "ctr": 0.76,
+    "impresionesTotales": 87998,
+    "clicsTotales": 641,
+    "ctr": 0.73,
     "cliente": "EC_JAC"
   }
 ]

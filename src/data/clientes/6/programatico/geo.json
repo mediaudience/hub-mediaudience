@@ -882,9 +882,9 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Guayaquil",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 450491,
+    "clicsTotales": 1489,
+    "ctr": 0.33,
     "cliente": "EC_Banco del Pacífico"
   },
   {
@@ -894,9 +894,9 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Quito",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 221884,
+    "clicsTotales": 601,
+    "ctr": 0.27,
     "cliente": "EC_Banco del Pacífico"
   },
   {

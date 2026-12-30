@@ -1302,8 +1302,8 @@
     "mes": "Diciembre",
     "formato": "YouTube",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 171138,
-    "clicsTotales": 39,
+    "impresionesTotales": 255805,
+    "clicsTotales": 58,
     "vistasTotales": 0,
     "cliente": "EC_Oriental"
   },
@@ -1314,9 +1314,9 @@
     "mes": "Diciembre",
     "formato": "YouTube",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 215270,
-    "clicsTotales": 259,
-    "vistasTotales": 19989,
+    "impresionesTotales": 314693,
+    "clicsTotales": 409,
+    "vistasTotales": 25089,
     "cliente": "EC_Oriental"
   },
   {
@@ -2346,9 +2346,9 @@
     "mes": "Diciembre",
     "formato": "YouTube",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 229304,
-    "clicsTotales": 411,
-    "vistasTotales": 25257,
+    "impresionesTotales": 303348,
+    "clicsTotales": 519,
+    "vistasTotales": 33568,
     "cliente": "EC_JAC"
   },
   {
@@ -2358,9 +2358,9 @@
     "mes": "Diciembre",
     "formato": "YouTube",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 27126,
-    "clicsTotales": 82,
-    "vistasTotales": 10271,
+    "impresionesTotales": 44510,
+    "clicsTotales": 133,
+    "vistasTotales": 12936,
     "cliente": "EC_JAC"
   },
   {
@@ -2370,9 +2370,9 @@
     "mes": "Diciembre",
     "formato": "YouTube",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 278251,
-    "clicsTotales": 410,
-    "vistasTotales": 27722,
+    "impresionesTotales": 357637,
+    "clicsTotales": 622,
+    "vistasTotales": 36457,
     "cliente": "EC_Sika"
   }
 ]

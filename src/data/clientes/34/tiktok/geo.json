@@ -2,15 +2,15 @@
   {
     "campana": "EC_JAC_VehículosComerciales_01Diciembre2026",
     "anunciante": "EC_JAC",
-    "motivo": "Diciembre_VehículosComerciales",
+    "motivo": "Diciembre_VehículosComerciales_Alcance",
     "mes": "Diciembre",
     "formato": "In-Feed",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 303193,
-    "clicsTotales": 257,
-    "ctr": 0.08,
-    "vistas6seg": 2873,
-    "seguidores": 11,
+    "impresionesTotales": 360080,
+    "clicsTotales": 311,
+    "ctr": 0.09,
+    "vistas6seg": 3446,
+    "seguidores": 13,
     "cliente": "EC_JAC"
   }
 ]

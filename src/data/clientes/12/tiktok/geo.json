@@ -384,11 +384,11 @@
     "mes": "Diciembre",
     "formato": "In-Feed",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 12476,
-    "clicsTotales": 38,
-    "ctr": 0.3,
-    "vistas6seg": 5419,
-    "seguidores": 11,
+    "impresionesTotales": 21093,
+    "clicsTotales": 65,
+    "ctr": 0.31,
+    "vistas6seg": 9343,
+    "seguidores": 20,
     "cliente": "EC_Paradais"
   },
   {
@@ -398,10 +398,10 @@
     "mes": "Diciembre",
     "formato": "In-Feed",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 2510,
-    "clicsTotales": 5,
-    "ctr": 0.2,
-    "vistas6seg": 849,
+    "impresionesTotales": 13146,
+    "clicsTotales": 28,
+    "ctr": 0.21,
+    "vistas6seg": 4129,
     "seguidores": 0,
     "cliente": "EC_Paradais"
   }

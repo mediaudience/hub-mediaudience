@@ -1938,9 +1938,9 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Guayaquil",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 450491,
+    "clicsTotales": 1489,
+    "ctr": 0.33,
     "cliente": "EC_Banco del Pacífico"
   },
   {
@@ -1950,9 +1950,9 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Quito",
-    "impresionesTotales": 0,
-    "clicsTotales": 0,
-    "ctr": 0,
+    "impresionesTotales": 221884,
+    "clicsTotales": 601,
+    "ctr": 0.27,
     "cliente": "EC_Banco del Pacífico"
   },
   {
@@ -2670,9 +2670,9 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 97100,
-    "clicsTotales": 525,
-    "ctr": 0.54,
+    "impresionesTotales": 133343,
+    "clicsTotales": 662,
+    "ctr": 0.5,
     "cliente": "EC_JAC"
   },
   {
@@ -2680,11 +2680,11 @@
     "anunciante": "EC_JAC",
     "motivo": "Diciembre_VehículosComerciales_Consideración",
     "mes": "Diciembre",
-    "formato": "Display Programático",
+    "formato": "Rich Media",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 50444,
-    "clicsTotales": 384,
-    "ctr": 0.76,
+    "impresionesTotales": 87998,
+    "clicsTotales": 641,
+    "ctr": 0.73,
     "cliente": "EC_JAC"
   },
   {
@@ -2694,9 +2694,9 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 130718,
-    "clicsTotales": 1725,
-    "ctr": 1.32,
+    "impresionesTotales": 153338,
+    "clicsTotales": 1935,
+    "ctr": 1.26,
     "cliente": "EC_Sika"
   },
   {
@@ -2706,9 +2706,9 @@
     "mes": "Diciembre",
     "formato": "Display Programático",
     "ubicacion": "Ecuador",
-    "impresionesTotales": 130762,
-    "clicsTotales": 1820,
-    "ctr": 1.39,
+    "impresionesTotales": 171957,
+    "clicsTotales": 2119,
+    "ctr": 1.23,
     "cliente": "EC_Sika"
   }
 ]
